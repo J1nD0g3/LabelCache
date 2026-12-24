@@ -1,0 +1,19 @@
+exp: a1_ttft
+url: http://localhost:8000
+gpu: '4'
+lengths:
+- 256
+- 512
+- 1024
+- 2048
+- 4096
+shared_fractions:
+- 0.0
+- 0.25
+- 0.5
+- 0.75
+- 1.0
+reps: 50
+repeats: 3
+warmup: 20
+seed: 0

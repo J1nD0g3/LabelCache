@@ -67,6 +67,7 @@ difference affects only how much memory higher roles' requests use (paper, Setup
 | --- | --- | --- | --- |
 | E08 attacks, Fig. 2 | `attack.run_attack` | `e08_*`, `e08b_*` | patched † |
 | A2 attack variants | `attack.run_attack` | `a2_attack*` | stock |
+| A1 hit against miss | `client.a1_ttft` | `a1_ttft` | stock |
 | E16 hidden filter | `attack.run_attack` | `e16b_*` | patched † |
 | E28 SQL client | `attack.db_attack` | `e28c_*`, `e28d_*` | patched † |
 | E12 P2, idle and loaded | `client.t09_timing` | `e12_*` | patched † |
@@ -76,6 +77,9 @@ difference affects only how much memory higher roles' requests use (paper, Setup
 | E43 P2, connections | `client.t09_timing` | `e43_*` | patched † |
 | E47 P2, controls | `client.t09_timing` | `e47_*` | patched † |
 | E32 P2, batch-invariant | `client.t09_timing` | `e32_*` | batch-invariant † |
+
+The network-jitter numbers (Related Work) need no run of their own. `pacache.analysis.jitter_analysis` adds simulated
+jitter to the raw logs of E08, E28, and A1 and writes `figures/jitter.csv`.
 
 ## vLLM: latency and overhead (Fig. 4, End-to-End)
 

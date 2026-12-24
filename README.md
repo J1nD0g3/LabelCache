@@ -62,13 +62,13 @@ are skipped without them.
 
 ```
                           all macros   in main.tex
-match                            676           180
+match                            681           171
 mismatch                           0             0
-needs raw logs                    82            28
-total                            758           208
+needs raw logs                    82            26
+total                            763           197
 ```
 
-The 28 numbers it cannot recompute come from per-request logs that are too large to include (see [Limits](#limits)).
+The 26 numbers it cannot recompute come from per-request logs that are too large to include (see [Limits](#limits)).
 Most are the P2 timing statistics.
 
 The C1 fuzzers build their own random tables and policies, so they also run right away. A short one:
@@ -92,6 +92,7 @@ first 60 of the full run in `results/e10_c1_fuzz/`.
 | Reuse is close to no defense's | Reuse, Fig. 2 | S4, S6, S2 |
 | Scheduled queries recover reuse | Fig. 3 | E21 |
 | Latency under multi-tenant load | Fig. 4 | E19, E39 |
+| Jitter hides one guess, not a whole-prompt hit | Related Work | E08, E28, A1 |
 | Copies close the memory channels | Memory Channels | E38, E40, E42, E49 |
 
 [EXPERIMENTS.md](EXPERIMENTS.md) gives the command, config, and server settings for each.
@@ -127,7 +128,9 @@ Each run writes `results/<experiment>/<run id>/` and a per-request log in `resul
 newest runs, so after a rerun it compares your numbers with ours; `git clean -fd results` restores the original state.
 
 **Paper.** `make -C paper` builds the PDF from the committed numbers and figures. After rerunning the experiments,
-`python -m pacache.analysis.paper_data` and `make -C paper numbers` update the figure data and the numbers.
+`python -m pacache.analysis.paper_data` and `make -C paper numbers` update the figure data and the numbers. If you
+reran E08, E28, and A1, run `python -m pacache.analysis.jitter_analysis` before `make -C paper numbers`; it needs
+their raw logs.
 
 ## Limits
 

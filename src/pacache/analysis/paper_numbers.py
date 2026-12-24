@@ -1351,10 +1351,21 @@ def p2_overall(n: dict) -> None:
     n["PTwoLo"], n["PTwoHi"], n["PTwoAuc"] = f"{min(lo):+.2f}", f"{max(hi):+.2f}", f"{max(auc):.2f}"
 
 
+def jitter(n: dict) -> None:
+    """Synthetic network jitter on the measured attack latencies (jitter_analysis.py), Gaussian per request."""
+    rows = [r for r in csv.DictReader(open(ROOT / "figures" / "jitter.csv")) if r["jitter"] == "gauss"]
+    adv = {(r["path"], r["case"], r["policy"], float(r["sigma_ms"])): 100 * float(r["advantage"]) for r in rows}
+    n["JitAdvZero"] = f"{adv[('vllm', 'diagnosis', 'no_defense', 0)]:.0f}"
+    n["JitAdvFive"] = f"{adv[('vllm', 'diagnosis', 'no_defense', 5)]:.0f}"
+    n["JitAdvTwenty"] = f"{adv[('vllm', 'diagnosis', 'no_defense', 20)]:.0f}"
+    n["JitFullTwoKHundred"] = f"{adv[('full_L2048', 'hit_vs_miss', 'no_defense', 100)]:.0f}"
+    n["JitOursMax"] = f"{max(abs(v) for (p, _, pol, _), v in adv.items() if pol == 'ours'):.0f}"
+
+
 def collect() -> dict:
     n = numbers()
     p2_overall(n)
-    for part in (p2_single, e43, e44, e45, e47, e49, e19_saved):
+    for part in (p2_single, e43, e44, e45, e47, e49, e19_saved, jitter):
         with suppress(MissingRaw):
             part(n)
     # A leading minus is typeset as a math minus, not a hyphen.

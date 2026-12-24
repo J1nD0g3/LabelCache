@@ -8,21 +8,20 @@
 %%% NOTE TO THE USER: you can override these defaults by providing
 %%% customized versions of any of these macros before the \bibliography
 %%% command.  Each of them MUST provide its own final punctuation,
-%%% except for \shownote{}, \showDOI{}, and \showURL{}.  The latter two
-%%% do not use final punctuation, in order to avoid confusing it with
+%%% except for \shownote{} and \showURL{}.  The latter does
+%%% not use final punctuation, in order to avoid confusing it with
 %%% the Web address.
 %%%
 %%% To suppress output of a particular field, define its macro to expand
 %%% to an empty string, or better, \unskip, like this:
 %%%
-%%% \newcommand{\showDOI}[1]{\unskip}   % LaTeX syntax
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
 %%%
-%%% \def \showDOI #1{\unskip}           % plain TeX syntax
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
 %%%
 %%% ====================================================================
 
 \ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
-\ifx \showDOI      \undefined \def \showDOI       #1{#1}\fi
 \ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
 \ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
 \ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
@@ -36,6 +35,10 @@
 \providecommand\bibinfo[2]{#2}
 \providecommand\natexlab[1]{#1}
 \providecommand\showeprint[2][]{arXiv:#2}
+\makeatletter
+\@ifundefined{NAT@parse@date}{}{\let\NAT@parse@date@orig\NAT@parse@date}
+\@ifundefined{NAT@parse@date}{}{\def\NAT@parse@date#1#2#3#4#5#6@@{\NAT@parse@date@orig#1#2#3#4#5#6@@\def\NAT@tempyear{0000}\def\NAT@tempexlab{{?}}\ifx\NAT@year\NAT@tempyear\ifx\NAT@exlab\NAT@tempexlab\def\NAT@date{[n.\,d.]}\else\edef\NAT@date{[n.\,d.]\NAT@exlab}\fi\fi}}
+\makeatother
 
 \bibitem[Addagada(2026)]%
         {kvgov}
@@ -43,7 +46,6 @@
   \bibinfo{year}{2026}\natexlab{}.
 \newblock \bibinfo{title}{Governing the {KV} Cache: Preventing Timing
   Side-Channel Leakage in Multi-Tenant {LLM} Inference}.
-\newblock
 \newblock
 \newblock
 \shownote{arXiv:2608.09225}.
@@ -56,7 +58,6 @@
   \bibinfo{year}{2025}\natexlab{}.
 \newblock \bibinfo{title}{Selective {KV}-Cache Sharing to Mitigate Timing
   Side-Channels in {LLM} Inference}.
-\newblock
 \newblock
 \newblock
 \shownote{arXiv:2508.08438}.
@@ -83,9 +84,7 @@
   \bibinfo{volume}{4}, \bibinfo{number}{1} (\bibinfo{year}{1979}),
   \bibinfo{pages}{76--96}.
 \newblock
-\urldef\tempurl%
-\url{https://doi.org/10.1145/320064.320069}
-\showDOI{\tempurl}
+\href{https://doi.org/10.1145/320064.320069}{doi:\nolinkurl{10.1145/320064.320069}}
 
 
 \bibitem[Dorbani et~al\mbox{.}(2025)]%
@@ -108,9 +107,7 @@
   \bibinfo{booktitle}{\emph{IEEE Symposium on Security and Privacy}}.
   \bibinfo{pages}{11--20}.
 \newblock
-\urldef\tempurl%
-\url{https://doi.org/10.1109/SP.1982.10014}
-\showDOI{\tempurl}
+\href{https://doi.org/10.1109/SP.1982.10014}{doi:\nolinkurl{10.1109/SP.1982.10014}}
 
 
 \bibitem[Green et~al\mbox{.}(2007)]%
@@ -123,9 +120,7 @@
   Symposium on Principles of Database Systems (PODS)}}.
   \bibinfo{pages}{31--40}.
 \newblock
-\urldef\tempurl%
-\url{https://doi.org/10.1145/1265530.1265535}
-\showDOI{\tempurl}
+\href{https://doi.org/10.1145/1265530.1265535}{doi:\nolinkurl{10.1145/1265530.1265535}}
 
 
 \bibitem[Gu et~al\mbox{.}(2025)]%
@@ -149,9 +144,7 @@
   In \bibinfo{booktitle}{\emph{Proceedings of the ACM SIGMOD International
   Conference on Management of Data}}. \bibinfo{pages}{50--59}.
 \newblock
-\urldef\tempurl%
-\url{https://doi.org/10.1145/115790.115796}
-\showDOI{\tempurl}
+\href{https://doi.org/10.1145/115790.115796}{doi:\nolinkurl{10.1145/115790.115796}}
 
 
 \bibitem[Kiriansky et~al\mbox{.}(2018)]%
@@ -164,9 +157,7 @@
   Speculative Execution Processors}. In \bibinfo{booktitle}{\emph{51st Annual
   IEEE/ACM International Symposium on Microarchitecture (MICRO)}}.
 \newblock
-\urldef\tempurl%
-\url{https://doi.org/10.1109/MICRO.2018.00083}
-\showDOI{\tempurl}
+\href{https://doi.org/10.1109/MICRO.2018.00083}{doi:\nolinkurl{10.1109/MICRO.2018.00083}}
 
 
 \bibitem[Kwon et~al\mbox{.}(2023)]%
@@ -223,7 +214,6 @@
   {AI}-based Data Processing}.
 \newblock
 \newblock
-\newblock
 \shownote{arXiv:2407.11418}.
 
 
@@ -235,7 +225,6 @@
   \bibinfo{year}{2026}\natexlab{}.
 \newblock \bibinfo{title}{{CacheSolidarity}: Preventing Prefix Caching Side
   Channels in Multi-tenant {LLM} Serving Systems}.
-\newblock
 \newblock
 \newblock
 \shownote{arXiv:2603.10726}.
@@ -251,9 +240,7 @@
   ACM SIGMOD International Conference on Management of Data}}.
   \bibinfo{pages}{551--562}.
 \newblock
-\urldef\tempurl%
-\url{https://doi.org/10.1145/1007568.1007631}
-\showDOI{\tempurl}
+\href{https://doi.org/10.1145/1007568.1007631}{doi:\nolinkurl{10.1145/1007568.1007631}}
 
 
 \bibitem[Sabelfeld and Sands(2009)]%
@@ -265,9 +252,7 @@
   \bibinfo{volume}{17}, \bibinfo{number}{5} (\bibinfo{year}{2009}),
   \bibinfo{pages}{517--548}.
 \newblock
-\urldef\tempurl%
-\url{https://doi.org/10.3233/JCS-2009-0352}
-\showDOI{\tempurl}
+\href{https://doi.org/10.3233/JCS-2009-0352}{doi:\nolinkurl{10.3233/JCS-2009-0352}}
 
 
 \bibitem[Schultz and Liskov(2013)]%
@@ -278,9 +263,7 @@
   Databases}. In \bibinfo{booktitle}{\emph{Proceedings of the 8th ACM European
   Conference on Computer Systems}}. \bibinfo{pages}{43--56}.
 \newblock
-\urldef\tempurl%
-\url{https://doi.org/10.1145/2465351.2465357}
-\showDOI{\tempurl}
+\href{https://doi.org/10.1145/2465351.2465357}{doi:\nolinkurl{10.1145/2465351.2465357}}
 
 
 \bibitem[Song et~al\mbox{.}(2024)]%
@@ -292,7 +275,6 @@
   Meng}, {and} \bibinfo{person}{Rui Hou}.} \bibinfo{year}{2024}\natexlab{}.
 \newblock \bibinfo{title}{The Early Bird Catches the Leak: Unveiling Timing
   Side Channels in {LLM} Serving Systems}.
-\newblock
 \newblock
 \newblock
 \shownote{arXiv:2409.20002}.
@@ -323,7 +305,6 @@
   \bibinfo{person}{Yinqian Zhang}.} \bibinfo{year}{2026}\natexlab{a}.
 \newblock \bibinfo{title}{{CachePrune}: Privacy-Aware and Fine-Grained {KV}
   Cache Sharing for Efficient {LLM} Inference}.
-\newblock
 \newblock
 \newblock
 \shownote{arXiv:2605.23640}.

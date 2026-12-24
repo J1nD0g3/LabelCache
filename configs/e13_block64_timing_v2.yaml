@@ -1,0 +1,13 @@
+# Rerun on the final C3 (reader keys, label-scoped refresh), for the paper's timing claims.
+exp: e13_block64_timing
+url: http://localhost:8000
+gpu: "0"
+server_extra: --block-size 64
+lengths: [1024, 2048]
+reps: 600
+warmup: 20
+seed: 20
+prewarm_client: true
+bg_qps: 0
+readers: 3
+c3: final

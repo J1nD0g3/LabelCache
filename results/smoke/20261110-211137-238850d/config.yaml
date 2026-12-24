@@ -1,0 +1,5 @@
+exp: smoke
+url: http://localhost:8000
+gpu: '4'
+prompt_tokens: 2048
+warmup: 20

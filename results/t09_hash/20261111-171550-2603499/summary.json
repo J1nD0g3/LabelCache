@@ -1,0 +1,26 @@
+{
+  "patched_1024": {
+    "vllm_file": "cs506-store/vllm/vllm/__init__.py",
+    "tokens": 1024,
+    "us_per_block_unlabeled": 2.568038325989619,
+    "us_per_block_labeled": 3.467444912530482
+  },
+  "patched_2048": {
+    "vllm_file": "cs506-store/vllm/vllm/__init__.py",
+    "tokens": 2048,
+    "us_per_block_unlabeled": 2.5449962777202018,
+    "us_per_block_labeled": 3.420585926505737
+  },
+  "stock_1024": {
+    "vllm_file": "cs506/.venv/lib/python3.12/site-packages/vllm/__init__.py",
+    "tokens": 1024,
+    "us_per_block_unlabeled": 2.0780935301445425,
+    "us_per_block_labeled": 2.563499947427772
+  },
+  "stock_2048": {
+    "vllm_file": "cs506/.venv/lib/python3.12/site-packages/vllm/__init__.py",
+    "tokens": 2048,
+    "us_per_block_unlabeled": 2.1321443455235567,
+    "us_per_block_labeled": 2.347300323890522
+  }
+}

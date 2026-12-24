@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="241pt" height="117pt" viewBox="0 0 241 117">
+<defs><clipPath id="plot33280"><rect x="25.56" y="35.86" width="96.92" height="61.37"/></clipPath><clipPath id="plot98016"><rect x="132.09" y="35.86" width="103.91" height="61.37"/></clipPath></defs>
+<line x1="25.56" y1="87.42" x2="122.49" y2="87.42" stroke="#BFBFBF" stroke-width="0.4" stroke-dasharray="2.4 1.6"/>
+<line x1="25.56" y1="62.87" x2="122.49" y2="62.87" stroke="#BFBFBF" stroke-width="0.4" stroke-dasharray="2.4 1.6"/>
+<line x1="25.56" y1="38.32" x2="122.49" y2="38.32" stroke="#BFBFBF" stroke-width="0.4" stroke-dasharray="2.4 1.6"/>
+<path d="M29.15,38.32 L51.59,38.32 L74.03,38.32 L96.46,38.32 L118.90,38.32 L118.90,38.32 L96.46,42.59 L74.03,49.98 L51.59,50.39 L29.15,54.22 Z" fill="#E3E3E3" stroke="none"/>
+<path d="M29.15,54.22 L51.59,50.39 L74.03,49.98 L96.46,42.59 L118.90,38.32 L118.90,92.14 L96.46,93.33 L74.03,84.08 L51.59,79.62 L29.15,71.93 Z" fill="#B7C6DB" stroke="none"/>
+<path d="M25.56,38.32 L122.49,38.32" fill="none" stroke="#000000" stroke-width="0.8" stroke-dasharray="2.4 1.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M29.15,71.93 L51.59,79.62 L74.03,84.08 L96.46,93.33 L118.9,92.14" fill="none" stroke="#7F7F7F" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot33280)"/>
+<polygon points="29.15,70.21 30.79,73.14 27.52,73.14" fill="#7F7F7F" stroke="#000000" stroke-width="0.45"/>
+<polygon points="51.59,77.89 53.23,80.82 49.95,80.82" fill="#7F7F7F" stroke="#000000" stroke-width="0.45"/>
+<polygon points="74.03,82.35 75.67,85.28 72.39,85.28" fill="#7F7F7F" stroke="#000000" stroke-width="0.45"/>
+<polygon points="96.46,91.6 98.1,94.54 94.82,94.54" fill="#7F7F7F" stroke="#000000" stroke-width="0.45"/>
+<polygon points="118.9,90.41 120.54,93.35 117.26,93.35" fill="#7F7F7F" stroke="#000000" stroke-width="0.45"/>
+<path d="M29.15,54.22 L51.59,50.39 L74.03,49.98 L96.46,42.59 L118.9,38.32" fill="none" stroke="#1D3557" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot33280)"/>
+<circle cx="29.15" cy="54.22" r="1.5" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="51.59" cy="50.39" r="1.5" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="74.03" cy="49.98" r="1.5" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="96.46" cy="42.59" r="1.5" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="118.9" cy="38.32" r="1.5" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<text font-family="Inter"><tspan x="52.33" y="29.55" font-size="7" font-weight="700" fill="#000000">Products</tspan></text>
+<text font-family="Inter"><tspan x="33.23" y="65.44" font-size="6.5" font-weight="700" fill="#1D3557">+7</tspan></text>
+<text font-family="Inter"><tspan x="104.59" y="67.59" font-size="6.5" font-weight="700" fill="#1D3557">+22</tspan></text>
+<text font-family="Inter"><tspan x="59.25" y="67.03" font-size="6.5" font-weight="500" fill="#000000">gain</tspan><tspan x="74.25" y="67.03" font-size="6.5" font-weight="500" fill="#000000">from</tspan><tspan x="62.41" y="74.7" font-size="6.5" font-weight="500" fill="#000000">sharing</tspan></text>
+<text font-family="Inter"><tspan x="27.36" y="44.65" font-size="6" font-weight="500" fill="#000000">cost</tspan><tspan x="41.32" y="44.65" font-size="6" font-weight="500" fill="#000000">of</tspan><tspan x="48.82" y="44.65" font-size="6" font-weight="500" fill="#000000">hiding</tspan></text>
+<line x1="132.09" y1="87.42" x2="236" y2="87.42" stroke="#BFBFBF" stroke-width="0.4" stroke-dasharray="2.4 1.6"/>
+<line x1="132.09" y1="62.87" x2="236" y2="62.87" stroke="#BFBFBF" stroke-width="0.4" stroke-dasharray="2.4 1.6"/>
+<line x1="132.09" y1="38.32" x2="236" y2="38.32" stroke="#BFBFBF" stroke-width="0.4" stroke-dasharray="2.4 1.6"/>
+<path d="M135.94,38.32 L159.99,38.32 L184.04,38.32 L208.10,38.32 L232.15,38.32 L232.15,38.34 L208.10,39.93 L184.04,40.96 L159.99,40.87 L135.94,42.13 Z" fill="#E3E3E3" stroke="none"/>
+<path d="M135.94,42.13 L159.99,40.87 L184.04,40.96 L208.10,39.93 L232.15,38.34 L232.15,52.64 L208.10,52.03 L184.04,49.69 L159.99,47.11 L135.94,45.72 Z" fill="#B7C6DB" stroke="none"/>
+<path d="M132.09,38.32 L236,38.32" fill="none" stroke="#000000" stroke-width="0.8" stroke-dasharray="2.4 1.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M135.94,45.72 L159.99,47.11 L184.04,49.69 L208.1,52.03 L232.15,52.64" fill="none" stroke="#7F7F7F" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot98016)"/>
+<polygon points="135.94,43.99 137.58,46.92 134.3,46.92" fill="#7F7F7F" stroke="#000000" stroke-width="0.45"/>
+<polygon points="159.99,45.38 161.63,48.31 158.35,48.31" fill="#7F7F7F" stroke="#000000" stroke-width="0.45"/>
+<polygon points="184.04,47.97 185.68,50.9 182.41,50.9" fill="#7F7F7F" stroke="#000000" stroke-width="0.45"/>
+<polygon points="208.1,50.31 209.74,53.24 206.46,53.24" fill="#7F7F7F" stroke="#000000" stroke-width="0.45"/>
+<polygon points="232.15,50.92 233.79,53.85 230.51,53.85" fill="#7F7F7F" stroke="#000000" stroke-width="0.45"/>
+<path d="M135.94,42.13 L159.99,40.87 L184.04,40.96 L208.1,39.93 L232.15,38.34" fill="none" stroke="#1D3557" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot98016)"/>
+<circle cx="135.94" cy="42.13" r="1.5" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="159.99" cy="40.87" r="1.5" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="184.04" cy="40.96" r="1.5" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="208.1" cy="39.93" r="1.5" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="232.15" cy="38.34" r="1.5" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<text font-family="Inter"><tspan x="168.09" y="29.55" font-size="7" font-weight="700" fill="#000000">Hospital</tspan></text>
+<text font-family="Inter"><tspan x="219.18" y="47.85" font-size="6.5" font-weight="700" fill="#1D3557">+6</tspan></text>
+<rect x="51.66" y="1" width="137.68" height="11.6" fill="white" stroke="#000" stroke-width="0.5"/>
+<line x1="54.46" y1="6.8" x2="67.46" y2="6.8" stroke="#000000" stroke-width="1.2" stroke-dasharray="2.4 1.6"/>
+<text font-family="Inter"><tspan x="69.46" y="9.16" font-size="6.5" font-weight="500" fill="#000000">No</tspan><tspan x="80.04" y="9.16" font-size="6.5" font-weight="500" fill="#000000">defense</tspan></text>
+<line x1="110.71" y1="6.8" x2="123.71" y2="6.8" stroke="#1D3557" stroke-width="1.2"/>
+<text font-family="Inter"><tspan x="125.71" y="9.16" font-size="6.5" font-weight="700" fill="#000000">Ours</tspan></text>
+<line x1="146.55" y1="6.8" x2="159.55" y2="6.8" stroke="#7F7F7F" stroke-width="1.2"/>
+<text font-family="Inter"><tspan x="161.55" y="9.16" font-size="6.5" font-weight="500" fill="#000000">Per-role</tspan></text>
+<rect x="17.02" y="14.3" width="6" height="6" fill="#B7C6DB" stroke="#000" stroke-width="0.5"/>
+<text font-family="Inter"><tspan x="25.02" y="19.66" font-size="6.5" font-weight="500" fill="#000000">gain</tspan><tspan x="40.02" y="19.66" font-size="6.5" font-weight="500" fill="#000000">from</tspan><tspan x="56.31" y="19.66" font-size="6.5" font-weight="500" fill="#000000">sharing</tspan><tspan x="81.29" y="19.66" font-size="6.5" font-weight="500" fill="#000000">across</tspan><tspan x="103.78" y="19.66" font-size="6.5" font-weight="500" fill="#000000">roles</tspan></text>
+<rect x="124.55" y="14.3" width="6" height="6" fill="#E3E3E3" stroke="#000" stroke-width="0.5"/>
+<text font-family="Inter"><tspan x="132.55" y="19.66" font-size="6.5" font-weight="500" fill="#000000">cost</tspan><tspan x="147.67" y="19.66" font-size="6.5" font-weight="500" fill="#000000">of</tspan><tspan x="155.8" y="19.66" font-size="6.5" font-weight="500" fill="#000000">hiding</tspan><tspan x="176.67" y="19.66" font-size="6.5" font-weight="500" fill="#000000">ad-hoc</tspan><tspan x="200.71" y="19.66" font-size="6.5" font-weight="500" fill="#000000">queries</tspan></text>
+<rect x="25.56" y="35.86" width="96.92" height="61.37" fill="none" stroke="#000" stroke-width="0.75"/>
+<line x1="23.56" y1="87.42" x2="25.56" y2="87.42" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="13.68" y="89.78" font-size="6.5" font-weight="500" fill="#000000">80</tspan></text>
+<line x1="23.56" y1="62.87" x2="25.56" y2="62.87" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="13.67" y="65.23" font-size="6.5" font-weight="500" fill="#000000">90</tspan></text>
+<line x1="23.56" y1="38.32" x2="25.56" y2="38.32" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="10.88" y="40.68" font-size="6.5" font-weight="500" fill="#000000">100</tspan></text>
+<text font-family="Inter" transform="rotate(-90 4.75 66.55)"><tspan x="-38.17" y="69.28" font-size="7.5" font-weight="600" fill="#000000">Saved,</tspan><tspan x="-11.6" y="69.28" font-size="7.5" font-weight="600" fill="#000000">%</tspan><tspan x="-2.18" y="69.28" font-size="7.5" font-weight="600" fill="#000000">of</tspan><tspan x="7.19" y="69.28" font-size="7.5" font-weight="600" fill="#000000">no</tspan><tspan x="18.24" y="69.28" font-size="7.5" font-weight="600" fill="#000000">defense</tspan></text>
+<line x1="29.15" y1="97.24" x2="29.15" y2="99.24" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="27.06" y="105.76" font-size="6.5" font-weight="500" fill="#000000">0</tspan></text>
+<line x1="74.03" y1="97.24" x2="74.03" y2="99.24" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="69.97" y="105.76" font-size="6.5" font-weight="500" fill="#000000">50</tspan></text>
+<line x1="118.9" y1="97.24" x2="118.9" y2="99.24" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="113.35" y="105.76" font-size="6.5" font-weight="500" fill="#000000">100</tspan></text>
+<text font-family="Inter"><tspan x="32.64" y="114.2" font-size="7.5" font-weight="600" fill="#000000">Scheduled</tspan><tspan x="73.15" y="114.2" font-size="7.5" font-weight="600" fill="#000000">queries</tspan><tspan x="102.29" y="114.2" font-size="7.5" font-weight="600" fill="#000000">(%)</tspan></text>
+<rect x="132.09" y="35.86" width="103.91" height="61.37" fill="none" stroke="#000" stroke-width="0.75"/>
+<line x1="130.09" y1="87.42" x2="132.09" y2="87.42" stroke="#000" stroke-width="0.6"/>
+<line x1="130.09" y1="62.87" x2="132.09" y2="62.87" stroke="#000" stroke-width="0.6"/>
+<line x1="130.09" y1="38.32" x2="132.09" y2="38.32" stroke="#000" stroke-width="0.6"/>
+<line x1="135.94" y1="97.24" x2="135.94" y2="99.24" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="133.84" y="105.76" font-size="6.5" font-weight="500" fill="#000000">0</tspan></text>
+<line x1="184.04" y1="97.24" x2="184.04" y2="99.24" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="179.99" y="105.76" font-size="6.5" font-weight="500" fill="#000000">50</tspan></text>
+<line x1="232.15" y1="97.24" x2="232.15" y2="99.24" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="226.61" y="105.76" font-size="6.5" font-weight="500" fill="#000000">100</tspan></text>
+<text font-family="Inter"><tspan x="142.65" y="114.2" font-size="7.5" font-weight="600" fill="#000000">Scheduled</tspan><tspan x="183.17" y="114.2" font-size="7.5" font-weight="600" fill="#000000">queries</tspan><tspan x="212.31" y="114.2" font-size="7.5" font-weight="600" fill="#000000">(%)</tspan></text>
+</svg>

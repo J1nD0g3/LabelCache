@@ -1,0 +1,19 @@
+# The repeated-measurement attacker with its own prefix warmed before every trial (as in
+# single-shot) and at least 100 true guesses per scenario: ten trials per guess (cache reset and victim rerun
+# before each), a hit on 5 of 10 fast trials.
+exp: e15_attack_repeat
+url: http://localhost:8001
+gpu: "1"
+seed: 0
+warmup: 20
+victim_batch: 100
+n_candidates: 2
+n_employees: 1200
+calib_pairs: 30
+trials: 10
+votes: 5
+conditions:
+  - {scenario: diagnosis, mode: upper_bound, delay_s: 0, bg_qps: 0, known_after: 15, n_targets: 100, policy: no_defense, target_seed: 1}
+  - {scenario: diagnosis, mode: upper_bound, delay_s: 0, bg_qps: 0, known_after: 15, n_targets: 100, policy: ours, target_seed: 1}
+  - {scenario: layoff, mode: upper_bound, delay_s: 0, bg_qps: 0, known_after: 15, n_targets: 200, policy: no_defense, target_seed: 1}
+  - {scenario: layoff, mode: upper_bound, delay_s: 0, bg_qps: 0, known_after: 15, n_targets: 200, policy: ours, target_seed: 1}

@@ -1,0 +1,28 @@
+exp: e30_batch_invariant_cost
+url: http://localhost:8000
+gpu: '0'
+server_tag: batch_invariant
+mode: single
+concurrency: 64
+max_tokens: 16
+repeats: 2
+warmup: 20
+base_gen:
+  n_users: 1
+  n_roles: 1
+  overlap: 0.0
+  rows_per_query: 200
+  queries_per_user: 3
+  seed: 0
+policies:
+- - no_defense
+  - original
+workloads:
+- name: hospital
+  settings:
+  - context_tokens: 0
+  - context_tokens: 2048
+- name: liu_products
+  settings:
+  - context_tokens: 0
+  - context_tokens: 2048

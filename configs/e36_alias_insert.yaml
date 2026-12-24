@@ -1,0 +1,5 @@
+# Time to insert 256 reader aliases (a 2k-token prompt with two readers) by whether the readers' keys
+# already hold a block; insert_alias (patch) against vLLM's insert.
+exp: e36_alias_insert
+aliases: 256
+reps: 2000

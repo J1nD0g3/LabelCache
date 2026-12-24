@@ -1,0 +1,32 @@
+# Local-only secrets
+.env
+env.local.sh
+
+# Large or machine-local data (kept on nvme, not in git)
+.venv
+venv/
+data
+logs
+results_raw
+docs/*.pdf
+hf/
+.cache/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.out

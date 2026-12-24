@@ -1,0 +1,175 @@
+{
+  "results": [
+    {
+      "name": "summary_doctor",
+      "db": "hospital",
+      "role": "Doctor",
+      "c1": {
+        "checks": 1272,
+        "violations": 0,
+        "examples": []
+      },
+      "naive": {
+        "checks": 1272,
+        "violations": 0,
+        "examples": []
+      }
+    },
+    {
+      "name": "summary_nurse",
+      "db": "hospital",
+      "role": "Nurse",
+      "c1": {
+        "checks": 1272,
+        "violations": 0,
+        "examples": []
+      },
+      "naive": {
+        "checks": 1272,
+        "violations": 0,
+        "examples": []
+      }
+    },
+    {
+      "name": "reminder_flagged",
+      "db": "hospital",
+      "role": "Doctor",
+      "c1": {
+        "checks": 48,
+        "violations": 0,
+        "examples": []
+      },
+      "naive": {
+        "checks": 2001,
+        "violations": 1908,
+        "examples": [
+          {
+            "reader": "Nurse",
+            "prefix_end": "efly in plain English.\n\nWrite a reminder.\n\nname: Terra Feil\n",
+            "in_original": false
+          },
+          {
+            "reader": "Nurse",
+            "prefix_end": " in plain English.\n\nWrite a reminder.\n\nname: Elvira Windler\n",
+            "in_original": false
+          },
+          {
+            "reader": "Nurse",
+            "prefix_end": "ish.\n\nWrite a reminder.\n\nname: Weldon Yundt\nage: 33\n\nAnswer:",
+            "in_original": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "chronic_count_by_city",
+      "db": "hospital",
+      "role": "Doctor",
+      "c1": {
+        "checks": 2886,
+        "violations": 0,
+        "examples": []
+      },
+      "naive": {
+        "checks": 2892,
+        "violations": 0,
+        "examples": []
+      }
+    },
+    {
+      "name": "exit_interview",
+      "db": "hr",
+      "role": "HR",
+      "c1": {
+        "checks": 171,
+        "violations": 0,
+        "examples": []
+      },
+      "naive": {
+        "checks": 28074,
+        "violations": 27668,
+        "examples": [
+          {
+            "reader": "Employee",
+            "prefix_end": "view invitation.\n\nname: Frances Garcia Z.\ndepartment: Sales\n",
+            "in_original": false
+          },
+          {
+            "reader": "Employee",
+            "prefix_end": "rview invitation.\n\nname: Gabriel Silva L.\ndepartment: Sales\n",
+            "in_original": false
+          },
+          {
+            "reader": "Employee",
+            "prefix_end": "invitation.\n\nname: Jordan Brown\ndepartment: Sales\nteam: SMB\n",
+            "in_original": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "salary_by_team",
+      "db": "hr",
+      "role": "HR",
+      "c1": {
+        "checks": 246,
+        "violations": 0,
+        "examples": []
+      },
+      "naive": {
+        "checks": 6546,
+        "violations": 5040,
+        "examples": [
+          {
+            "reader": "Employee",
+            "prefix_end": "\nIs the team paid fairly?\n\nteam: Audit\navg_salary: 108033.1\n",
+            "in_original": false
+          },
+          {
+            "reader": "Employee",
+            "prefix_end": "Is the team paid fairly?\n\nteam: Tier2\navg_salary: 138142.86\n",
+            "in_original": true
+          },
+          {
+            "reader": "Employee",
+            "prefix_end": "am paid fairly?\n\nteam: Payroll\navg_salary: 125336.7\n\nAnswer:",
+            "in_original": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "directory_employee",
+      "db": "hr",
+      "role": "Employee",
+      "c1": {
+        "checks": 906,
+        "violations": 0,
+        "examples": []
+      },
+      "naive": {
+        "checks": 18516,
+        "violations": 17100,
+        "examples": [
+          {
+            "reader": "Manager_Accounting",
+            "prefix_end": "72 alcohol\nteam: Events\nmanager: x546618824 smoking\n\nAnswer:",
+            "in_original": false
+          },
+          {
+            "reader": "Manager_Accounting",
+            "prefix_end": "epartment: Finance\nteam: FP&A\nmanager: Quinn Romero\n\nAnswer:",
+            "in_original": true
+          },
+          {
+            "reader": "Manager_Accounting",
+            "prefix_end": "t: x908381291 flu\nteam: Payroll\nmanager: x359321777 alcohol\n",
+            "in_original": false
+          }
+        ]
+      }
+    }
+  ],
+  "c1_violations": 0,
+  "naive_violations": 51716
+}

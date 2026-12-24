@@ -1,0 +1,12 @@
+# Rerun on the final C3 (reader keys, label-scoped refresh), for the paper's timing claims.
+exp: e32_timing_batch_invariant
+url: http://localhost:8001
+gpu: "1"
+lengths: [1024, 2048]
+reps: 500
+warmup: 20
+seed: 10
+prewarm_client: true
+bg_qps: 0
+readers: 3
+c3: final

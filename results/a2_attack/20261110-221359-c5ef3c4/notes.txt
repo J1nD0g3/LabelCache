@@ -1,0 +1,1 @@
+20261110-221359-c5ef3c4: stopped after condition 15 of 21 (conditions 0-14 kept). Delay conditions are rerun in a separate run with three warm-up requests after the delay, because an idle GPU's first request is slow and flipped the probe/control comparison (layoff delay 10 s: FPR 60%).

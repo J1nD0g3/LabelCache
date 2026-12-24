@@ -1,0 +1,13 @@
+exp: e20_task_quality
+url: http://localhost:8000
+gpu: '0'
+seed: 0
+concurrency: 32
+max_tokens: 4
+layouts:
+- original
+- ggr
+- label_nopad
+tasks:
+- movies
+- products

@@ -1,0 +1,481 @@
+\documentclass[sigconf,9pt,nonacm]{acmart}
+\settopmatter{printfolios=true,printacmref=false,authorsperrow=4}
+\setcopyright{none}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmDOI{}
+\acmISBN{}
+
+\usepackage{booktabs}
+\usepackage{xspace}
+\setlength{\emergencystretch}{1.5em}
+\input{numbers}
+
+\newcommand{\sys}{LabelCache\xspace}
+\newcommand{\figdir}{figs/out}
+\newcommand{\readers}{\mathit{readers}}
+
+\begin{document}
+
+\title{Share Only What They May Read: Policy-Aware Prefix Caching for LLM-Powered SQL}
+
+\author{Jin Heo}
+\affiliation{\institution{KAIST}\city{Daejeon}\country{South Korea}}
+\author{Gunhee Ahn}
+\affiliation{\institution{KAIST}\city{Daejeon}\country{South Korea}}
+\author{Dongwoo Kim}
+\affiliation{\institution{KAIST}\city{Daejeon}\country{South Korea}}
+\author{Jinheon Lee}
+\affiliation{\institution{KAIST}\city{Daejeon}\country{South Korea}}
+
+\begin{abstract}
+SQL engines now call a large language model on every row, and the serving engine's prefix cache makes these queries
+\nMotivApc{} faster. The same cache leaks what access policies hide: timing one probe per guess, and knowing the
+template text after the guess, a database user tells whether a diagnosis it may not read is right at \nAttDiagTpr\%
+true and \nAttDiagFpr\% false positives. Per-user cache keys stop this but share nothing. We present \sys, which
+shares a cached prefix only among the roles that may read it. The database labels each prompt span with those roles,
+following implicit flows through filters and row policies and limiting ad-hoc queries to the roles above their
+issuer, and a small vLLM patch keys each cached block by its label, so a denied lookup takes a miss's code path. On vLLM,
+no hit-timing, refresh, pinning, or allocation attack we wrote learns a hidden cell, row, or query choice; result
+sizes, KV numerics, and a sub-millisecond timing shift still leak. Under our role hierarchies, \sys saves within
+\nUpNoneGapMax{} points of an undefended cache's prefill, more than any other defense that stops these attacks, and
+hiding ad-hoc queries costs \nMtLowNoneZeroRng\% in p95 latency on Products.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+LLM-powered SQL lets analysts call a model inside a query, such as \texttt{SELECT LLM('Summarize', name, notes)
+FROM patients}. Warehouses and engines such as LOTUS and FlockMTL~\cite{lotus,flockmtl} offer it, and evaluated row by row
+it sends one prompt per row to a serving system such as vLLM~\cite{vllm}. The prompts share their template and often their leading values, so automatic prefix caching
+(APC) makes a 200-row query \nMotivApcZero{} faster, and up to \nMotivApcMax{} faster with 2,048 tokens of shared worked examples.
+
+APC is also a timing side channel~\cite{earlybird,promptpeek}. On our setup, a 2,048-token prompt takes \nTtftMiss\,ms to its first token when it is
+computed and \nTtftHit\,ms when it is cached. In a database, this channel crosses an access-control boundary. A
+receptionist who may read patients' names and ages, but not their diagnoses, can send a doctor's summary prompt with
+a guessed diagnosis. The guess that comes back fast is the diagnosis: with no defense, one timed probe per guess,
+knowing the template text after it, finds it at \nAttDiagTpr\% true and \nAttDiagFpr\% false positives (\S\ref{sec:eval}). Filters leak too. If HR drafts exit interviews
+for the employees on a hidden layoff list, a probe of the same template with one name reveals whether that employee
+is on the list.
+
+Existing defenses share too little or leak (\S\ref{sec:related}). Per-user keys (vLLM's \texttt{cache\_salt}) give up
+all sharing between users and keep only \nMxUser\% of the prefill an undefended cache saves at our base setting
+(\nMxUserProd\% on Products), leaving the rest for a policy-aware cache to win back. Per-role keys keep a doctor from reusing a nurse's prompt although both may read the
+diagnosis, and keep \nMxRole\% (\nMxRoleProd\%). Boundary salts~\cite{kvgov}, sensitive-span
+detectors~\cite{safekv}, and reuse monitors~\cite{cachesolidarity} share more but, in our tests (Figure~\ref{fig:matrix}),
+leak a value, a hidden filter's result, or a query's choice.
+
+The problem is to share a prefix cache among a database's users as far as its access policies allow, and no
+further: a role $r$ may hit a cached prefix $p$ only if $r \in \readers(p)$, the roles that may read everything $p$
+reveals, and under that rule the cache should save as much prefill as it can. The database already knows who may
+read each value in each prompt, since its policies and the query determine the roles that may read every span, so
+the cache can key on that set. Three things make this hard. First, a prompt reveals more than its values. Its
+existence reveals the filters its row passed (implicit flow), and a hit reveals that someone computed it
+(\emph{query activity}): if a doctor drafts HIV care plans for its patients with HIV, a receptionist who finds them
+cached learns who has HIV, though it may read every value in them. So $r$ must also be allowed to read everything
+the issuer of $p$ may have used to choose it. Second, reuse stops at the first block whose readers differ, so where
+labels change in a prompt decides how much is shared. Third, the engine must enforce the rule without opening a new
+signal: a denied lookup must look like an ordinary miss, and a hit across roles must not show in which shared KV
+blocks are refreshed, held, or evicted.
+
+This paper presents \sys, a policy-aware prefix cache for LLM-powered SQL (Figure~\ref{fig:overview}). The database
+labels each prompt span with the roles that may read it, prompts put broad labels first, and vLLM caches each block
+under the keys of exactly those roles. The keying generalizes salts~\cite{kvgov}; unlike salts, our labels stay
+sound for implicit flows and for queries chosen from what users read. Our contributions are:
+\begin{itemize}
+\item We define prefix caching under database access control, covering implicit flows and query activity, and state
+  its security goal as noninterference (\S\ref{sec:bg}).
+\item \textbf{C1:} we derive span labels from access policies through projections, joins, filters, row policies, and
+  aggregates, and label ad-hoc queries for the roles above their issuer (\S\ref{sec:design}).
+\item \textbf{C2:} we lay out prompts so that labels narrow late.
+\item \textbf{C3:} we build a reader-keyed prefix cache in vLLM in which a denied lookup takes a miss's code path and a hit
+  on a lower role's block is served from a private copy whose original stays evictable as on a miss.
+\item We find that a hit can reveal what a user chose to query even when every value in it is readable, that a
+  cross-role copy closes the memory channels only if its original is released before the requester allocates, and
+  that the lead over per-role keys rests on role hierarchies (per-role keys win under \nRandUpNeg\% of random column
+  grants).
+\item We show on vLLM with Llama-3-8B that none of our hit-timing, refresh, pinning, or allocation attacks learns a
+  hidden cell, row, or query choice under \sys; of the per-user, per-role, boundary-salt, SafeKV-style, and
+  CacheSolidarity-style defenses, only per-user and per-role keys also stop them all, and both keep less reuse at our
+  base setting (\S\ref{sec:eval}--\ref{sec:capacity}).
+\end{itemize}
+
+\begin{figure*}[t]
+  \includegraphics[width=\textwidth]{\figdir/overview.pdf}
+  \caption{\sys's three parts on one query. When the doctor's summary is a scheduled job, a nurse reuses it,
+  diagnosis included, and a receptionist's guess misses like a cold prefill.}
+  \label{fig:overview}
+\end{figure*}
+
+\section{Background and Threat Model}\label{sec:bg}
+
+\paragraph{Prefix caching.} vLLM splits a prompt into 16-token blocks. It identifies each full block by a hash of its
+parent's hash and its tokens, and a request reuses the longest chain of cached blocks.
+\texttt{cache\_salt} salts the first block's hash.
+
+\paragraph{Threat model.} Each user acts under one role at a time; a role whose row predicate depends on the user
+counts as one role per user, and a user with two roles observes under each. The database enforces row predicates and column grants and is the engine's only client; it does
+not forward \texttt{cached\_tokens}, cache metrics, or KV events, runs a query to completion before sending any prompt, returns
+text but not log-probabilities, and admits prompts by public information such as per-column token budgets. The
+attacker is a database user that writes its own queries, including template text, filters, aliases, and literals,
+observes their latency, and does not collude with users of other roles. Other users may choose their queries from anything they may read,
+and their role and those above it may see that activity. The attacker
+wins if it learns a value, or a row's presence, that its policy hides. We assume collision-resistant block hashes~\cite{cachemecatchyou} and
+cache keys that are equal only when both the role and the policy epoch (bumped on every policy or role change)
+are. Compute contention (\S\ref{sec:capacity}), numerics of reused KV (\S\ref{sec:outputs}), and a compromised database or engine are out of scope;
+\S\ref{sec:capacity} treats KV memory.
+
+\paragraph{Problem.} A database holds tables and policies, tuples \textit{(role, table, row predicate, readable
+columns)}. Users issue LLM-powered SQL queries, each of which sends one prompt per row or group to a shared serving
+engine. For a prompt prefix $p$, $\readers(p)$ is the set of roles that may read everything $p$ reveals. With $V_r$
+the cells and row presences role $r$'s policies let it read, $r \in \readers(p)$ if and only if (a) every cell or row
+presence that $p$'s text or existence depends on lies in $V_r$, and (b) $p$'s
+query was scheduled or its issuer is at or below $r$ (\S\ref{sec:design}). We seek cache keys and a
+prompt layout that maximize the prefill saved, the share of prompt tokens served from the cache, subject to P1 and P2.
+
+\paragraph{Goal.} \textbf{P1} is the rule of \S\ref{sec:intro}: a request by role $r$ hits a block only if $r \in \readers$ of the
+whole prefix up to that block, as built by the request that computed it. As noninterference~\cite{goguen1982}: if policies are public and every user's queries and their timing
+depend only on what it may read (so the channels of \S\ref{sec:capacity}--\ref{sec:outputs} do not inform them), then the prefixes $r$ can hit do not depend on data outside $r$'s view (though which of them are still cached can, \S\ref{sec:capacity}). \textbf{P2}: a lookup that P1
+denies takes the code path of a miss on a never-computed prefix; \S\ref{sec:timing} measures how well one
+observation tells them apart.
+
+\section{Design}\label{sec:design}
+
+\subsection{C1: Labels from Access Policies}
+
+C1 must label a prompt with everything its existence and text reveal: its values, the filters its row passed, and
+the choices of the user who issued the query, as information-flow control does~\cite{denning1976,ifdb}. A label is a set of roles, and a policy is a tuple \textit{(role,
+table, row predicate, readable columns)}. \sys rewrites a query for its issuer's role, rejecting unreadable columns
+and adding the row predicate (the Truman model~\cite{rizvi2004}). C1 checks every node of the parsed query against an allow-list (selections,
+projections, flat inner joins, filters, and aggregates over explicit columns, with comparisons and a few functions)
+and rejects the rest, such as \texttt{ORDER BY}, \texttt{LIMIT}, subqueries, and nested LLM calls, so the grant check and the lineage
+see every input (\texttt{LIMIT} makes a row's prompt depend on other rows, so it would need the scan's scope, as
+aggregates do). A provenance query returns the rows behind each prompt. C1 runs in front of DuckDB, parses with
+sqlglot, and labels a query in \nEeCOneMsLo--\nEeCOneMsHi\,ms on average. The \emph{scan's scope} is the issuer plus
+the roles that see every scanned row. Each span gets a label.
+(1) The row label, on every span: the issuer plus the roles with no row predicate on the tables involved,
+computed from the policies alone. (2) A projected column: the roles granted the column, intersected with the row
+label. (3) Filters, join conditions, and \texttt{GROUP BY} keys written by the user: the labels of their columns, on
+the whole prompt including its template, because a prompt exists only if its row passed them. (4) The issuer's own
+row predicate: the labels of its columns, applied the same way, with the issuer added back. (5) An aggregate: the
+scan's scope, since the rows it excluded also decide its value (this stops trackers~\cite{denning1979tracker}). (6) A literal or alias: the issuer's role; a computed
+argument also puts its columns' labels on the whole prompt, since a failed evaluation sends no prompt. (7) The
+instruction: a registered template, like a view, gets the filters' labels within the scan's scope; other
+instruction text gets the issuer's role.
+
+
+\emph{Activity flows up.} Whatever an issuer chooses, its rows, template, or timing, depends only on what it may
+read, so roles that may read all of that learn nothing from its activity. C1 limits every span of an ad-hoc query
+to these roles \emph{above} the issuer: roles granted every column the issuer may read and every column its row
+predicates use, with no row predicate of their own or the same one (for a user with several roles, the roles above
+all of them). As in Bell--LaPadula, information flows up: doctors are above nurses, both above receptionists and
+billing, and moderators above analysts. We call these \emph{up labels}. Queries the administrator scheduled
+whole, on a clock that no data triggers, keep their labels, since no user chose them (a declassification~\cite{sabelfeld2009}); opt-in \emph{open labels} treat every query as public.
+
+C1 evaluates user expressions only on the issuer's rows, behind a security barrier, and fetches values through casts
+that cannot fail, so a query fails only on values its labels cover (we assume declared column types and row predicates
+that cannot fail). Row predicates are checked at load to be functions of their own row, without subqueries, other
+tables, or volatile functions. A prefix's label, the intersection of its spans' labels, only narrows along the prompt; since every prompt starts
+with its instruction, every prefix label lies within the scan's scope, which implies the row-label and aggregate rules. If a prefix label ever drops the issuer's role,
+the rest of the prompt is keyed to the issuer alone (fail closed).
+
+\subsection{C2: Label-Aware Layout}
+
+Reuse stops at the first block whose label differs, so labels should change as late in the prompt as possible. With one role, ordering columns and rows is Liu et al.'s
+reordering problem, which they solve heuristically~\cite{liu2025optimizing}.
+\sys's heuristic orders a template's columns by the breadth of their labels, breaking ties by a fixed label order, and orders
+columns with the same label by how often their values repeat in the issuer's rows. It then sorts rows so that equal
+prefixes are adjacent, as Liu et al.'s GGR does~\cite{liu2025optimizing}. GGR also orders columns by their values, but the
+column order decides who reuses the next block, so it may depend only on values all those roles may read; \sys does
+not use GGR's. Padding label changes to block boundaries would cost up to
+\nAblPad{} points, so \sys does not pad.
+
+\subsection{C3: Reader-Keyed Prefix Cache}
+
+\sys enforces policy with the cache key rather than with a check. Each request carries \texttt{prefix\_labels}, a
+list of (token offset, own key, reader keys) triples. A key is an HMAC of the policy epoch and a role, or a user where
+C1 keys a prompt to one user. The database sends the issuer's role as the own key and the other roles of the prefix
+label as reader keys. vLLM hashes each block's unlabeled hash, which covers its tokens and its parent's, with the
+requester's own key, and looks every block up under that key only. A block that the request computes is also cached
+under the key of every reader in its prefix label, as an alias of the same KV block, so each reader finds it with its
+own lookup. vLLM drops all of a block's hashes on eviction. A hit on a block that a lower role computed, which so
+carries a key outside the requester's prefix label, is an \emph{up-hit}; vLLM serves it from a private copy keyed to the requester and releases the original before the request allocates, so allocation evicts what a miss would; an up-hit
+saves the prefill but takes memory as a miss does (\S\ref{sec:capacity}). The completion route accepts labels
+only with the database's token and signs them; unsigned or malformed labels key the request to itself alone,
+without aliases, and unlabeled requests hash as in stock vLLM. The patch adds \nPatchLines{} lines to \nPatchFiles{} files. Against stock vLLM on the same GPU, a labeled 2k-token hit takes
+\nHitFinalDiff\,ms more than stock's \nHitStock\,ms in the engine (\nHitFinalClientDiff\,ms at the client), a miss \nColdFinalDiff\,ms more, and unlabeled Products queries at \nEtwoStockRateLo--\nEtwoStockRateHi{}
+queries/s keep mean latency within \nEtwoStockMeanMax\%.
+
+\paragraph{Why P1 holds.} Let $L(p)$ be the label C1 gives prefix $p$, the intersection of its spans' labels.
+(i) Labels are conservative: every role in a span's label may read the span's value and its presence, and by the up-label rule lies at or
+above the issuer unless the query was scheduled, so $L(p) \subseteq \readers(p)$. (ii) The fail-closed rule keeps the issuer's role in every prefix label of its own
+requests. A block is cached under $r$'s key only if $r$ was in the prefix label of a request that computed it, so if
+$r$ hits a block with prefix $p$, then $r \in L(p) \subseteq \readers(p)$. (iii) Whether a prompt exists, and its
+text up to a block, depends only on values every role in that prefix's label may read: user expressions run only on
+the issuer's rows and cannot fail on a fetch, and every input that decides which rows or groups yield prompts, or
+whether evaluation fails, labels the whole prompt. Labels depend on policies and the query, not on data. (iv) A
+prompt whose label contains $r$ comes from a scheduled query or from an issuer at or below $r$, whose queries depend
+only on data $r$ may read. By induction over time, what such an issuer learned from hits came from issuers below
+it, and by assumption nothing else informed it. So these prompts, and the prefixes $r$ can hit, do not change with data outside $r$'s view.
+
+\paragraph{Testing noninterference.} We test P1 on \nNiQueries{} queries over our workloads and on \nFuzzCases{} one-table and
+\nFuzzTwoCases{} two-table random cases (row predicates on hidden columns, self-joins, filters in \texttt{ON},
+aliases, \texttt{CASE}, \texttt{GROUP BY}, failing expressions), rerunning
+each after changing data $r$ may not see. The prefixes whose label contains $r$ never change
+under \sys's labels, but do under labels from column grants alone in \nFuzzNaive{} of \nFuzzCases{} and
+\nFuzzTwoNaive{} of \nFuzzTwoCases{} cases, and the fuzzers catch the removal of \nMutEither{} of
+\nMutN{} labeling rules (the instruction's label implies two of the rest; a unit test catches the \texttt{GROUP BY}
+flow). For step (iv), issuers choose rows or templates from what they read, and we recompute every choice on the
+changed data: in \nAdaptCases{} cases open labels fail \nAdaptOpen{} and \sys none; in \nAdaptTwoCases{} more, with
+two tables, two-role users, scheduled queries, and choices from earlier hits, \sys fails none, and dropping the
+multi-role rule or either row-predicate condition of ``above'' fails \nAdaptTwoMulti, \nAdaptTwoPredcols, and
+\nAdaptTwoAnypred{} cases, respectively. These tests cover (i), (iii), and (iv) on our SQL fragment but are not proofs.
+
+\paragraph{Why P2 holds.} A denied lookup computes a key that is not in the cache, so it takes the lookup and prefill path of
+a prompt never seen; a lookup hashes one key per block, the requester's own, whatever is cached.
+Aliases are hashed only for blocks the request computes. Inserting them takes another branch when a reader already
+holds the block, and \nAliasInsLo--\nAliasInsHi\,$\mu$s
+per 2k-token prompt with two readers either way. An attacker gets one observation per guess, because its probe caches the guess under its own key; more need
+another role, a new policy epoch, or evicting its own probe, which also evicts the victim's block unless the victim
+reran its query.
+
+\section{Evaluation}
+\label{sec:eval}
+
+\paragraph{Setup.} One vLLM 0.33 server per RTX 3090 GPU (24\,GB) runs Llama-3-8B-Instruct in bf16 with 16-token
+blocks. Hospital (Synthea~\cite{synthea}) has doctors, nurses, receptionists, and billing; HR has HR, employees, and
+one manager role per team, restricted to its team's rows; Liu et al.'s Movies and Products
+tables~\cite{liu2025optimizing} have three roles with restricted columns. In the base setting, 16 users each issue
+four 20-row queries, half of whose rows come from a pool all users share, and KV memory equals the working set.
+Labels come from C1 in the SQL attacks, activity runs, and database runs, and elsewhere from a generator that matches C1 on each
+seed-0 base trace. vLLM
+replays of \sys and five baselines match our block-level simulator within \nSimVllmDiff\% of cached tokens (\nBsfSimDiff\% with 64-token blocks, \nRefReplayDiff\% with KV memory
+half the working set). Hit-timing, SQL, filter, and P2 runs, the output check, and end-to-end runs within KV memory
+predate copies or their release, which affect only higher roles' memory use.
+
+
+\paragraph{Baselines.} Per-user keys use \texttt{cache\_salt}. Boundary salts share the template and key the rest per
+user (KVGov~\cite{kvgov}). Per-role keys add the row-policy parameters, so HR's managers have one key per team. The
+per-prompt-label baseline gives the whole prompt one C1 label. SafeKV-style isolation~\cite{safekv} keys everything
+per user from the first span that keyword rules or a PII detector flags, and CacheSolidarity-style
+isolation~\cite{cachesolidarity} keeps its activator always on. Open labels treat
+queries as public. Figures call \sys ``Ours''.
+
+\subsection{Leakage}
+
+\begin{figure*}[t]
+  \includegraphics[width=\textwidth]{\figdir/matrix.pdf}
+  \caption{Every defense against every hit attack (left; advantage, TPR $-$ FPR) and the prefill it saves
+  (right; base setting, 5 trace seeds, each baseline at its best order). Memory (\S\ref{sec:capacity}): with copies,
+  \sys stops refresh, pinning, and allocation attacks as per-role keys do; result sizes leak under every defense.
+  Timing: single-shot probes on vLLM (\nPosDiag/\nNegDiag{} true/false diagnosis and \nPosLay/\nNegLay{} layoff
+  probes; CacheSolidarity simulated; SafeKV (PII) splits these prompts where boundary salts do; --: not run). SQL: a hit matches the victim block's key.}
+  \label{fig:matrix}
+\end{figure*}
+
+\paragraph{Timing attack.}
+For each guess the attacker caches its own copy of the prefix before the secret, times a probe that ends one token
+past the secret's block and a control of equal length with a random value, and calls a hit if the control is slower
+by more than half the calibrated miss--hit gap. With no defense on an idle
+server, and with the attacker knowing the 15 template tokens after the secret, the diagnosis guess reaches a
+true-positive rate (TPR) of \nAttDiagTpr\% at a false-positive rate (FPR) of \nAttDiagFpr\%, and the right one of 20
+candidates is the fastest for \nAttDiagTopOne\% of patients. The layoff probe reaches \nAttLayTpr\% at \nAttLayFpr\%.
+Figure~\ref{fig:matrix} (left) runs the same attack against every defense. Under \sys the advantage, TPR minus FPR, is
+\nAdvDiag{} points for diagnoses and \nAdvLay{} for the layoff list, within noise, the right candidate is
+fastest for \nAttOursTopOne\% of patients (chance), and the victim's block, never under the attacker's
+key, is served in \nServedOurs\% of probes.
+
+\paragraph{Attack variants.} Without known tokens after the secret, the
+threshold rule fires for only \nAttAlignZero\% of true guesses, though the right candidate is still fastest
+for \nAttAlignZeroTop\% of patients. At the SQL client the signal shrinks to
+\nDbGapLo--\nDbGapHi\,ms; no defense still gives \nDbNoneDiagTpr\% TPR at \nDbNoneDiagFpr\% FPR for diagnoses
+(\sys \nDbOursDiagTpr\% at \nDbOursDiagFpr\%, the victim's block never served). Under \nDbBgQps{} query/s of others'
+traffic, no defense falls to \nDbBgNoneDiagTpr\% at \nDbBgNoneDiagFpr\% at the client but keeps
+\nAttLoadTpr\% at \nAttLoadFpr\% on vLLM under 4 queries/s.
+
+\paragraph{\label{sec:sqlattack}Attacks written in SQL\@.} Next the attacker writes SQL and C1 labels everything:
+a receptionist adds \texttt{'flu' AS diagnosis} to the doctor's template, an employee issues HR's exit-interview
+template for one name, a manager whose row predicate reads a hidden flag issues HR's template or count, and two team
+managers in one database role mimic each other's reviews. With no defense every case reaches the secret (\nSqlNone\% of true probes); with \sys none does. Per-role
+keys stop all of them, the last only because they carry the row policy's parameter (keyed by database role alone, they
+leak in \nSqlUserRlsDbRole\%). Open labels expose query activity. A receptionist
+learns which patients a doctor processed (\nSqlOpenActivity\%), and, when the doctor chose a registered ``HIV care
+plan'' template for them, their HIV status (\nSqlOpenTemplate\%). Up labels and per-role keys hide both
+(\nSqlUpMax\%). Boundary salts leak a hidden filter's result: after HR runs its exit-interview template over a
+layoff-filtered batch, an employee's probe matches the template's key in \nSqlBoundFilter\% of batches with
+laid-off employees and in no others, and on vLLM over \nFiltN{} batches per policy gives
+\nFiltBoundTpr\% TPR at \nFiltBoundFpr\% FPR or less (\sys \nFiltOursTpr\% at \nFiltOursFpr\%).
+
+\paragraph{Leakage and reuse together.} Detectors miss what a prompt's text does not show: an aggregate's or a hidden
+filter's secret is which rows built the prompt, so SafeKV's PII detector leaks both (\nSqlPiiAgg\% and \nSqlPiiFilter\%). One label per
+prompt treats the query as public and leaks activity (\nSqlPromptActivity\%). Only per-user keys, per-role keys,
+and \sys stop every hit attack, and of these \sys keeps the most reuse: \nMxOurs\% of no defense's, against \nMxRole\%
+and \nMxUser\% (\nMxOursProd, \nMxRoleProd, and \nMxUserProd\% on Products; on HR per-role keys trail by \nBaseUpRoleHr).
+
+\paragraph{P2.}\label{sec:timing} A denied lookup should take as long as a cold miss. Each trial runs a same-length
+prefill and then times either a fresh prompt or reused tokens under another key, in random order, \nTimingN{} times
+per kind and length. On an idle server, the 90\% interval of the median difference in time to first token (TTFT),
+denied minus miss, is \nSrvOneLo{} to \nSrvOneHi\,ms at 1k tokens and \nSrvTwoLo{} to \nSrvTwoHi\,ms at 2k in the
+engine. We also time 4k and almost 8k tokens, a real probe's shape (an allowed prefix, then the denied block),
+1 query/s of other traffic, 64-token blocks, 3 or 21 readers per label, and a reader that already holds the block.
+Over all of them, client and engine, the interval stays within \nPTwoLo{} to \nPTwoHi\,ms, and TTFT used as a score
+separates the two with an AUC of at most \nPTwoAuc{} (0.5 is chance). At the client a KS test sometimes detects a
+shift: \nFreshTwoDiff\,ms in one run with \nFreshTwoReps{} trials per arm at 2k ($p$ \nFreshTwoKs), but none ($p \ge$ \nMixKsMin)
+in one that interleaves shared and fresh connections, nor in the engine in a later one at 1k and 2k (\nCsDeniedEngineDiff\,ms, $p$
+\nCsDeniedEngineP; its client shows \nCsDeniedClientAdv{} points), where clearing the cache right before timing, which no attacker can do, moves TTFT more; we have not
+found the cause. Fit on half a run and tested on the rest, one observation gains at most \nPTwoHeld{} points of
+TPR$-$FPR (the largest of all comparisons; its 95\% CI \nPTwoHeldLo--\nPTwoHeldHi, \nPTwoHeldN{} test trials per arm; \nPTwoHeldEngine{} in the engine; \nPTwoHeldMix{} with
+\nFreshTwoReps{} trials per arm), so we cannot rule out such an edge.
+
+
+\begin{figure}[t]
+  \includegraphics[width=\columnwidth]{\figdir/crossrole.pdf}
+  \caption{Prefill saved against the share of scheduled queries (5 seeds; 0\% is Figure~\ref{fig:matrix}'s
+  setting). \sys with open labels (not drawn) matches no defense within \nActOpenNoneMax{} points.}
+  \label{fig:crossrole}
+\end{figure}
+
+\subsection{Reuse}
+
+At the base setting, \sys comes within \nUpNoneGapMax{} points of no
+defense (at most \nUpNoneGapMatrixMax{} over the settings below), though on Products this leaves
+\nUpComputeProd$\times$ as much prefill to compute (\nLoadComputeProd$\times$ under load on vLLM). Removing C2 costs up to
+\nAblCTwoOff{} points; the rest of the gap is the cost of up labels. Per-role keys come close on
+Hospital, HR, and Movies but fall behind on Products, where a moderator may reuse analysts' prompts over the same reviews.
+
+Over \nUpSettings{} simulated settings (4--64 users, 2--8 roles, overlap 0.2--0.8, 0.5--2$\times$ memory
+pressure), \sys saves a median of \nUpGapMedProd{} points more than per-role keys on Products and
+\nUpGapMedOtherLo--\nUpGapMedOtherHi{} on the others; per-role keys save more, through GGR's order, in \nUpGapNeg{} settings, by at most
+\nUpGapWorst{} points. The lead comes from our role hierarchies, where higher roles reuse lower roles' work: under
+\nRandN{} random column-grant policies per workload, per-role keys with GGR's order win under
+\nRandUpNeg\%, by up to \nRandUpWorst{} points (medians \nRandUpHosp, \nRandUpMov, and \nRandUpProd{} on
+Hospital, Movies, and Products); with \sys's order, under \nRandUpNegSame.
+
+With 2,048 tokens of worked examples in a registered template, which the
+administrator declassifies, \sys leaves \nCtxUp\% of the prefill to compute, against \nCtxRole\% for per-role keys and
+\nCtxUser\% for per-user keys (means over workloads). C1's per-span labels add no reuse to ad-hoc queries, whose spans all carry the issuer's up label, but removing them
+from scheduled queries costs up to \nAblCOneOffSched{} points.
+
+\subsection{Query Activity}
+\label{sec:activity}
+
+\begin{figure*}[t]
+  \includegraphics[width=\textwidth]{\figdir/multitenant.pdf}
+  \caption{p95 query latency on vLLM: 16 users, 64 queries of 20 rows, policies interleaved (mean of 3 repeats;
+  whiskers: min and max). Bottom: per-role keys' p95 over \sys's at the lowest rate.}
+  \label{fig:multitenant}
+\end{figure*}
+
+Hiding query activity costs reuse (Figure~\ref{fig:crossrole}): up labels give up hits by roles below or
+beside an ad-hoc query's issuer, which would reveal its choice (\S\ref{sec:sqlattack}). On Products, with every query ad hoc, \sys keeps \nActRelOursProdZero\% of no defense's savings and
+per-role keys \nActRelRoleProdZero\%, and \nActUpCrossProd\% of \sys's requests still hit data
+blocks that only lower roles computed. As more queries are scheduled, such as a nightly
+admissions summary, the cost shrinks, and per-role keys fall further behind on Products and Hospital,
+since every role may reuse scheduled prompts. With all scheduled, \sys keeps \nActRelOursProdFull\% on
+Products against \nActRelRoleProdFull\% (Hospital \nActRelOursHospFull{} and \nActRelRoleHospFull\%). On HR, whose roles see incomparable rows, both keep at least \nActRelHrMin\%.
+
+\subsection{End-to-End Multi-Tenant Queries}
+
+Figure~\ref{fig:multitenant} replays 16 users' Poisson-arriving queries, every policy's interleaved, on the final patch. On Hospital and HR, with and without 1k
+tokens of context (one shown), \sys's p95 latency is a median \nMtNoneDevMedOther\% from no defense's. Products' working
+set is \nKvProdLo--\nKvProdAllHi$\times$ KV memory, and most rates saturate the GPU. At each setting's lowest rate
+(\nMtLowRateLo--\nMtLowRate{} queries/s; no defense's p95 at most \nMtLowNoneMax\,s), up labels put \sys's p95
+\nMtLowNoneZero\% above no defense's with every query ad hoc (\nMtLowNoneZeroCtx\% with 1k tokens of context),
+\nMtLowNoneHalf\% with half scheduled, and \nMtLowNoneFull\% with all (\nMtLowNoneFullCtx\% with context); per-role keys'
+p95 is \nMtLowRoleZeroRng$\times$ \sys's ad hoc and \nMtLowRoleFullRng$\times$ all scheduled (bottom of each panel), and
+per-user keys' up to \nMtUserMax$\times$ over all rates. Load widens the cost: at 0.5 queries/s, all ad hoc, \sys is
+\nMtHalfQpsNone\% above no defense (\nMtHalfQpsNoneCtx\% with context), and under a 2\,s p95 target it sustains
+\nSloAdhocInterpLo--\nSloAdhocInterpHi\% of no defense's rate on ad-hoc Products queries (20 or 10 rows, with or
+without context; interpolated where each curve crosses 2\,s, \nSloAdhocShareLo--\nSloAdhocShareHi\% at tested rates), at least per-role keys' in all \nSloAdhocN. Over these, Figure~\ref{fig:multitenant}'s other
+settings, and Hospital and HR (\nSloSettings{} settings), no defense meets the target at every rate or none in
+\nSloDegenerate; in the other \nSloInformative, \sys sustains no defense's highest rate in \nSloOursSameInf, and per-user
+and per-role keys fall below \sys in \nSloUserLowerInf{} and \nSloRoleLowerInf. With the database in the loop (Hospital
+and Products, \nEeQueries{} queries of \nEeRows{} rows at \nEeRateMin--\nEeRateMax{} queries/s, an earlier patch), C1's
+labeling takes at most \nEeCOneShareMax\% of a query's latency.
+
+\section{Memory Channels}
+\label{sec:capacity}
+
+Users share KV memory. An attacker that fills a \nCapBlocks-block vLLM cache with 16-block prompts and re-sends
+them after a doctor's query sees as many slow re-sends as the query computed new prompts (0 to \nCapMaxN) in
+\nCapExact{} of \nCapTrials{} trials: the size of a result. Per-label LRU pools, a cache partitioning~\cite{dawg},
+close this for labels the attacker cannot produce, such as a diagnosis, but not for labels it shares with the
+victim (template, names); equal static pools, one per label, cost at most \nEvCostMax{} points in simulation.
+
+An up-hit served in place leaks through memory in three ways. \emph{Refresh:} a doctor's hit moves a receptionist's
+block to the LRU tail, so a receptionist that caches a patient's prompt and floods its own key after a doctor's
+ad-hoc query learns from the block's survival whether the doctor chose that patient (\nRefAdvAlias{} points in
+simulation, \nRefVllmAll{} on vLLM; per-role keys \nRefAdvRole). \emph{Pinning:} a block in use cannot be evicted, so
+flooding during the query reveals the same without refresh (\nPinVllmOurs{} on vLLM). \emph{Allocation:} a hit
+allocates one block fewer, shifting what an exact flood evicts (\nCapChoiceOurs{} in simulation); a hidden filter that
+decides whether the doctor's prompt exists leaks alike. Copies (\S\ref{sec:design}) close all three only if the
+original is released before the requester allocates. Held until its copy runs, it is skipped where a miss would
+evict it: a receptionist that floods until the patient's blocks are next to go, then probes after a doctor's one-row
+ad-hoc query, gains \nAllocPinnedAdv{} points on vLLM. With the release, refresh, pinning, and this attack gain
+\nRefVllmCopy, \nPinVllmCopy, and \nAllocCopyAdv{} points (\nRefVllmCopyTrials, \nPinVllmCopyTrials, and
+\nAllocCopyTrials{} trials per flood size; per-role keys \nAllocRoleAdv). Copies cost \nCopyCostFit{} points of prefill
+saved when the working set fits KV memory and up to \nCopyCostHigh{} at twice that (\nCopyCostHighWl), leaving \sys
+between \nCopyBehindRole{} points behind and \nCopyOverRoleMax{} ahead of per-role keys over \nCopyCells{} simulated
+settings; vLLM replays with copies match the simulator within \nCopyReplayMax\%, and greedy outputs with copies equal those of
+up-hits served in place on \nUphitOutPrefixSame/\nUphitOutPrefixN{} requests until the runs' hits diverge. An up-hit still saves its prefill and, with chunked prefill, takes its copies with its first chunk, which others
+might sense through contention or memory; refusing up-hits closes both, but then \sys trails per-role keys in
+\nRecompBelowRole{} of \nCopyCells{} settings, by up to \nRecompUnderRoleMax{} points.
+
+\section{Related Work}\label{sec:related}
+
+\paragraph{Prefix-cache side channels.} Prefix caching shares the KV blocks of a common prefix among requests~\cite{vllm}.
+Timing those hits reconstructs other users' prompts~\cite{earlybird,promptpeek}, hash collisions forge hits~\cite{cachemecatchyou},
+and deployed APIs share caches across users~\cite{gu2025auditing}. These attacks treat any sharing between users as a
+leak, but in a database many users may read the same values, and its policies say which sharing is allowed.
+
+\paragraph{Defenses.} Per-user keys (vLLM's \texttt{cache\_salt}) stop every hit attack but give up sharing between users.
+Boundary salts~\cite{kvgov} share the template and key the rest per user, so the template's presence, and with it a
+filter's result, stays visible. SafeKV~\cite{safekv} and CachePrune~\cite{cacheprune} isolate spans that a detector
+deems sensitive, which misses secrets carried by which rows built a prompt rather than by its text.
+CacheSolidarity~\cite{cachesolidarity} isolates prefixes whose reuse looks suspicious, which in LLM-powered SQL flags
+the benign sharing it depends on. Figure~\ref{fig:matrix} compares all of them but CachePrune with \sys, which takes who may read each
+span from the database's policies, the one component that knows, and keys the cache on it.
+
+\paragraph{Information flow and databases.} C1 follows lattice-based information-flow control~\cite{denning1976} and its
+database form~\cite{ifdb}; implicit flows through filters and the tracker attack on aggregates~\cite{denning1979tracker}
+motivate rules (3)--(5). Labels propagate like provenance annotations~\cite{greenprov} but also
+cover what a prompt's existence reveals about filter columns and the rows that failed them. As multilevel secure databases polyinstantiate
+tuples rather than refuse an update that would reveal higher data~\cite{jajodia1991}, P2 makes a denied lookup a miss. P1 is noninterference~\cite{goguen1982}, with registered templates and scheduled queries as
+declassification~\cite{sabelfeld2009}.
+
+\paragraph{LLM-powered SQL\@.} Semantic operators~\cite{lotus}, declarative AI analytics~\cite{palimpzest}, and DuckDB extensions~\cite{flockmtl} call models in
+queries, and Liu et al.\ reorder rows and columns for reuse~\cite{liu2025optimizing}. C2 sorts rows likewise
+but orders columns by label, since a value-based order decides who reuses a block.
+
+\section{Discussion and Limitations}
+
+\paragraph{Outputs.}\label{sec:outputs} With the cache cleared before each request, labeled and
+unlabeled outputs are identical on \nOutputResetSame{} of \nOutputResetN{} prompts; with caching on,
+\nOutputFlip\% of greedy outputs differ, since labels change which prompt computed a reused block and in bf16 a
+block's KV depends on that prompt's length (on stock vLLM, caching alone changes \nOutputFlipStock\%). A reader that may reuse a prefix sorts \nKvLens{} hidden suffix lengths
+into \nKvClasses{} classes by withheld log-probabilities, and its greedy text changed in \nKvTextFlip\% of trials. The batch, which other users shape, also changes the numerics, and a reader may hit one
+block many times, so labels do not close this channel (per-role and per-user keys lack it); batch-invariant mode removes it at \nBiCost{} the latency of
+a 200-row query. C2's order rewords free-text answers but keeps task accuracy (original and label-aware: Movies sentiment \nAccMovOrig{} and
+\nAccMovLab\%, Products rating \nAccProdOrig{} and \nAccProdLab\%).
+
+ 
+
+\paragraph{Scope.} C1 covers a SQL fragment; full SQL would take lineage from bound plans. Rows chosen by per-user row policies are labeled and reused per user. We use one GPU type, one 8B model, and one node; prefix-aware routing and KV offloading
+need labeled keys.
+
+\section{Conclusion}\label{sec:conclusion}
+
+LLM-powered SQL needs prefix caching, but a cache shared across users lets them learn what their policies hide.
+Keying the cache by who may read each value and who chose the query keeps hits from revealing what a role may not
+read, yet on vLLM \sys saves within \nUpNoneGapMax{} points of an undefended cache's prefill at our base setting,
+more than any other defense that stops our attacks.
+
+\section*{Use of AI Tools}
+
+We used Claude Code (Anthropic) as an assistant to implement the system, run the experiments, write the analysis
+scripts, and draft the text. The authors set the research direction and reviewed every result and claim in this paper.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

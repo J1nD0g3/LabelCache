@@ -1,0 +1,24 @@
+{
+  "results": [
+    {
+      "workload": "liu_products",
+      "layout": "label_nopad",
+      "policy": "ours_alias",
+      "sim_policy": "label_alias_norefresh",
+      "rep": 0,
+      "requests": 1280,
+      "prompt_tokens": 338183,
+      "capacity_blocks": 2274,
+      "vllm_cached_tokens": 218560,
+      "sim_cached_tokens": 218624,
+      "vllm_saved_frac": 0.6462773113964925,
+      "rel_diff": 0.00029282576866764275,
+      "requests_mismatched": 2,
+      "ttft_sum_s": 65.53566097351722,
+      "ttft_median_ms": 37.037340574897826,
+      "within_3pct": true
+    }
+  ],
+  "all_within_3pct": true,
+  "done": true
+}

@@ -1,0 +1,647 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="506pt" height="80pt" viewBox="0 0 506 80">
+<defs><clipPath id="plot72160"><rect x="21.37" y="32.86" width="58.63" height="27.37"/></clipPath><clipPath id="plot72496"><rect x="89.6" y="32.86" width="75.4" height="27.37"/></clipPath><clipPath id="plot86784"><rect x="174.6" y="32.86" width="75.4" height="27.37"/></clipPath><clipPath id="plot87120"><rect x="259.6" y="32.86" width="75.4" height="27.37"/></clipPath><clipPath id="plot88800"><rect x="344.6" y="32.86" width="75.4" height="27.37"/></clipPath><clipPath id="plot90480"><rect x="429.6" y="32.86" width="75.4" height="27.37"/></clipPath></defs>
+<line x1="21.37" y1="50.97" x2="80" y2="50.97" stroke="#BFBFBF" stroke-width="0.4" stroke-dasharray="2.4 1.6"/>
+<line x1="21.37" y1="41.71" x2="80" y2="41.71" stroke="#BFBFBF" stroke-width="0.4" stroke-dasharray="2.4 1.6"/>
+<path d="M21.37,48.18 L80,48.18" fill="none" stroke="#BFBFBF" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M40.3,51.59 L40.3,50.45" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M52.47,51.51 L52.47,49.81" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M59.59,51.07 L59.59,49.86" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M64.63,50.57 L64.63,49.09" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M68.55,49.81 L68.55,48.08" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M71.75,48.89 L71.75,45.93" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M74.46,48.51 L74.46,45.84" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M76.8,47.64 L76.8,44.65" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M40.3,50.97 L52.47,50.59 L59.59,50.35 L64.63,49.69 L68.55,48.82 L71.75,47.63 L74.46,47.22 L76.8,46.28" fill="none" stroke="#BFBFBF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot72160)"/>
+<circle cx="40.3" cy="50.97" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="52.47" cy="50.59" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="59.59" cy="50.35" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="64.63" cy="49.69" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="68.55" cy="48.82" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="71.75" cy="47.63" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="74.46" cy="47.22" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="76.8" cy="46.28" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<path d="M40.3,49.73 L40.3,48.68" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M52.47,49.55 L52.47,47.58" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M59.59,48.62 L59.59,44.57" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M64.63,47.71 L64.63,43.31" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M68.55,47.16 L68.55,42.74" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M71.75,45.84 L71.75,41.98" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M74.46,44.93 L74.46,40.71" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M76.8,44.26 L76.8,39.91" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M40.3,49.16 L52.47,48.45 L59.59,46.27 L64.63,45.36 L68.55,44.61 L71.75,43.62 L74.46,42.38 L76.8,41.46" fill="none" stroke="#8C8C8C" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot72160)"/>
+<rect x="39.04" y="47.9" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="51.21" y="47.19" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="58.33" y="45.01" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="63.37" y="44.1" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="67.29" y="43.35" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="70.49" y="42.36" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="73.2" y="41.12" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="75.54" y="40.2" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<path d="M40.3,51.06 L40.3,49.73" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M52.47,50.58 L52.47,49.17" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M59.59,49.73 L59.59,49.01" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M64.63,49.24 L64.63,48.27" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M68.55,49.01 L68.55,47.29" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M71.75,48.03 L71.75,45.74" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M74.46,46.8 L74.46,44.15" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M76.8,46.27 L76.8,44.5" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M40.3,50.26 L52.47,49.78 L59.59,49.33 L64.63,48.82 L68.55,48.22 L71.75,46.7 L74.46,45.65 L76.8,45.5" fill="none" stroke="#404040" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot72160)"/>
+<polygon points="40.3,48.65 41.83,51.39 38.77,51.39" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="52.47,48.17 54,50.91 50.94,50.91" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="59.59,47.72 61.11,50.46 58.06,50.46" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="64.63,47.21 66.16,49.94 63.1,49.94" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="68.55,46.61 70.08,49.34 67.02,49.34" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="71.75,45.09 73.28,47.83 70.22,47.83" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="74.46,44.04 75.99,46.77 72.93,46.77" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="76.8,43.89 78.33,46.63 75.27,46.63" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<path d="M40.3,50.79 L52.47,50.46 L59.59,50.24 L64.63,49.39 L68.55,48.64 L71.75,47.78 L74.46,46.76 L76.8,46.14" fill="none" stroke="#1D3557" stroke-width="1" stroke-dasharray="4 2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot72160)"/>
+<path d="M40.3,51.36 L40.3,50.33" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M52.47,51.36 L52.47,49.69" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M59.59,50.85 L59.59,49.75" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M64.63,49.82 L64.63,48.05" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M68.55,49.22 L68.55,48.15" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M71.75,48.59 L71.75,46.1" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M74.46,47.77 L74.46,45.29" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M76.8,47.14 L76.8,44.36" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M40.3,50.81 L52.47,50.41 L59.59,50.21 L64.63,48.93 L68.55,48.58 L71.75,47.57 L74.46,46.76 L76.8,45.97" fill="none" stroke="#1D3557" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot72160)"/>
+<circle cx="40.3" cy="50.81" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="52.47" cy="50.41" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="59.59" cy="50.21" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="64.63" cy="48.93" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="68.55" cy="48.58" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="71.75" cy="47.57" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="74.46" cy="46.76" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="76.8" cy="45.97" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<rect x="22.04" y="54.17" width="57.66" height="7.43" fill="#FFFFFF"/>
+<text font-family="Inter"><tspan x="23.24" y="59.43" font-size="6" font-weight="500" fill="#000000">per-role</tspan><tspan x="47.8" y="59.43" font-size="6" font-weight="500" fill="#000000">=</tspan><tspan x="53.41" y="59.43" font-size="6" font-weight="700" fill="#1D3557">1.1×</tspan><tspan x="65.71" y="59.43" font-size="6" font-weight="500" fill="#000000">ours</tspan></text>
+<text font-family="Inter"><tspan x="12.46" y="19.75" font-size="7" font-weight="700" fill="#000000">Hospital</tspan><tspan x="40.77" y="19.75" font-size="7" font-weight="500" fill="#000000">,</tspan><tspan x="44.69" y="19.75" font-size="7" font-weight="500" fill="#000000">1k</tspan><tspan x="53.38" y="19.75" font-size="7" font-weight="500" fill="#000000">context</tspan></text>
+<text font-family="Inter"><tspan x="30.64" y="28.26" font-size="6.5" font-weight="500" fill="#000000">all</tspan><tspan x="39.33" y="28.26" font-size="6.5" font-weight="500" fill="#000000">ad</tspan><tspan x="48.78" y="28.26" font-size="6.5" font-weight="500" fill="#000000">hoc</tspan></text>
+<line x1="89.6" y1="50.97" x2="165" y2="50.97" stroke="#BFBFBF" stroke-width="0.4" stroke-dasharray="2.4 1.6"/>
+<line x1="89.6" y1="41.71" x2="165" y2="41.71" stroke="#BFBFBF" stroke-width="0.4" stroke-dasharray="2.4 1.6"/>
+<path d="M89.6,48.18 L165,48.18" fill="none" stroke="#BFBFBF" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M93.27,50.43 L93.27,49.8" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M102.42,50.11 L102.42,49.32" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M108.91,50.17 L108.91,49.31" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M113.95,50.15 L113.95,49.4" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M129.59,49.79 L129.59,48.06" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M138.75,49.45 L138.75,47.44" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M145.24,48.25 L145.24,47.34" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M150.28,46.96 L150.28,45.39" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M154.39,46.69 L154.39,44.15" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M157.87,46.3 L157.87,44.04" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M160.88,45.37 L160.88,42.32" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M93.27,50 L102.42,49.6 L108.91,49.59 L113.95,49.67 L129.59,48.98 L138.75,48.32 L145.24,47.69 L150.28,46.28 L154.39,45.42 L157.87,45.01 L160.88,43.6" fill="none" stroke="#BFBFBF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot72496)"/>
+<circle cx="93.27" cy="50" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="102.42" cy="49.6" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="108.91" cy="49.59" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="113.95" cy="49.67" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="129.59" cy="48.98" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="138.75" cy="48.32" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="145.24" cy="47.69" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="150.28" cy="46.28" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="154.39" cy="45.42" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="157.87" cy="45.01" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="160.88" cy="43.6" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<path d="M93.27,48.43 L93.27,47.03" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M102.42,48.21 L102.42,46.56" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M108.91,48 L108.91,46.53" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M113.95,48.06 L113.95,45.67" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M129.59,46.71 L129.59,43.74" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M138.75,45.39 L138.75,41.83" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M145.24,44.05 L145.24,40.87" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M150.28,42.9 L150.28,38.33" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M154.39,39.72 L154.39,37.52" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M157.87,38.17 L157.87,37.17" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M160.88,37.8 L160.88,36.78" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M93.27,47.45 L102.42,47.11 L108.91,47.01 L113.95,46.68 L129.59,44.85 L138.75,43.18 L145.24,42.02 L150.28,40.24 L154.39,38.79 L157.87,37.7 L160.88,37.34" fill="none" stroke="#8C8C8C" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot72496)"/>
+<rect x="92.01" y="46.19" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="101.16" y="45.85" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="107.65" y="45.75" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="112.69" y="45.42" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="128.33" y="43.59" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="137.49" y="41.92" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="143.98" y="40.76" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="149.02" y="38.98" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="153.13" y="37.53" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="156.61" y="36.44" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="159.62" y="36.08" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<path d="M93.27,49.5 L93.27,48.72" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M102.42,49.41 L102.42,48.39" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M108.91,49.24 L108.91,48.01" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M113.95,49.27 L113.95,48.12" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M129.59,47.97 L129.59,46.12" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M138.75,46.05 L138.75,45.12" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M145.24,45.29 L145.24,43.97" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M150.28,44.53 L150.28,42.43" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M154.39,43.84 L154.39,40.6" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M157.87,43.19 L157.87,39.25" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M160.88,41.65 L160.88,38.99" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M93.27,49.02 L102.42,48.78 L108.91,48.57 L113.95,48.6 L129.59,47.09 L138.75,45.7 L145.24,44.69 L150.28,43.59 L154.39,42.14 L157.87,41.12 L160.88,40.43" fill="none" stroke="#404040" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot72496)"/>
+<polygon points="93.27,47.41 94.8,50.14 91.74,50.14" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="102.42,47.17 103.95,49.91 100.89,49.91" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="108.91,46.96 110.44,49.7 107.38,49.7" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="113.95,46.99 115.48,49.72 112.42,49.72" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="129.59,45.48 131.12,48.22 128.07,48.22" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="138.75,44.09 140.28,46.83 137.22,46.83" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="145.24,43.08 146.77,45.81 143.71,45.81" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="150.28,41.98 151.81,44.72 148.75,44.72" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="154.39,40.53 155.92,43.27 152.86,43.27" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="157.87,39.51 159.4,42.25 156.34,42.25" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="160.88,38.82 162.41,41.55 159.36,41.55" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<path d="M93.27,50.02 L102.42,49.5 L108.91,49.55 L113.95,49.69 L129.59,48.94 L138.75,48.34 L145.24,47.52 L150.28,46.25 L154.39,45.48 L157.87,45.06 L160.88,43.54" fill="none" stroke="#1D3557" stroke-width="1" stroke-dasharray="4 2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot72496)"/>
+<path d="M93.27,49.68 L93.27,48.96" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M102.42,49.74 L102.42,48.58" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M108.91,49.71 L108.91,48.57" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M113.95,49.59 L113.95,48.64" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M129.59,49.17 L129.59,46.9" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M138.75,47.23 L138.75,45.75" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M145.24,46.75 L145.24,44.34" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M150.28,45.98 L150.28,43.24" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M154.39,45.55 L154.39,42.88" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M157.87,44.78 L157.87,40.9" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M160.88,44.18 L160.88,39.73" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M93.27,49.34 L102.42,49.03 L108.91,48.93 L113.95,48.95 L129.59,47.84 L138.75,46.44 L145.24,45.53 L150.28,44.57 L154.39,43.8 L157.87,42.58 L160.88,41.56" fill="none" stroke="#1D3557" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot72496)"/>
+<circle cx="93.27" cy="49.34" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="102.42" cy="49.03" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="108.91" cy="48.93" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="113.95" cy="48.95" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="129.59" cy="47.84" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="138.75" cy="46.44" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="145.24" cy="45.53" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="150.28" cy="44.57" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="154.39" cy="43.8" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="157.87" cy="42.58" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="160.88" cy="41.56" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<rect x="107.04" y="54.17" width="57.66" height="7.43" fill="#FFFFFF"/>
+<text font-family="Inter"><tspan x="108.24" y="59.43" font-size="6" font-weight="500" fill="#000000">per-role</tspan><tspan x="132.8" y="59.43" font-size="6" font-weight="500" fill="#000000">=</tspan><tspan x="138.41" y="59.43" font-size="6" font-weight="700" fill="#1D3557">1.1×</tspan><tspan x="150.71" y="59.43" font-size="6" font-weight="500" fill="#000000">ours</tspan></text>
+<text font-family="Inter"><tspan x="110.08" y="19.75" font-size="7" font-weight="700" fill="#000000">Products</tspan></text>
+<text font-family="Inter"><tspan x="110.64" y="28.26" font-size="6.5" font-weight="500" fill="#000000">all</tspan><tspan x="119.33" y="28.26" font-size="6.5" font-weight="500" fill="#000000">ad</tspan><tspan x="128.78" y="28.26" font-size="6.5" font-weight="500" fill="#000000">hoc</tspan></text>
+<line x1="174.6" y1="50.97" x2="250" y2="50.97" stroke="#BFBFBF" stroke-width="0.4" stroke-dasharray="2.4 1.6"/>
+<line x1="174.6" y1="41.71" x2="250" y2="41.71" stroke="#BFBFBF" stroke-width="0.4" stroke-dasharray="2.4 1.6"/>
+<path d="M174.6,48.18 L250,48.18" fill="none" stroke="#BFBFBF" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M198.95,49.81 L198.95,48.22" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M214.59,48.81 L214.59,47.76" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M223.75,47.61 L223.75,46.57" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M230.24,46.85 L230.24,45.76" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M235.28,45.92 L235.28,44.74" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M239.39,45.36 L239.39,44.1" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M242.87,44.91 L242.87,42.52" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M245.88,43.47 L245.88,39.42" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M198.95,49.05 L214.59,48.34 L223.75,47.05 L230.24,46.26 L235.28,45.34 L239.39,44.65 L242.87,43.68 L245.88,41.63" fill="none" stroke="#BFBFBF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot86784)"/>
+<circle cx="198.95" cy="49.05" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="214.59" cy="48.34" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="223.75" cy="47.05" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="230.24" cy="46.26" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="235.28" cy="45.34" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="239.39" cy="44.65" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="242.87" cy="43.68" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="245.88" cy="41.63" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<path d="M198.95,47.79 L198.95,46.68" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M214.59,45.81 L214.59,44.75" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M223.75,44.4 L223.75,41.77" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M230.24,42.55 L230.24,40.71" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M235.28,40.84 L235.28,38.09" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M239.39,39.64 L239.39,37.07" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M242.87,37.94 L242.87,36.75" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M245.88,37.24 L245.88,36.34" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M198.95,47.07 L214.59,45.09 L223.75,42.99 L230.24,41.72 L235.28,39.68 L239.39,38.3 L242.87,37.48 L245.88,36.89" fill="none" stroke="#8C8C8C" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot86784)"/>
+<rect x="197.69" y="45.81" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="213.33" y="43.83" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="222.49" y="41.73" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="228.98" y="40.46" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="234.02" y="38.42" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="238.13" y="37.04" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="241.61" y="36.22" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="244.62" y="35.63" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<path d="M198.95,48.21 L198.95,47.28" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M214.59,46.5 L214.59,45.73" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M223.75,45.75 L223.75,44" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M230.24,44.12 L230.24,42.72" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M235.28,43.81 L235.28,41.76" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M239.39,42.46 L239.39,38.92" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M242.87,40.81 L242.87,38.15" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M245.88,38.99 L245.88,37.71" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M198.95,47.83 L214.59,46.14 L223.75,45.04 L230.24,43.59 L235.28,42.64 L239.39,40.55 L242.87,39.52 L245.88,38.46" fill="none" stroke="#404040" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot86784)"/>
+<polygon points="198.95,46.22 200.48,48.96 197.42,48.96" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="214.59,44.53 216.12,47.26 213.07,47.26" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="223.75,43.43 225.28,46.17 222.22,46.17" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="230.24,41.98 231.77,44.71 228.71,44.71" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="235.28,41.03 236.81,43.77 233.75,43.77" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="239.39,38.94 240.92,41.68 237.86,41.68" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="242.87,37.91 244.4,40.65 241.34,40.65" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="245.88,36.85 247.41,39.59 244.36,39.59" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<path d="M198.95,49.04 L214.59,48.37 L223.75,47.02 L230.24,46.27 L235.28,45.2 L239.39,44.72 L242.87,43.63 L245.88,42.07" fill="none" stroke="#1D3557" stroke-width="1" stroke-dasharray="4 2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot86784)"/>
+<path d="M198.95,49.14 L198.95,48.16" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M214.59,48.02 L214.59,46.97" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M223.75,46.64 L223.75,46.22" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M230.24,46.03 L230.24,44.13" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M235.28,45.23 L235.28,43.74" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M239.39,44.36 L239.39,42.47" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M242.87,43.61 L242.87,39.73" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M245.88,42.2 L245.88,39.09" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M198.95,48.64 L214.59,47.57 L223.75,46.44 L230.24,45.05 L235.28,44.59 L239.39,43.56 L242.87,41.69 L245.88,40.78" fill="none" stroke="#1D3557" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot86784)"/>
+<circle cx="198.95" cy="48.64" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="214.59" cy="47.57" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="223.75" cy="46.44" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="230.24" cy="45.05" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="235.28" cy="44.59" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="239.39" cy="43.56" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="242.87" cy="41.69" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="245.88" cy="40.78" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<rect x="190.31" y="54.17" width="59.39" height="7.43" fill="#FFFFFF"/>
+<text font-family="Inter"><tspan x="191.51" y="59.43" font-size="6" font-weight="500" fill="#000000">per-role</tspan><tspan x="216.07" y="59.43" font-size="6" font-weight="500" fill="#000000">=</tspan><tspan x="221.67" y="59.43" font-size="6" font-weight="700" fill="#1D3557">1.2×</tspan><tspan x="235.71" y="59.43" font-size="6" font-weight="500" fill="#000000">ours</tspan></text>
+<text font-family="Inter"><tspan x="195.08" y="19.75" font-size="7" font-weight="700" fill="#000000">Products</tspan></text>
+<text font-family="Inter"><tspan x="186.16" y="28.26" font-size="6.5" font-weight="500" fill="#000000">50%</tspan><tspan x="202.46" y="28.26" font-size="6.5" font-weight="500" fill="#000000">scheduled</tspan></text>
+<line x1="259.6" y1="50.97" x2="335" y2="50.97" stroke="#BFBFBF" stroke-width="0.4" stroke-dasharray="2.4 1.6"/>
+<line x1="259.6" y1="41.71" x2="335" y2="41.71" stroke="#BFBFBF" stroke-width="0.4" stroke-dasharray="2.4 1.6"/>
+<path d="M259.6,48.18 L335,48.18" fill="none" stroke="#BFBFBF" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M263.27,49.22 L263.27,49.01" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M272.42,49.07 L272.42,48.67" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M278.91,48.76 L278.91,48.04" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M283.95,49.17 L283.95,48.08" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M299.59,48.24 L299.59,47.6" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M308.75,46.98 L308.75,46.34" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M315.24,45.26 L315.24,43.76" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M320.28,44.69 L320.28,43.61" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M324.39,44.36 L324.39,42.02" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M327.87,43.61 L327.87,40.15" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M330.88,41.6 L330.88,38.77" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M263.27,49.1 L272.42,48.92 L278.91,48.46 L283.95,48.68 L299.59,47.88 L308.75,46.74 L315.24,44.6 L320.28,44.28 L324.39,43.29 L327.87,42.08 L330.88,40.41" fill="none" stroke="#BFBFBF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot87120)"/>
+<circle cx="263.27" cy="49.1" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="272.42" cy="48.92" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="278.91" cy="48.46" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="283.95" cy="48.68" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="299.59" cy="47.88" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="308.75" cy="46.74" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="315.24" cy="44.6" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="320.28" cy="44.28" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="324.39" cy="43.29" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="327.87" cy="42.08" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="330.88" cy="40.41" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<path d="M263.27,47.71 L263.27,46.69" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M272.42,47.65 L272.42,46.22" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M278.91,47.53 L278.91,46.19" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M283.95,47.64 L283.95,45.29" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M299.59,45.64 L299.59,42.35" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M308.75,44.23 L308.75,41.25" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M315.24,43.17 L315.24,39.71" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M320.28,41.26 L320.28,37.45" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M324.39,38.22 L324.39,36.84" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M327.87,37.59 L327.87,36.37" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M330.88,36.97 L330.88,36.13" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M263.27,47.03 L272.42,46.75 L278.91,46.62 L283.95,46.31 L299.59,43.81 L308.75,42.34 L315.24,40.99 L320.28,39.25 L324.39,37.64 L327.87,37.05 L330.88,36.52" fill="none" stroke="#8C8C8C" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot87120)"/>
+<rect x="262.01" y="45.77" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="271.16" y="45.49" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="277.65" y="45.36" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="282.69" y="45.05" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="298.33" y="42.55" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="307.49" y="41.08" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="313.98" y="39.73" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="319.02" y="37.99" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="323.13" y="36.38" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="326.61" y="35.79" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="329.62" y="35.26" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<path d="M263.27,48.09 L263.27,47.25" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M272.42,48.07 L272.42,47.04" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M278.91,48 L278.91,46.93" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M283.95,47.62 L283.95,46.97" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M299.59,46.5 L299.59,44.03" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M308.75,44.69 L308.75,41.73" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M315.24,43.64 L315.24,41" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M320.28,42.11 L320.28,38.22" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M324.39,39.85 L324.39,37.3" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M327.87,38.6 L327.87,37.24" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M330.88,37.71 L330.88,37.11" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M263.27,47.56 L272.42,47.37 L278.91,47.28 L283.95,47.26 L299.59,45.14 L308.75,43.37 L315.24,42.33 L320.28,40.13 L324.39,38.76 L327.87,38.01 L330.88,37.49" fill="none" stroke="#404040" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot87120)"/>
+<polygon points="263.27,45.95 264.8,48.69 261.74,48.69" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="272.42,45.76 273.95,48.49 270.89,48.49" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="278.91,45.67 280.44,48.41 277.38,48.41" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="283.95,45.65 285.48,48.39 282.42,48.39" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="299.59,43.53 301.12,46.27 298.07,46.27" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="308.75,41.76 310.28,44.5 307.22,44.5" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="315.24,40.72 316.77,43.46 313.71,43.46" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="320.28,38.52 321.81,41.26 318.75,41.26" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="324.39,37.15 325.92,39.89 322.86,39.89" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="327.87,36.4 329.4,39.14 326.34,39.14" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="330.88,35.88 332.41,38.62 329.36,38.62" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<path d="M263.27,49.13 L272.42,48.9 L278.91,48.56 L283.95,48.67 L299.59,47.99 L308.75,46.65 L315.24,44.57 L320.28,44.16 L324.39,43.02 L327.87,41.88 L330.88,40.78" fill="none" stroke="#1D3557" stroke-width="1" stroke-dasharray="4 2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot87120)"/>
+<path d="M263.27,49.2 L263.27,49.06" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M272.42,49.03 L272.42,48.64" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M278.91,49.02 L278.91,48.02" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M283.95,48.83 L283.95,48.11" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M299.59,48.11 L299.59,47.73" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M308.75,46.9 L308.75,46.35" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M315.24,45.27 L315.24,43.7" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M320.28,44.62 L320.28,42.69" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M324.39,44.49 L324.39,41.07" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M327.87,43.62 L327.87,39.53" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M330.88,42.35 L330.88,38.77" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M263.27,49.11 L272.42,48.89 L278.91,48.57 L283.95,48.38 L299.59,47.88 L308.75,46.59 L315.24,44.57 L320.28,43.85 L324.39,42.93 L327.87,41.75 L330.88,40.55" fill="none" stroke="#1D3557" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot87120)"/>
+<circle cx="263.27" cy="49.11" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="272.42" cy="48.89" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="278.91" cy="48.57" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="283.95" cy="48.38" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="299.59" cy="47.88" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="308.75" cy="46.59" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="315.24" cy="44.57" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="320.28" cy="43.85" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="324.39" cy="42.93" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="327.87" cy="41.75" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="330.88" cy="40.55" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<rect x="275.39" y="54.17" width="59.31" height="7.43" fill="#FFFFFF"/>
+<text font-family="Inter"><tspan x="276.59" y="59.43" font-size="6" font-weight="500" fill="#000000">per-role</tspan><tspan x="301.15" y="59.43" font-size="6" font-weight="500" fill="#000000">=</tspan><tspan x="306.76" y="59.43" font-size="6" font-weight="700" fill="#1D3557">1.5×</tspan><tspan x="320.71" y="59.43" font-size="6" font-weight="500" fill="#000000">ours</tspan></text>
+<text font-family="Inter"><tspan x="280.08" y="19.75" font-size="7" font-weight="700" fill="#000000">Products</tspan></text>
+<text font-family="Inter"><tspan x="269.67" y="28.26" font-size="6.5" font-weight="500" fill="#000000">100%</tspan><tspan x="288.95" y="28.26" font-size="6.5" font-weight="500" fill="#000000">scheduled</tspan></text>
+<line x1="344.6" y1="50.97" x2="420" y2="50.97" stroke="#BFBFBF" stroke-width="0.4" stroke-dasharray="2.4 1.6"/>
+<line x1="344.6" y1="41.71" x2="420" y2="41.71" stroke="#BFBFBF" stroke-width="0.4" stroke-dasharray="2.4 1.6"/>
+<path d="M344.6,48.18 L420,48.18" fill="none" stroke="#BFBFBF" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M348.27,50.29 L348.27,48.76" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M357.42,49.42 L357.42,48.83" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M363.91,49.58 L363.91,48.91" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M368.95,49.52 L368.95,48.75" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M384.59,48.8 L384.59,46.79" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M393.75,47.72 L393.75,46.3" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M400.24,46.19 L400.24,44.49" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M405.28,45.31 L405.28,43.71" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M409.39,44.72 L409.39,42.41" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M412.87,44.22 L412.87,40.44" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M415.88,41.88 L415.88,39.75" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M348.27,49.33 L357.42,49.05 L363.91,49.12 L368.95,49.05 L384.59,47.92 L393.75,46.89 L400.24,45.51 L405.28,44.52 L409.39,43.64 L412.87,42.11 L415.88,40.93" fill="none" stroke="#BFBFBF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot88800)"/>
+<circle cx="348.27" cy="49.33" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="357.42" cy="49.05" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="363.91" cy="49.12" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="368.95" cy="49.05" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="384.59" cy="47.92" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="393.75" cy="46.89" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="400.24" cy="45.51" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="405.28" cy="44.52" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="409.39" cy="43.64" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="412.87" cy="42.11" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="415.88" cy="40.93" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<path d="M348.27,47.29 L348.27,45.93" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M357.42,47.14 L357.42,45.6" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M363.91,47.1 L363.91,44.37" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M368.95,46.84 L368.95,43.52" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M384.59,44.26 L384.59,40.83" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M393.75,42.47 L393.75,38.83" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M400.24,38.59 L400.24,36.29" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M405.28,36.76 L405.28,35.79" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M409.39,35.94 L409.39,34.83" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M412.87,35.45 L412.87,34.58" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M415.88,34.94 L415.88,34.43" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M348.27,46.34 L357.42,46.12 L363.91,45.51 L368.95,44.66 L384.59,42.05 L393.75,39.99 L400.24,37.64 L405.28,36.38 L409.39,35.53 L412.87,35.03 L415.88,34.67" fill="none" stroke="#8C8C8C" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot88800)"/>
+<rect x="347.01" y="45.08" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="356.16" y="44.86" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="362.65" y="44.25" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="367.69" y="43.4" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="383.33" y="40.79" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="392.49" y="38.73" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="398.98" y="36.38" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="404.02" y="35.12" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="408.13" y="34.27" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="411.61" y="33.77" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="414.62" y="33.41" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<path d="M348.27,48.74 L348.27,47.92" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M357.42,48.65 L357.42,47.88" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M363.91,48.38 L363.91,47.38" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M368.95,48.09 L368.95,47.15" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M384.59,45.69 L384.59,44.91" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M393.75,44.02 L393.75,42.37" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M400.24,42.73 L400.24,40.57" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M405.28,41.79 L405.28,38.61" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M409.39,39.98 L409.39,38.08" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M412.87,39.03 L412.87,37.4" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M415.88,38.33 L415.88,37.3" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M348.27,48.27 L357.42,48.16 L363.91,47.72 L368.95,47.49 L384.59,45.2 L393.75,43.36 L400.24,41.87 L405.28,40.25 L409.39,39.09 L412.87,38.23 L415.88,37.75" fill="none" stroke="#404040" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot88800)"/>
+<polygon points="348.27,46.66 349.8,49.4 346.74,49.4" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="357.42,46.55 358.95,49.28 355.89,49.28" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="363.91,46.11 365.44,48.84 362.38,48.84" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="368.95,45.88 370.48,48.62 367.42,48.62" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="384.59,43.59 386.12,46.33 383.07,46.33" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="393.75,41.75 395.28,44.49 392.22,44.49" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="400.24,40.26 401.77,43 398.71,43" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="405.28,38.64 406.81,41.38 403.75,41.38" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="409.39,37.48 410.92,40.22 407.86,40.22" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="412.87,36.62 414.4,39.36 411.34,39.36" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="415.88,36.14 417.41,38.88 414.36,38.88" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<path d="M348.27,49.27 L357.42,48.95 L363.91,48.99 L368.95,48.89 L384.59,47.76 L393.75,46.98 L400.24,45.45 L405.28,44.67 L409.39,43.33 L412.87,41.88 L415.88,41.15" fill="none" stroke="#1D3557" stroke-width="1" stroke-dasharray="4 2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot88800)"/>
+<path d="M348.27,48.97 L348.27,48.04" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M357.42,49.02 L357.42,47.97" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M363.91,49.01 L363.91,47.93" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M368.95,49.01 L368.95,47.18" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M384.59,47.43 L384.59,45.19" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M393.75,45.64 L393.75,42.78" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M400.24,44.46 L400.24,41.92" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M405.28,43.73 L405.28,40.85" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M409.39,43.07 L409.39,38.78" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M412.87,41.35 L412.87,38.59" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M415.88,39.11 L415.88,37.86" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M348.27,48.37 L357.42,48.32 L363.91,48.3 L368.95,47.96 L384.59,45.94 L393.75,44.36 L400.24,43.32 L405.28,42.09 L409.39,40.61 L412.87,40.03 L415.88,38.51" fill="none" stroke="#1D3557" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot88800)"/>
+<circle cx="348.27" cy="48.37" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="357.42" cy="48.32" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="363.91" cy="48.3" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="368.95" cy="47.96" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="384.59" cy="45.94" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="393.75" cy="44.36" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="400.24" cy="43.32" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="405.28" cy="42.09" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="409.39" cy="40.61" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="412.87" cy="40.03" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="415.88" cy="38.51" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<rect x="360.22" y="54.17" width="59.48" height="7.43" fill="#FFFFFF"/>
+<text font-family="Inter"><tspan x="361.42" y="59.43" font-size="6" font-weight="500" fill="#000000">per-role</tspan><tspan x="385.98" y="59.43" font-size="6" font-weight="500" fill="#000000">=</tspan><tspan x="391.58" y="59.43" font-size="6" font-weight="700" fill="#1D3557">1.0×</tspan><tspan x="405.71" y="59.43" font-size="6" font-weight="500" fill="#000000">ours</tspan></text>
+<text font-family="Inter"><tspan x="346.2" y="19.75" font-size="7" font-weight="700" fill="#000000">Products</tspan><tspan x="377.03" y="19.75" font-size="7" font-weight="500" fill="#000000">,</tspan><tspan x="380.95" y="19.75" font-size="7" font-weight="500" fill="#000000">1k</tspan><tspan x="389.64" y="19.75" font-size="7" font-weight="500" fill="#000000">context</tspan></text>
+<text font-family="Inter"><tspan x="365.64" y="28.26" font-size="6.5" font-weight="500" fill="#000000">all</tspan><tspan x="374.33" y="28.26" font-size="6.5" font-weight="500" fill="#000000">ad</tspan><tspan x="383.78" y="28.26" font-size="6.5" font-weight="500" fill="#000000">hoc</tspan></text>
+<line x1="429.6" y1="50.97" x2="505" y2="50.97" stroke="#BFBFBF" stroke-width="0.4" stroke-dasharray="2.4 1.6"/>
+<line x1="429.6" y1="41.71" x2="505" y2="41.71" stroke="#BFBFBF" stroke-width="0.4" stroke-dasharray="2.4 1.6"/>
+<path d="M429.6,48.18 L505,48.18" fill="none" stroke="#BFBFBF" stroke-width="0.9" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M433.27,49.12 L433.27,48.35" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M442.42,48.56 L442.42,47.86" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M448.91,48.47 L448.91,47.59" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M453.95,48.39 L453.95,47.54" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M469.59,47.03 L469.59,46.47" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M478.75,45.65 L478.75,44.25" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M485.24,43.92 L485.24,42.23" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M490.28,43.46 L490.28,39.75" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M494.39,41.85 L494.39,38.39" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M497.87,40.35 L497.87,38.39" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M500.88,38.78 L500.88,37.72" fill="none" stroke="#BFBFBF" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M433.27,48.66 L442.42,48.25 L448.91,48.12 L453.95,48.08 L469.59,46.77 L478.75,44.79 L485.24,43.26 L490.28,41.73 L494.39,40.27 L497.87,39.39 L500.88,38.32" fill="none" stroke="#BFBFBF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot90480)"/>
+<circle cx="433.27" cy="48.66" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="442.42" cy="48.25" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="448.91" cy="48.12" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="453.95" cy="48.08" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="469.59" cy="46.77" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="478.75" cy="44.79" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="485.24" cy="43.26" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="490.28" cy="41.73" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="494.39" cy="40.27" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="497.87" cy="39.39" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<circle cx="500.88" cy="38.32" r="1.4" fill="#FFFFFF" stroke="#000000" stroke-width="0.45"/>
+<path d="M433.27,46.8 L433.27,45.46" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M442.42,46.77 L442.42,45.32" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M448.91,46.64 L448.91,43.76" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M453.95,45.47 L453.95,43.06" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M469.59,43.96 L469.59,39.97" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M478.75,41.78 L478.75,36.96" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M485.24,37.38 L485.24,35.66" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M490.28,35.95 L490.28,34.58" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M494.39,35.17 L494.39,34.29" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M497.87,34.74 L497.87,33.96" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M500.88,34.13 L500.88,33.55" fill="none" stroke="#8C8C8C" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M433.27,45.96 L442.42,45.82 L448.91,44.88 L453.95,44.09 L469.59,41.48 L478.75,38.94 L485.24,36.65 L490.28,35.3 L494.39,34.7 L497.87,34.28 L500.88,33.88" fill="none" stroke="#8C8C8C" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot90480)"/>
+<rect x="432.01" y="44.7" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="441.16" y="44.56" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="447.65" y="43.62" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="452.69" y="42.83" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="468.33" y="40.22" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="477.49" y="37.68" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="483.98" y="35.39" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="489.02" y="34.04" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="493.13" y="33.44" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="496.61" y="33.02" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<rect x="499.62" y="32.62" width="2.52" height="2.52" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<path d="M433.27,47.72 L433.27,46.06" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M442.42,47.22 L442.42,46.07" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M448.91,47.15 L448.91,45.88" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M453.95,47.13 L453.95,45.44" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M469.59,44.24 L469.59,41.06" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M478.75,42.43 L478.75,40.1" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M485.24,40.93 L485.24,37.08" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M490.28,38.58 L490.28,37.04" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M494.39,37.35 L494.39,36.26" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M497.87,36.71 L497.87,35.88" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M500.88,36.28 L500.88,35.4" fill="none" stroke="#404040" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M433.27,46.74 L442.42,46.55 L448.91,46.39 L453.95,45.97 L469.59,42.87 L478.75,41.29 L485.24,38.84 L490.28,37.79 L494.39,36.94 L497.87,36.28 L500.88,35.9" fill="none" stroke="#404040" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot90480)"/>
+<polygon points="433.27,45.13 434.8,47.87 431.74,47.87" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="442.42,44.94 443.95,47.68 440.89,47.68" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="448.91,44.78 450.44,47.52 447.38,47.52" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="453.95,44.36 455.48,47.09 452.42,47.09" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="469.59,41.26 471.12,44 468.07,44" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="478.75,39.68 480.28,42.42 477.22,42.42" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="485.24,37.23 486.77,39.97 483.71,39.97" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="490.28,36.18 491.81,38.92 488.75,38.92" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="494.39,35.33 495.92,38.07 492.86,38.07" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="497.87,34.67 499.4,37.4 496.34,37.4" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<polygon points="500.88,34.29 502.41,37.02 499.36,37.02" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<path d="M433.27,48.61 L442.42,48.22 L448.91,48.08 L453.95,48.04 L469.59,46.75 L478.75,44.86 L485.24,43.28 L490.28,41.9 L494.39,40.17 L497.87,39.01 L500.88,38.61" fill="none" stroke="#1D3557" stroke-width="1" stroke-dasharray="4 2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot90480)"/>
+<path d="M433.27,49.08 L433.27,48.29" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M442.42,48.39 L442.42,47.8" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M448.91,48.35 L448.91,47.55" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M453.95,48.36 L453.95,47.52" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M469.59,46.81 L469.59,46.19" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M478.75,46.25 L478.75,44.13" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M485.24,43.74 L485.24,42.33" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M490.28,43.48 L490.28,40.27" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M494.39,41.62 L494.39,38.63" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M497.87,39.69 L497.87,38.59" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M500.88,38.96 L500.88,37.66" fill="none" stroke="#1D3557" stroke-width="0.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M433.27,48.58 L442.42,48.17 L448.91,48.06 L453.95,48.05 L469.59,46.57 L478.75,44.91 L485.24,43.2 L490.28,41.97 L494.39,40.34 L497.87,39.28 L500.88,38.42" fill="none" stroke="#1D3557" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot90480)"/>
+<circle cx="433.27" cy="48.58" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="442.42" cy="48.17" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="448.91" cy="48.06" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="453.95" cy="48.05" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="469.59" cy="46.57" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="478.75" cy="44.91" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="485.24" cy="43.2" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="490.28" cy="41.97" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="494.39" cy="40.34" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="497.87" cy="39.28" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<circle cx="500.88" cy="38.42" r="1.4" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<rect x="445.36" y="54.17" width="59.34" height="7.43" fill="#FFFFFF"/>
+<text font-family="Inter"><tspan x="446.56" y="59.43" font-size="6" font-weight="500" fill="#000000">per-role</tspan><tspan x="471.13" y="59.43" font-size="6" font-weight="500" fill="#000000">=</tspan><tspan x="476.73" y="59.43" font-size="6" font-weight="700" fill="#1D3557">1.6×</tspan><tspan x="490.71" y="59.43" font-size="6" font-weight="500" fill="#000000">ours</tspan></text>
+<text font-family="Inter"><tspan x="431.2" y="19.75" font-size="7" font-weight="700" fill="#000000">Products</tspan><tspan x="462.03" y="19.75" font-size="7" font-weight="500" fill="#000000">,</tspan><tspan x="465.95" y="19.75" font-size="7" font-weight="500" fill="#000000">1k</tspan><tspan x="474.64" y="19.75" font-size="7" font-weight="500" fill="#000000">context</tspan></text>
+<text font-family="Inter"><tspan x="439.67" y="28.26" font-size="6.5" font-weight="500" fill="#000000">100%</tspan><tspan x="458.95" y="28.26" font-size="6.5" font-weight="500" fill="#000000">scheduled</tspan></text>
+<rect x="98.13" y="1" width="309.75" height="11.6" fill="white" stroke="#000" stroke-width="0.5"/>
+<line x1="99.93" y1="6.8" x2="114.93" y2="6.8" stroke="#BFBFBF" stroke-width="1.1"/>
+<circle cx="107.43" cy="6.8" r="1.7" fill="#BFBFBF" stroke="#000000" stroke-width="0.45"/>
+<text font-family="Inter"><tspan x="115.93" y="9.16" font-size="6.5" font-weight="500" fill="#000000">No</tspan><tspan x="126.5" y="9.16" font-size="6.5" font-weight="500" fill="#000000">defense</tspan></text>
+<line x1="156.18" y1="6.8" x2="171.18" y2="6.8" stroke="#8C8C8C" stroke-width="1.1"/>
+<rect x="162.15" y="5.27" width="3.06" height="3.06" fill="#8C8C8C" stroke="#000000" stroke-width="0.45"/>
+<text font-family="Inter"><tspan x="172.18" y="9.16" font-size="6.5" font-weight="500" fill="#000000">Per-user</tspan></text>
+<line x1="203.64" y1="6.8" x2="218.64" y2="6.8" stroke="#404040" stroke-width="1.1"/>
+<polygon points="211.14,4.84 212.99,8.17 209.28,8.17" fill="#404040" stroke="#000000" stroke-width="0.45"/>
+<text font-family="Inter"><tspan x="219.64" y="9.16" font-size="6.5" font-weight="500" fill="#000000">Per-role</tspan></text>
+<line x1="249.12" y1="6.8" x2="264.12" y2="6.8" stroke="#1D3557" stroke-width="1.1" stroke-dasharray="2.4 1.6"/>
+<text font-family="Inter"><tspan x="265.12" y="9.16" font-size="6.5" font-weight="500" fill="#000000">Ours,</tspan><tspan x="283.67" y="9.16" font-size="6.5" font-weight="500" fill="#000000">open</tspan><tspan x="301.07" y="9.16" font-size="6.5" font-weight="500" fill="#000000">labels</tspan></text>
+<line x1="323.88" y1="6.8" x2="338.88" y2="6.8" stroke="#1D3557" stroke-width="1.1"/>
+<circle cx="331.38" cy="6.8" r="1.7" fill="#1D3557" stroke="#000000" stroke-width="0.45"/>
+<text font-family="Inter"><tspan x="339.88" y="9.16" font-size="6.5" font-weight="700" fill="#000000">Ours</tspan></text>
+<line x1="360.72" y1="6.8" x2="373.72" y2="6.8" stroke="#BFBFBF" stroke-width="1.2"/>
+<text font-family="Inter"><tspan x="375.72" y="9.16" font-size="6.5" font-weight="500" fill="#000000">2</tspan><tspan x="381.46" y="9.16" font-size="6.5" font-weight="500" fill="#000000">s</tspan><tspan x="386.69" y="9.16" font-size="6.5" font-weight="500" fill="#000000">target</tspan></text>
+<rect x="21.37" y="32.86" width="58.63" height="27.37" fill="none" stroke="#000" stroke-width="0.75"/>
+<line x1="19.37" y1="50.97" x2="21.37" y2="50.97" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="15.07" y="53.33" font-size="6.5" font-weight="500" fill="#000000">1</tspan></text>
+<line x1="19.37" y1="41.71" x2="21.37" y2="41.71" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="10.88" y="44.07" font-size="6.5" font-weight="500" fill="#000000">10</tspan></text>
+<text font-family="Inter" transform="rotate(-90 4.75 46.55)"><tspan x="-22.29" y="49.28" font-size="7.5" font-weight="600" fill="#000000">p95</tspan><tspan x="-6.33" y="49.28" font-size="7.5" font-weight="600" fill="#000000">latency</tspan><tspan x="22.07" y="49.28" font-size="7.5" font-weight="600" fill="#000000">(s)</tspan></text>
+<line x1="24.22" y1="60.23" x2="24.22" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="20.16" y="68.76" font-size="6.5" font-weight="500" fill="#000000">0.1</tspan></text>
+<line x1="52.47" y1="60.23" x2="52.47" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="47.55" y="68.76" font-size="6.5" font-weight="500" fill="#000000">0.5</tspan></text>
+<line x1="64.63" y1="60.23" x2="64.63" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="63.29" y="68.76" font-size="6.5" font-weight="500" fill="#000000">1</tspan></text>
+<line x1="76.8" y1="60.23" x2="76.8" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="74.8" y="68.76" font-size="6.5" font-weight="500" fill="#000000">2</tspan></text>
+<text font-family="Inter"><tspan x="33.02" y="77.2" font-size="7.5" font-weight="600" fill="#000000">Queries/s</tspan></text>
+<rect x="89.6" y="32.86" width="75.4" height="27.37" fill="none" stroke="#000" stroke-width="0.75"/>
+<line x1="87.6" y1="50.97" x2="89.6" y2="50.97" stroke="#000" stroke-width="0.6"/>
+<line x1="87.6" y1="41.71" x2="89.6" y2="41.71" stroke="#000" stroke-width="0.6"/>
+<line x1="93.27" y1="60.23" x2="93.27" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="89.21" y="68.76" font-size="6.5" font-weight="500" fill="#000000">0.1</tspan></text>
+<line x1="129.59" y1="60.23" x2="129.59" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="124.68" y="68.76" font-size="6.5" font-weight="500" fill="#000000">0.5</tspan></text>
+<line x1="145.24" y1="60.23" x2="145.24" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="143.89" y="68.76" font-size="6.5" font-weight="500" fill="#000000">1</tspan></text>
+<line x1="160.88" y1="60.23" x2="160.88" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="158.88" y="68.76" font-size="6.5" font-weight="500" fill="#000000">2</tspan></text>
+<text font-family="Inter"><tspan x="109.64" y="77.2" font-size="7.5" font-weight="600" fill="#000000">Queries/s</tspan></text>
+<rect x="174.6" y="32.86" width="75.4" height="27.37" fill="none" stroke="#000" stroke-width="0.75"/>
+<line x1="172.6" y1="50.97" x2="174.6" y2="50.97" stroke="#000" stroke-width="0.6"/>
+<line x1="172.6" y1="41.71" x2="174.6" y2="41.71" stroke="#000" stroke-width="0.6"/>
+<line x1="178.27" y1="60.23" x2="178.27" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="174.21" y="68.76" font-size="6.5" font-weight="500" fill="#000000">0.1</tspan></text>
+<line x1="214.59" y1="60.23" x2="214.59" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="209.68" y="68.76" font-size="6.5" font-weight="500" fill="#000000">0.5</tspan></text>
+<line x1="230.24" y1="60.23" x2="230.24" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="228.89" y="68.76" font-size="6.5" font-weight="500" fill="#000000">1</tspan></text>
+<line x1="245.88" y1="60.23" x2="245.88" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="243.88" y="68.76" font-size="6.5" font-weight="500" fill="#000000">2</tspan></text>
+<text font-family="Inter"><tspan x="194.64" y="77.2" font-size="7.5" font-weight="600" fill="#000000">Queries/s</tspan></text>
+<rect x="259.6" y="32.86" width="75.4" height="27.37" fill="none" stroke="#000" stroke-width="0.75"/>
+<line x1="257.6" y1="50.97" x2="259.6" y2="50.97" stroke="#000" stroke-width="0.6"/>
+<line x1="257.6" y1="41.71" x2="259.6" y2="41.71" stroke="#000" stroke-width="0.6"/>
+<line x1="263.27" y1="60.23" x2="263.27" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="259.21" y="68.76" font-size="6.5" font-weight="500" fill="#000000">0.1</tspan></text>
+<line x1="299.59" y1="60.23" x2="299.59" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="294.68" y="68.76" font-size="6.5" font-weight="500" fill="#000000">0.5</tspan></text>
+<line x1="315.24" y1="60.23" x2="315.24" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="313.89" y="68.76" font-size="6.5" font-weight="500" fill="#000000">1</tspan></text>
+<line x1="330.88" y1="60.23" x2="330.88" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="328.88" y="68.76" font-size="6.5" font-weight="500" fill="#000000">2</tspan></text>
+<text font-family="Inter"><tspan x="279.64" y="77.2" font-size="7.5" font-weight="600" fill="#000000">Queries/s</tspan></text>
+<rect x="344.6" y="32.86" width="75.4" height="27.37" fill="none" stroke="#000" stroke-width="0.75"/>
+<line x1="342.6" y1="50.97" x2="344.6" y2="50.97" stroke="#000" stroke-width="0.6"/>
+<line x1="342.6" y1="41.71" x2="344.6" y2="41.71" stroke="#000" stroke-width="0.6"/>
+<line x1="348.27" y1="60.23" x2="348.27" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="344.21" y="68.76" font-size="6.5" font-weight="500" fill="#000000">0.1</tspan></text>
+<line x1="384.59" y1="60.23" x2="384.59" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="379.68" y="68.76" font-size="6.5" font-weight="500" fill="#000000">0.5</tspan></text>
+<line x1="400.24" y1="60.23" x2="400.24" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="398.89" y="68.76" font-size="6.5" font-weight="500" fill="#000000">1</tspan></text>
+<line x1="415.88" y1="60.23" x2="415.88" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="413.88" y="68.76" font-size="6.5" font-weight="500" fill="#000000">2</tspan></text>
+<text font-family="Inter"><tspan x="364.64" y="77.2" font-size="7.5" font-weight="600" fill="#000000">Queries/s</tspan></text>
+<rect x="429.6" y="32.86" width="75.4" height="27.37" fill="none" stroke="#000" stroke-width="0.75"/>
+<line x1="427.6" y1="50.97" x2="429.6" y2="50.97" stroke="#000" stroke-width="0.6"/>
+<line x1="427.6" y1="41.71" x2="429.6" y2="41.71" stroke="#000" stroke-width="0.6"/>
+<line x1="433.27" y1="60.23" x2="433.27" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="429.21" y="68.76" font-size="6.5" font-weight="500" fill="#000000">0.1</tspan></text>
+<line x1="469.59" y1="60.23" x2="469.59" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="464.68" y="68.76" font-size="6.5" font-weight="500" fill="#000000">0.5</tspan></text>
+<line x1="485.24" y1="60.23" x2="485.24" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="483.89" y="68.76" font-size="6.5" font-weight="500" fill="#000000">1</tspan></text>
+<line x1="500.88" y1="60.23" x2="500.88" y2="62.23" stroke="#000" stroke-width="0.6"/>
+<text font-family="Inter"><tspan x="498.88" y="68.76" font-size="6.5" font-weight="500" fill="#000000">2</tspan></text>
+<text font-family="Inter"><tspan x="449.64" y="77.2" font-size="7.5" font-weight="600" fill="#000000">Queries/s</tspan></text>
+</svg>

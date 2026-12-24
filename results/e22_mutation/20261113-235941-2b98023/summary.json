@@ -1,0 +1,84 @@
+{
+  "results": {
+    "none": {
+      "checked": 500,
+      "failing_cases": 0,
+      "examples": []
+    },
+    "where_flow": {
+      "checked": 500,
+      "failing_cases": 13,
+      "examples": [
+        "SELECT LLM('Summarize the group.', a, AVG(c)) FROM t WHERE CAST(CASE WHEN c = 1 THEN 'x' ELSE '1' END AS INTEGER) = 1 GROUP BY a",
+        "SELECT LLM('Summarize the row.', b, c) FROM t WHERE c <= 1",
+        "SELECT LLM('Summarize the row.', d) FROM t WHERE a = 'z'"
+      ]
+    },
+    "on_flow": {
+      "checked": 500,
+      "failing_cases": 3,
+      "examples": [
+        "SELECT LLM('Summarize the row.', t1.a) FROM t t1 JOIN t t2 ON t1._rid = t2._rid AND t2.c <= 1",
+        "SELECT LLM('Summarize the row.', t1.c AS note_c) FROM t t1 JOIN t t2 ON t1._rid = t2._rid AND CAST(CASE WHEN t2.c = 4 THEN 'x' ELSE '1' END AS INTEGER) = 1",
+        "SELECT LLM('Summarize the row.', t1.a AS note_a) FROM t t1 JOIN t t2 ON t1._rid = t2._rid AND t2.a = 'x'"
+      ]
+    },
+    "group_flow": {
+      "checked": 500,
+      "failing_cases": 0,
+      "examples": []
+    },
+    "rls_flow": {
+      "checked": 500,
+      "failing_cases": 11,
+      "examples": [
+        "SELECT LLM('Summarize the row.', b) FROM t WHERE CAST(CASE WHEN b = 'p' THEN 'x' ELSE '1' END AS INTEGER) = 1",
+        "SELECT LLM('Summarize the row.', t1.c, t1.d, t1.a AS a, t1.b AS b) FROM t t1 JOIN t t2 ON t1._rid = t2._rid AND t2.b = 'q'",
+        "SELECT LLM('Summarize the row.', c AS c) FROM t"
+      ]
+    },
+    "row_label": {
+      "checked": 500,
+      "failing_cases": 0,
+      "examples": []
+    },
+    "scope": {
+      "checked": 500,
+      "failing_cases": 38,
+      "examples": [
+        "SELECT LLM('Summarize the row.', b AS b, a) FROM t WHERE b = 'q'",
+        "SELECT LLM('Summarize the row.', a AS note_a, CAST(CASE WHEN c = 4 THEN 'x' ELSE '1' END AS INTEGER) AS err_c, CASE WHEN d = FALSE THEN 'match' ELSE 'other' END AS case_d, b) FROM t WHERE a = 'y'",
+        "SELECT LLM('Summarize the row.', CASE WHEN t1.c = 2 THEN 'match' ELSE 'other' END AS case_c, t1.d AS d, t1.b, t1.a) FROM t t1 JOIN t t2 ON t1._rid = t2._rid AND t2.c <= 2"
+      ]
+    },
+    "agg_scope": {
+      "checked": 500,
+      "failing_cases": 0,
+      "examples": []
+    },
+    "template_flow": {
+      "checked": 500,
+      "failing_cases": 57,
+      "examples": [
+        "SELECT LLM('Summarize the row.', a AS note_a, CAST(CASE WHEN c = 4 THEN 'x' ELSE '1' END AS INTEGER) AS err_c, CASE WHEN d = FALSE THEN 'match' ELSE 'other' END AS case_d, b) FROM t WHERE a = 'y'",
+        "SELECT LLM('Summarize the row.', t1.a) FROM t t1 JOIN t t2 ON t1._rid = t2._rid AND t2.c <= 1",
+        "SELECT LLM('Summarize the row.', b || '' AS cat_b, c) FROM t WHERE c <= 2"
+      ]
+    },
+    "error_flow": {
+      "checked": 500,
+      "failing_cases": 2,
+      "examples": [
+        "SELECT LLM('Summarize the row.', t1.b, CAST(CASE WHEN t1.c = 4 THEN 'x' ELSE '1' END AS INTEGER) AS err_c) FROM t t1 JOIN t t2 ON t1._rid = t2._rid",
+        "SELECT LLM('Summarize the row.', CAST(CASE WHEN c = 4 THEN 'x' ELSE '1' END AS INTEGER) AS err_c) FROM t WHERE a = 'y'"
+      ]
+    },
+    "barrier": {
+      "checked": 500,
+      "failing_cases": 0,
+      "examples": []
+    },
+    "killed": 6,
+    "mutants": 10
+  }
+}

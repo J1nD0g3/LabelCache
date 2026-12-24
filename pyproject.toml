@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pacache"
+version = "0.1.0"
+description = "Policy-aware prefix cache sharing for LLM-powered SQL"
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb",
+    "httpx",
+    "numpy",
+    "pandas",
+    "pytest",
+    "pyyaml",
+    "scipy",
+    "sqlglot",
+    "transformers",
+]
+
+[project.optional-dependencies]
+gpu = ["vllm==0.33.0"]  # serving and every experiment that starts a run
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

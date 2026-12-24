@@ -1,0 +1,43 @@
+exp: e38_refresh
+trials: 300
+slacks:
+- 30
+- 60
+- 90
+- 120
+- 150
+- 180
+- 210
+attack_policies:
+- no_defense
+- role_salt
+- label_alias
+- label_alias_norefresh
+base_gen:
+  n_users: 16
+  overlap: 0.5
+  rows_per_query: 20
+  queries_per_user: 4
+loads:
+- 0.5
+- 1.0
+- 2.0
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+workloads:
+- name: hospital
+  gen:
+    n_roles: 4
+- name: hr
+  gen:
+    n_roles: 4
+- name: liu_movies
+  gen:
+    n_roles: 3
+- name: liu_products
+  gen:
+    n_roles: 3

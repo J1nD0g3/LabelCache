@@ -1,0 +1,6 @@
+# The noninterference fuzzer over two tables with different random policies
+# per role and table, joined on an id or a value; plus mutation testing of each labeling rule on these cases.
+exp: e27_fuzz_two_tables
+cases: 500
+perturbations: 6
+workers: 8

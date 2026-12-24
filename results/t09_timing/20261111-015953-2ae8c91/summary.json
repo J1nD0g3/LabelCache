@@ -1,0 +1,25 @@
+{
+  "run_id": "20261111-015953-2ae8c91",
+  "1024": {
+    "cold_median_ms": 246.9262359663844,
+    "denied_median_ms": 246.84140353929251,
+    "allowed_median_ms": 39.41871749702841,
+    "median_diff_ms": -0.08483242709189653,
+    "ks_stat": 0.07000000000000006,
+    "ks_p": 0.4548928024568597,
+    "denied_cached_max": 0,
+    "pass": true,
+    "n": 300
+  },
+  "2048": {
+    "cold_median_ms": 462.6729554729536,
+    "denied_median_ms": 462.2678299783729,
+    "allowed_median_ms": 45.003517472650856,
+    "median_diff_ms": -0.4051254945807159,
+    "ks_stat": 0.14666666666666667,
+    "ks_p": 0.0031114599011612286,
+    "denied_cached_max": 0,
+    "pass": false,
+    "n": 300
+  }
+}

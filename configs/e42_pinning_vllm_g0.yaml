@@ -1,0 +1,11 @@
+# The in-use pinning channel of reader keys on vLLM. The doctor's 20 prompts decode
+# decode_tokens tokens each (ignore_eos), so they hold their blocks while the attacker floods; final patch, 1,200 blocks.
+exp: e42_pinning_vllm
+url: http://localhost:8000
+gpu: "0"
+server_refresh: label
+capacity_blocks: 1200
+policies: [ours]
+slacks: [60, 120]
+decode_tokens: 400
+trials: 100

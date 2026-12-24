@@ -1,0 +1,64 @@
+{
+  "results": [
+    {
+      "workload": "hospital",
+      "full": 0.7739810621655002,
+      "full_prompt_tokens": 126308,
+      "c1_off": 0.7676473382525256,
+      "c1_off_prompt_tokens": 126308,
+      "c2_off": 0.7442301900911671,
+      "c2_off_prompt_tokens": 109579,
+      "c2_no_pad": 0.7639419961854005,
+      "c2_no_pad_prompt_tokens": 109579,
+      "c3_salt_token": 0.787938827317194,
+      "c3_salt_token_prompt_tokens": 129208,
+      "oracle_block": 0.7741077366437596,
+      "oracle_block_prompt_tokens": 126308
+    },
+    {
+      "workload": "hr",
+      "full": 0.870590956401064,
+      "full_prompt_tokens": 121058,
+      "c1_off": 0.8501049083910192,
+      "c1_off_prompt_tokens": 121058,
+      "c2_off": 0.8110437630010052,
+      "c2_off_prompt_tokens": 100473,
+      "c2_no_pad": 0.8500592198899207,
+      "c2_no_pad_prompt_tokens": 100473,
+      "c3_salt_token": 0.8845367134274993,
+      "c3_salt_token_prompt_tokens": 124178,
+      "oracle_block": 0.870590956401064,
+      "oracle_block_prompt_tokens": 121058
+    },
+    {
+      "workload": "liu_movies",
+      "full": 0.8990137649727874,
+      "full_prompt_tokens": 255213,
+      "c1_off": 0.86447007009831,
+      "c1_off_prompt_tokens": 255213,
+      "c2_off": 0.7330094924016222,
+      "c2_off_prompt_tokens": 246829,
+      "c2_no_pad": 0.9024547358697722,
+      "c2_no_pad_prompt_tokens": 246829,
+      "c3_salt_token": 0.8978138706937674,
+      "c3_salt_token_prompt_tokens": 257853,
+      "oracle_block": 0.8990137649727874,
+      "oracle_block_prompt_tokens": 255213
+    },
+    {
+      "workload": "liu_products",
+      "full": 0.7170171864028272,
+      "full_prompt_tokens": 347484,
+      "c1_off": 0.5333885876759793,
+      "c1_off_prompt_tokens": 347484,
+      "c2_off": 0.5059036084013685,
+      "c2_off_prompt_tokens": 338183,
+      "c2_no_pad": 0.720414686722869,
+      "c2_no_pad_prompt_tokens": 338183,
+      "c3_salt_token": 0.7176240701168995,
+      "c3_salt_token_prompt_tokens": 350044,
+      "oracle_block": 0.7170171864028272,
+      "oracle_block_prompt_tokens": 347484
+    }
+  ]
+}

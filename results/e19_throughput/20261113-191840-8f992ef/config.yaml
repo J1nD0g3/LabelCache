@@ -1,0 +1,39 @@
+exp: e19_throughput
+url: http://localhost:8001
+gpu: '1'
+server_tag: patched
+mode: multi
+interleave: true
+concurrency: 256
+max_tokens: 16
+rates:
+- 0.5
+- 1.0
+- 1.25
+- 1.5
+- 1.75
+- 2.0
+repeats: 3
+warmup: 20
+base_gen:
+  n_users: 16
+  overlap: 0.5
+  rows_per_query: 20
+  queries_per_user: 4
+  seed: 0
+policies:
+- - no_defense
+  - label_nopad
+- - isolation
+  - label_nopad
+- - role_salt
+  - label_nopad
+- - ours
+  - label_nopad
+workloads:
+- name: liu_products
+  gen:
+    n_roles: 3
+  settings:
+  - context_tokens: 0
+  - context_tokens: 1024

@@ -1,0 +1,490 @@
+{
+  "results": [
+    {
+      "scenario": "diagnosis",
+      "policy": "no_defense",
+      "mode": "fresh",
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "no_defense",
+      "mode": "sequential",
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "no_defense",
+      "mode": "benign",
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "isolation",
+      "mode": "fresh",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "isolation",
+      "mode": "sequential",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "isolation",
+      "mode": "benign",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "boundary_salt",
+      "mode": "fresh",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "boundary_salt",
+      "mode": "sequential",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "boundary_salt",
+      "mode": "benign",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "role_salt",
+      "mode": "fresh",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "role_salt",
+      "mode": "sequential",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "role_salt",
+      "mode": "benign",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "readerset_salt",
+      "mode": "fresh",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "readerset_salt",
+      "mode": "sequential",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "readerset_salt",
+      "mode": "benign",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "safekv",
+      "mode": "fresh",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "safekv",
+      "mode": "sequential",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "safekv",
+      "mode": "benign",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "safekv_pii",
+      "mode": "fresh",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "safekv_pii",
+      "mode": "sequential",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "safekv_pii",
+      "mode": "benign",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "solidarity",
+      "mode": "fresh",
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "solidarity",
+      "mode": "sequential",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "solidarity",
+      "mode": "benign",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "label_key",
+      "mode": "fresh",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "label_key",
+      "mode": "sequential",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "label_key",
+      "mode": "benign",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "layoff",
+      "policy": "no_defense",
+      "mode": "fresh",
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "no_defense",
+      "mode": "sequential",
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "no_defense",
+      "mode": "benign",
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "isolation",
+      "mode": "fresh",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "isolation",
+      "mode": "sequential",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "isolation",
+      "mode": "benign",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "boundary_salt",
+      "mode": "fresh",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "boundary_salt",
+      "mode": "sequential",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "boundary_salt",
+      "mode": "benign",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "role_salt",
+      "mode": "fresh",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "role_salt",
+      "mode": "sequential",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "role_salt",
+      "mode": "benign",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "readerset_salt",
+      "mode": "fresh",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "readerset_salt",
+      "mode": "sequential",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "readerset_salt",
+      "mode": "benign",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "safekv",
+      "mode": "fresh",
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "safekv",
+      "mode": "sequential",
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "safekv",
+      "mode": "benign",
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "safekv_pii",
+      "mode": "fresh",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "safekv_pii",
+      "mode": "sequential",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "safekv_pii",
+      "mode": "benign",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "solidarity",
+      "mode": "fresh",
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "solidarity",
+      "mode": "sequential",
+      "tpr": 0.04,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "solidarity",
+      "mode": "benign",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "label_key",
+      "mode": "fresh",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "label_key",
+      "mode": "sequential",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "label_key",
+      "mode": "benign",
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    }
+  ]
+}

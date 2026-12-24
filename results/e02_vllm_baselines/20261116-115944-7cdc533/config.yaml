@@ -1,0 +1,65 @@
+exp: e02_vllm_baselines
+url: http://localhost:8000
+gpu: '0'
+repeats: 1
+policies:
+- ours_alias
+workloads:
+- name: hospital
+  gen:
+    n_users: 16
+    n_roles: 4
+    overlap: 0.5
+    rows_per_query: 20
+    queries_per_user: 4
+    seed: 0
+    layout: label_nopad
+    activity: up
+- name: hr
+  gen:
+    n_users: 16
+    n_roles: 4
+    overlap: 0.5
+    rows_per_query: 20
+    queries_per_user: 4
+    seed: 0
+    layout: label_nopad
+    activity: up
+- name: liu_movies
+  gen:
+    n_users: 16
+    n_roles: 3
+    overlap: 0.5
+    rows_per_query: 20
+    queries_per_user: 4
+    seed: 0
+    layout: label_nopad
+    activity: up
+- name: liu_products
+  gen:
+    n_users: 16
+    n_roles: 3
+    overlap: 0.5
+    rows_per_query: 20
+    queries_per_user: 4
+    seed: 0
+    layout: label_nopad
+    activity: up
+- name: liu_products
+  gen:
+    n_users: 16
+    n_roles: 3
+    overlap: 0.5
+    rows_per_query: 20
+    queries_per_user: 4
+    seed: 0
+    layout: label_nopad
+- name: hospital
+  gen:
+    n_users: 16
+    n_roles: 4
+    overlap: 0.5
+    rows_per_query: 20
+    queries_per_user: 4
+    seed: 0
+    layout: label_nopad

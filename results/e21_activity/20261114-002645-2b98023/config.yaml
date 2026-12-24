@@ -1,0 +1,45 @@
+exp: e21_activity
+base_gen:
+  n_users: 16
+  overlap: 0.5
+  rows_per_query: 20
+  queries_per_user: 4
+  sched_hot: false
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+registered:
+- 0.0
+- 0.25
+- 0.5
+- 0.75
+- 1.0
+policies:
+- no_defense
+- isolation
+- role_salt
+- label_key
+- oracle_block
+role_layouts:
+- original
+- ggr
+- label_nopad
+label_layouts:
+- original
+- label_nopad
+workloads:
+- name: hospital
+  gen:
+    n_roles: 4
+- name: hr
+  gen:
+    n_roles: 4
+- name: liu_movies
+  gen:
+    n_roles: 3
+- name: liu_products
+  gen:
+    n_roles: 3

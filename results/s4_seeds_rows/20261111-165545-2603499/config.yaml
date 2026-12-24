@@ -1,0 +1,45 @@
+exp: s4_seeds_rows
+base_gen:
+  rows_per_query: 20
+  queries_per_user: 4
+  seed: 0
+n_users:
+- 16
+n_roles:
+- 3
+- 4
+overlap:
+- 0.5
+load:
+- 1.0
+sweep:
+  seed:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+layouts:
+- original
+- label_nopad
+policies:
+- no_defense
+- isolation
+- role_salt
+- role_boundary_salt
+- readerset_salt
+- boundary_salt
+- safekv_pii
+- solidarity
+- label_key
+- oracle_block
+- oracle_token
+workloads:
+- name: hospital
+  max_roles: 4
+- name: hr
+  max_roles: 22
+- name: liu_movies
+  max_roles: 3
+- name: liu_products
+  max_roles: 3

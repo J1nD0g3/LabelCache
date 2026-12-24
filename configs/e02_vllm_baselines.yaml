@@ -1,0 +1,16 @@
+# E02: replay the simple baselines (per-role cache_salt, one reader-set label per prompt as cache_salt) and
+# no defense on stock vLLM; cached tokens must match the simulator (capacity = the server's KV blocks).
+exp: e02_vllm_baselines
+url: http://localhost:8001
+gpu: "5"
+repeats: 2
+policies: [no_defense, isolation, role_salt, readerset_salt]
+workloads:
+  - name: hospital
+    gen: {n_users: 16, n_roles: 4, overlap: 0.5, rows_per_query: 20, queries_per_user: 4, seed: 0, layout: label_nopad}
+  - name: hr
+    gen: {n_users: 16, n_roles: 4, overlap: 0.5, rows_per_query: 20, queries_per_user: 4, seed: 0, layout: label_nopad}
+  - name: liu_movies
+    gen: {n_users: 16, n_roles: 3, overlap: 0.5, rows_per_query: 20, queries_per_user: 4, seed: 0, layout: label_nopad}
+  - name: liu_products
+    gen: {n_users: 16, n_roles: 3, overlap: 0.5, rows_per_query: 20, queries_per_user: 4, seed: 0, layout: label_nopad}

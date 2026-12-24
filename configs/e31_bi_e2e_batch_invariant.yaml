@@ -1,0 +1,23 @@
+# The cost of batch-invariant mode (which removes the KV-numerics length channel, e29)
+# end to end with C1 in the loop, as e25. Run at the same time on two GPUs: GPU 1 in the default mode and GPU 2 in
+# batch-invariant mode (VLLM_BATCH_INVARIANT=1; same vLLM, model, block size). This file: batch_invariant.
+exp: e31_bi_e2e
+url: http://localhost:8002
+gpu: "2"
+server_tag: batch_invariant
+seed: 0
+warmup: 20
+concurrency: 256
+rates: [0.1, 0.2, 0.3, 0.4]
+repeats: 2
+policies: [no_defense, role_salt, ours]
+max_tokens: {default: 16, summary: 64, chronic_filter: 2, reminder: 48, reminder_flagged: 48, billing_review: 32,
+             t1_filter: 2, t2_projection: 32, t4_aggregation: 2, exit_interview: 64, directory: 16, comp_check: 2}
+base_gen: {n_users: 16, overlap: 0.5, rows_per_query: 100, queries_per_user: 2, seed: 0}
+workloads:
+  - name: hospital
+    gen: {n_roles: 4}
+    settings: [{context_tokens: 0}]
+  - name: liu_products
+    gen: {n_roles: 3}
+    settings: [{context_tokens: 0}]

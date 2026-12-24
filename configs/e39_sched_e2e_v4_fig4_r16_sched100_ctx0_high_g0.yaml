@@ -1,0 +1,29 @@
+# Figure 4's Products runs on the final patch, which releases an up-hit's source before the requester
+# allocates (VLLM_PREFIX_UPHIT=copy), all five policies interleaved within every (rate, repeat), same seeds and rates.
+exp: e39_sched_e2e
+url: http://localhost:8000
+gpu: '0'
+server_tag: patched
+mode: multi
+interleave: true
+concurrency: 256
+max_tokens: 16
+rates: [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0]
+repeats: 3
+warmup: 20
+base_gen: {n_users: 16, overlap: 0.5, rows_per_query: 20, queries_per_user: 4, seed: 0,
+  sched_hot: false}
+policies:
+- [no_defense, label_nopad]
+- [isolation, label_nopad]
+- [role_salt, label_nopad]
+- [ours_alias, label_nopad, up]
+- [ours_alias, label_nopad, open]
+workloads:
+- name: liu_products
+  gen: {n_roles: 3}
+  settings:
+  - {context_tokens: 0, registered: 1.0}
+c3: final
+uphit: copy
+patch: r16

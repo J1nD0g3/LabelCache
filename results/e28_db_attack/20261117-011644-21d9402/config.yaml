@@ -1,0 +1,17 @@
+exp: e28_db_attack
+url: http://localhost:8001
+gpu: '1'
+seed: 0
+warmup: 20
+victim_rows: 100
+targets: 50
+candidates: 20
+calib_pairs: 50
+repeats: 5
+cases:
+- diagnosis
+- layoff
+policies:
+- no_defense
+- ours_up
+bg_qps: 1

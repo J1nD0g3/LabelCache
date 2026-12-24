@@ -1,0 +1,7 @@
+# 200 random column-grant policies per workload; gain over per-role keys vs grant overlap.
+exp: e24_policy_sweep
+policies: 200
+# Rerun after C2 broke ties between different labels by the labels, not by data.
+base_gen: {n_users: 16, overlap: 0.5, rows_per_query: 20, queries_per_user: 4}
+role_layouts: [original, ggr, label_nopad]
+workloads: [hospital, liu_movies, liu_products]

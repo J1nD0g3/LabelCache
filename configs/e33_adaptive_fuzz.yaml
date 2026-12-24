@@ -1,0 +1,7 @@
+# Issuers choose their queries from what they read (an ID list of rows whose value they know, or which of two
+# registered templates to run): noninterference with every issuer's choice recomputed on the changed data, for open,
+# strict, and up labels.
+exp: e33_adaptive_fuzz
+cases: 300
+perturbations: 6
+workers: 8

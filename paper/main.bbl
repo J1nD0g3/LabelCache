@@ -1,0 +1,356 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{23}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{}, \showDOI{}, and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showDOI}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showDOI #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showDOI      \undefined \def \showDOI       #1{#1}\fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[Addagada(2026)]%
+        {kvgov}
+\bibfield{author}{\bibinfo{person}{Tejasvi~C. Addagada}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Governing the {KV} Cache: Preventing Timing
+  Side-Channel Leakage in Multi-Tenant {LLM} Inference}.
+\newblock
+\newblock
+\newblock
+\shownote{arXiv:2608.09225}.
+
+
+\bibitem[Chu et~al\mbox{.}(2025)]%
+        {safekv}
+\bibfield{author}{\bibinfo{person}{Kexin Chu}, \bibinfo{person}{Zecheng Lin},
+  \bibinfo{person}{Dawei Xiang}, \bibinfo{person}{Wei Zhang}, {et~al\mbox{.}}}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{Selective {KV}-Cache Sharing to Mitigate Timing
+  Side-Channels in {LLM} Inference}.
+\newblock
+\newblock
+\newblock
+\shownote{arXiv:2508.08438}.
+
+
+\bibitem[Denning(1976)]%
+        {denning1976}
+\bibfield{author}{\bibinfo{person}{Dorothy~E. Denning}.}
+  \bibinfo{year}{1976}\natexlab{}.
+\newblock \showarticletitle{A Lattice Model of Secure Information Flow}.
+\newblock \bibinfo{journal}{\emph{Commun. ACM}} \bibinfo{volume}{19},
+  \bibinfo{number}{5} (\bibinfo{year}{1976}).
+\newblock
+
+
+\bibitem[Denning et~al\mbox{.}(1979)]%
+        {denning1979tracker}
+\bibfield{author}{\bibinfo{person}{Dorothy~E. Denning},
+  \bibinfo{person}{Peter~J. Denning}, {and} \bibinfo{person}{Mayer~D.
+  Schwartz}.} \bibinfo{year}{1979}\natexlab{}.
+\newblock \showarticletitle{The Tracker: A Threat to Statistical Database
+  Security}.
+\newblock \bibinfo{journal}{\emph{ACM Transactions on Database Systems}}
+  \bibinfo{volume}{4}, \bibinfo{number}{1} (\bibinfo{year}{1979}),
+  \bibinfo{pages}{76--96}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/320064.320069}
+\showDOI{\tempurl}
+
+
+\bibitem[Dorbani et~al\mbox{.}(2025)]%
+        {flockmtl}
+\bibfield{author}{\bibinfo{person}{Anas Dorbani}, \bibinfo{person}{Sunny
+  Yasser}, \bibinfo{person}{Jimmy Lin}, {and} \bibinfo{person}{Amine Mhedhbi}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Beyond Quacking: Deep Integration of Language
+  Models and {RAG} into {DuckDB}}.
+\newblock \bibinfo{journal}{\emph{Proceedings of the VLDB Endowment}}
+  \bibinfo{volume}{18} (\bibinfo{year}{2025}).
+\newblock
+
+
+\bibitem[Goguen and Meseguer(1982)]%
+        {goguen1982}
+\bibfield{author}{\bibinfo{person}{Joseph~A. Goguen} {and}
+  \bibinfo{person}{Jos{\'e} Meseguer}.} \bibinfo{year}{1982}\natexlab{}.
+\newblock \showarticletitle{Security Policies and Security Models}. In
+  \bibinfo{booktitle}{\emph{IEEE Symposium on Security and Privacy}}.
+  \bibinfo{pages}{11--20}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1109/SP.1982.10014}
+\showDOI{\tempurl}
+
+
+\bibitem[Green et~al\mbox{.}(2007)]%
+        {greenprov}
+\bibfield{author}{\bibinfo{person}{Todd~J. Green}, \bibinfo{person}{Grigoris
+  Karvounarakis}, {and} \bibinfo{person}{Val Tannen}.}
+  \bibinfo{year}{2007}\natexlab{}.
+\newblock \showarticletitle{Provenance Semirings}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 26th ACM SIGMOD-SIGACT-SIGART
+  Symposium on Principles of Database Systems (PODS)}}.
+  \bibinfo{pages}{31--40}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/1265530.1265535}
+\showDOI{\tempurl}
+
+
+\bibitem[Gu et~al\mbox{.}(2025)]%
+        {gu2025auditing}
+\bibfield{author}{\bibinfo{person}{Chenchen Gu}, \bibinfo{person}{Xiang~Lisa
+  Li}, \bibinfo{person}{Rohith Kuditipudi}, \bibinfo{person}{Percy Liang},
+  {and} \bibinfo{person}{Tatsunori Hashimoto}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Auditing Prompt Caching in Language Model {APIs}}.
+  In \bibinfo{booktitle}{\emph{Proceedings of the 42nd International Conference
+  on Machine Learning (ICML)}} \emph{(\bibinfo{series}{PMLR},
+  Vol.~\bibinfo{volume}{267})}.
+\newblock
+
+
+\bibitem[Jajodia and Sandhu(1991)]%
+        {jajodia1991}
+\bibfield{author}{\bibinfo{person}{Sushil Jajodia} {and}
+  \bibinfo{person}{Ravi~S. Sandhu}.} \bibinfo{year}{1991}\natexlab{}.
+\newblock \showarticletitle{Toward a Multilevel Secure Relational Data Model}.
+  In \bibinfo{booktitle}{\emph{Proceedings of the ACM SIGMOD International
+  Conference on Management of Data}}. \bibinfo{pages}{50--59}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/115790.115796}
+\showDOI{\tempurl}
+
+
+\bibitem[Kiriansky et~al\mbox{.}(2018)]%
+        {dawg}
+\bibfield{author}{\bibinfo{person}{Vladimir Kiriansky}, \bibinfo{person}{Ilia
+  Lebedev}, \bibinfo{person}{Saman Amarasinghe}, \bibinfo{person}{Srinivas
+  Devadas}, {and} \bibinfo{person}{Joel Emer}.}
+  \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{{DAWG}: A Defense Against Cache Timing Attacks in
+  Speculative Execution Processors}. In \bibinfo{booktitle}{\emph{51st Annual
+  IEEE/ACM International Symposium on Microarchitecture (MICRO)}}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1109/MICRO.2018.00083}
+\showDOI{\tempurl}
+
+
+\bibitem[Kwon et~al\mbox{.}(2023)]%
+        {vllm}
+\bibfield{author}{\bibinfo{person}{Woosuk Kwon}, \bibinfo{person}{Zhuohan Li},
+  \bibinfo{person}{Siyuan Zhuang}, \bibinfo{person}{Ying Sheng},
+  \bibinfo{person}{Lianmin Zheng}, \bibinfo{person}{Cody~Hao Yu},
+  \bibinfo{person}{Joseph~E. Gonzalez}, \bibinfo{person}{Hao Zhang}, {and}
+  \bibinfo{person}{Ion Stoica}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Efficient Memory Management for Large Language
+  Model Serving with {PagedAttention}}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 29th Symposium on Operating
+  Systems Principles (SOSP)}}.
+\newblock
+
+
+\bibitem[Liu et~al\mbox{.}(2025b)]%
+        {palimpzest}
+\bibfield{author}{\bibinfo{person}{Chunwei Liu}, \bibinfo{person}{Matthew
+  Russo}, \bibinfo{person}{Michael Cafarella}, \bibinfo{person}{Lei Cao},
+  \bibinfo{person}{Peter~Baile Chen}, \bibinfo{person}{Zui Chen},
+  \bibinfo{person}{Michael Franklin}, \bibinfo{person}{Tim Kraska},
+  \bibinfo{person}{Samuel Madden}, \bibinfo{person}{Rana Shahout}, {and}
+  \bibinfo{person}{Gerardo Vitagliano}.} \bibinfo{year}{2025}\natexlab{b}.
+\newblock \showarticletitle{Palimpzest: Optimizing {AI}-Powered Analytics with
+  Declarative Query Processing}. In \bibinfo{booktitle}{\emph{Conference on
+  Innovative Data Systems Research (CIDR)}}.
+\newblock
+
+
+\bibitem[Liu et~al\mbox{.}(2025a)]%
+        {liu2025optimizing}
+\bibfield{author}{\bibinfo{person}{Shu Liu}, \bibinfo{person}{Asim Biswal},
+  \bibinfo{person}{Amog Kamsetty}, \bibinfo{person}{Audrey Cheng},
+  \bibinfo{person}{Luis~Gaspar Schroeder}, \bibinfo{person}{Liana Patel},
+  \bibinfo{person}{Shiyi Cao}, \bibinfo{person}{Xiangxi Mo},
+  \bibinfo{person}{Ion Stoica}, \bibinfo{person}{Joseph~E. Gonzalez}, {and}
+  \bibinfo{person}{Matei Zaharia}.} \bibinfo{year}{2025}\natexlab{a}.
+\newblock \showarticletitle{Optimizing {LLM} Queries in Relational Data
+  Analytics Workloads}. In \bibinfo{booktitle}{\emph{Proceedings of Machine
+  Learning and Systems (MLSys)}}.
+\newblock
+\newblock
+\shownote{arXiv:2403.05821}.
+
+
+\bibitem[Patel et~al\mbox{.}(2024)]%
+        {lotus}
+\bibfield{author}{\bibinfo{person}{Liana Patel}, \bibinfo{person}{Siddharth
+  Jha}, \bibinfo{person}{Melissa Pan}, \bibinfo{person}{Harshit Gupta},
+  \bibinfo{person}{Parth Asawa}, \bibinfo{person}{Carlos Guestrin}, {and}
+  \bibinfo{person}{Matei Zaharia}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{Semantic Operators: A Declarative Model for Rich,
+  {AI}-based Data Processing}.
+\newblock
+\newblock
+\newblock
+\shownote{arXiv:2407.11418}.
+
+
+\bibitem[Pennas et~al\mbox{.}(2026)]%
+        {cachesolidarity}
+\bibfield{author}{\bibinfo{person}{Panagiotis~Georgios Pennas},
+  \bibinfo{person}{Konstantinos Papaioannou}, \bibinfo{person}{Marco
+  Guarnieri}, {and} \bibinfo{person}{Thaleia~Dimitra Doudali}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{CacheSolidarity}: Preventing Prefix Caching Side
+  Channels in Multi-tenant {LLM} Serving Systems}.
+\newblock
+\newblock
+\newblock
+\shownote{arXiv:2603.10726}.
+
+
+\bibitem[Rizvi et~al\mbox{.}(2004)]%
+        {rizvi2004}
+\bibfield{author}{\bibinfo{person}{Shariq Rizvi}, \bibinfo{person}{Alberto
+  Mendelzon}, \bibinfo{person}{S. Sudarshan}, {and} \bibinfo{person}{Prasan
+  Roy}.} \bibinfo{year}{2004}\natexlab{}.
+\newblock \showarticletitle{Extending Query Rewriting Techniques for
+  Fine-Grained Access Control}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  ACM SIGMOD International Conference on Management of Data}}.
+  \bibinfo{pages}{551--562}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/1007568.1007631}
+\showDOI{\tempurl}
+
+
+\bibitem[Sabelfeld and Sands(2009)]%
+        {sabelfeld2009}
+\bibfield{author}{\bibinfo{person}{Andrei Sabelfeld} {and}
+  \bibinfo{person}{David Sands}.} \bibinfo{year}{2009}\natexlab{}.
+\newblock \showarticletitle{Declassification: Dimensions and Principles}.
+\newblock \bibinfo{journal}{\emph{Journal of Computer Security}}
+  \bibinfo{volume}{17}, \bibinfo{number}{5} (\bibinfo{year}{2009}),
+  \bibinfo{pages}{517--548}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.3233/JCS-2009-0352}
+\showDOI{\tempurl}
+
+
+\bibitem[Schultz and Liskov(2013)]%
+        {ifdb}
+\bibfield{author}{\bibinfo{person}{David Schultz} {and}
+  \bibinfo{person}{Barbara Liskov}.} \bibinfo{year}{2013}\natexlab{}.
+\newblock \showarticletitle{{IFDB}: Decentralized Information Flow Control for
+  Databases}. In \bibinfo{booktitle}{\emph{Proceedings of the 8th ACM European
+  Conference on Computer Systems}}. \bibinfo{pages}{43--56}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1145/2465351.2465357}
+\showDOI{\tempurl}
+
+
+\bibitem[Song et~al\mbox{.}(2024)]%
+        {earlybird}
+\bibfield{author}{\bibinfo{person}{Linke Song}, \bibinfo{person}{Zixuan Pang},
+  \bibinfo{person}{Wenhao Wang}, \bibinfo{person}{Zihao Wang},
+  \bibinfo{person}{XiaoFeng Wang}, \bibinfo{person}{Hongbo Chen},
+  \bibinfo{person}{Wei Song}, \bibinfo{person}{Yier Jin}, \bibinfo{person}{Dan
+  Meng}, {and} \bibinfo{person}{Rui Hou}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{The Early Bird Catches the Leak: Unveiling Timing
+  Side Channels in {LLM} Serving Systems}.
+\newblock
+\newblock
+\newblock
+\shownote{arXiv:2409.20002}.
+
+
+\bibitem[Walonoski et~al\mbox{.}(2018)]%
+        {synthea}
+\bibfield{author}{\bibinfo{person}{Jason Walonoski}, \bibinfo{person}{Mark
+  Kramer}, \bibinfo{person}{Joseph Nichols}, \bibinfo{person}{Andre Quina},
+  \bibinfo{person}{Chris Moesel}, \bibinfo{person}{Dylan Hall},
+  \bibinfo{person}{Carlton Duffett}, \bibinfo{person}{Kudakwashe Dube},
+  \bibinfo{person}{Thomas Gallagher}, {and} \bibinfo{person}{Scott McLachlan}.}
+  \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Synthea: An approach, method, and software
+  mechanism for generating synthetic patients and the synthetic electronic
+  health care record}.
+\newblock \bibinfo{journal}{\emph{Journal of the American Medical Informatics
+  Association}} \bibinfo{volume}{25}, \bibinfo{number}{3}
+  (\bibinfo{year}{2018}).
+\newblock
+
+
+\bibitem[Wu et~al\mbox{.}(2026a)]%
+        {cacheprune}
+\bibfield{author}{\bibinfo{person}{Guanlong Wu}, \bibinfo{person}{Zhaohan Li},
+  \bibinfo{person}{Yao Zhang}, \bibinfo{person}{Zheng Zhang},
+  \bibinfo{person}{Jianyu Niu}, \bibinfo{person}{Ye Wu}, {and}
+  \bibinfo{person}{Yinqian Zhang}.} \bibinfo{year}{2026}\natexlab{a}.
+\newblock \bibinfo{title}{{CachePrune}: Privacy-Aware and Fine-Grained {KV}
+  Cache Sharing for Efficient {LLM} Inference}.
+\newblock
+\newblock
+\newblock
+\shownote{arXiv:2605.23640}.
+
+
+\bibitem[Wu et~al\mbox{.}(2025)]%
+        {promptpeek}
+\bibfield{author}{\bibinfo{person}{Guanlong Wu}, \bibinfo{person}{Zheng Zhang},
+  \bibinfo{person}{Yao Zhang}, \bibinfo{person}{Weili Wang},
+  \bibinfo{person}{Jianyu Niu}, \bibinfo{person}{Ye Wu}, {and}
+  \bibinfo{person}{Yinqian Zhang}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{I Know What You Asked: Prompt Leakage via
+  {KV}-Cache Sharing in Multi-Tenant {LLM} Serving}. In
+  \bibinfo{booktitle}{\emph{Network and Distributed System Security Symposium
+  (NDSS)}}.
+\newblock
+
+
+\bibitem[Wu et~al\mbox{.}(2026b)]%
+        {cachemecatchyou}
+\bibfield{author}{\bibinfo{person}{XiangFan Wu}, \bibinfo{person}{Lingyun
+  Ying}, \bibinfo{person}{Guoqiang Chen}, \bibinfo{person}{Yacong Gu}, {and}
+  \bibinfo{person}{Haipeng Qu}.} \bibinfo{year}{2026}\natexlab{b}.
+\newblock \showarticletitle{Cache Me, Catch You: Cache Related Security Threats
+  in {LLM} Serving Frameworks}. In \bibinfo{booktitle}{\emph{Network and
+  Distributed System Security Symposium (NDSS)}}.
+\newblock
+
+
+\end{thebibliography}

@@ -1,0 +1,22 @@
+exp: e48_copy_replay
+url: http://localhost:8006
+gpu: '6'
+server_refresh: label
+uphit: copy
+repeats: 1
+policies:
+- ours_alias
+sim_policy:
+  ours_alias: label_alias_copy
+workloads:
+- name: liu_products
+  gen:
+    n_users: 16
+    n_roles: 3
+    overlap: 0.5
+    rows_per_query: 20
+    queries_per_user: 4
+    seed: 0
+    layout: label_nopad
+    activity: up
+patch: r16

@@ -1,0 +1,43 @@
+exp: e44_uphit_matrix
+base_gen:
+  rows_per_query: 20
+  queries_per_user: 4
+  seed: 0
+n_users:
+- 16
+n_roles:
+- 3
+- 4
+overlap:
+- 0.5
+load:
+- 0.5
+- 1.0
+- 2.0
+sweep:
+  seed:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+layouts:
+- original
+- ggr
+- label_nopad
+policies:
+- no_defense
+- isolation
+- role_salt
+- label_alias_up
+- label_alias_copy_up
+- label_alias_recompute_up
+workloads:
+- name: hospital
+  max_roles: 4
+- name: hr
+  max_roles: 22
+- name: liu_movies
+  max_roles: 3
+- name: liu_products
+  max_roles: 3

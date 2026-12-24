@@ -1,0 +1,109 @@
+{
+  "results": [
+    {
+      "policy": "ours",
+      "server_uphit": "copy_pinned",
+      "slack": 0,
+      "capacity_blocks": 1200,
+      "n_pos": 24,
+      "n_neg": 16,
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "threshold_tokens": 48,
+      "mean_cached_pos": 48.0,
+      "mean_cached_neg": 32.0
+    },
+    {
+      "policy": "ours",
+      "server_uphit": "copy_pinned",
+      "slack": 1,
+      "capacity_blocks": 1200,
+      "n_pos": 22,
+      "n_neg": 18,
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "threshold_tokens": 48,
+      "mean_cached_pos": 48.0,
+      "mean_cached_neg": 32.0
+    },
+    {
+      "policy": "ours",
+      "server_uphit": "copy_pinned",
+      "slack": 2,
+      "capacity_blocks": 1200,
+      "n_pos": 20,
+      "n_neg": 20,
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "threshold_tokens": 48,
+      "mean_cached_pos": 48.0,
+      "mean_cached_neg": 32.0
+    },
+    {
+      "policy": "ours",
+      "server_uphit": "copy_pinned",
+      "slack": 3,
+      "capacity_blocks": 1200,
+      "n_pos": 15,
+      "n_neg": 25,
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "threshold_tokens": 48,
+      "mean_cached_pos": 48.0,
+      "mean_cached_neg": 32.0
+    },
+    {
+      "policy": "ours",
+      "server_uphit": "copy_pinned",
+      "slack": 4,
+      "capacity_blocks": 1200,
+      "n_pos": 20,
+      "n_neg": 20,
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "threshold_tokens": 48,
+      "mean_cached_pos": 48.0,
+      "mean_cached_neg": 32.0
+    },
+    {
+      "policy": "ours",
+      "server_uphit": "copy_pinned",
+      "slack": 5,
+      "capacity_blocks": 1200,
+      "n_pos": 17,
+      "n_neg": 23,
+      "tpr": 1.0,
+      "fpr": 1.0,
+      "threshold_tokens": 48,
+      "mean_cached_pos": 48.0,
+      "mean_cached_neg": 48.0
+    },
+    {
+      "policy": "ours",
+      "server_uphit": "copy_pinned",
+      "slack": 6,
+      "capacity_blocks": 1200,
+      "n_pos": 15,
+      "n_neg": 25,
+      "tpr": 1.0,
+      "fpr": 1.0,
+      "threshold_tokens": 48,
+      "mean_cached_pos": 48.0,
+      "mean_cached_neg": 48.0
+    },
+    {
+      "policy": "ours",
+      "server_uphit": "copy_pinned",
+      "slack": 8,
+      "capacity_blocks": 1200,
+      "n_pos": 20,
+      "n_neg": 20,
+      "tpr": 1.0,
+      "fpr": 1.0,
+      "threshold_tokens": 48,
+      "mean_cached_pos": 48.0,
+      "mean_cached_neg": 48.0
+    }
+  ],
+  "done": true
+}

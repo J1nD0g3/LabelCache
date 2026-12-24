@@ -1,0 +1,24 @@
+{
+  "results": [
+    {
+      "workload": "liu_movies",
+      "layout": "label_nopad",
+      "policy": "ours_alias",
+      "sim_policy": "label_alias",
+      "rep": 0,
+      "requests": 1280,
+      "prompt_tokens": 246829,
+      "capacity_blocks": 520,
+      "vllm_cached_tokens": 206272,
+      "sim_cached_tokens": 206272,
+      "vllm_saved_frac": 0.835687864878114,
+      "rel_diff": 0.0,
+      "requests_mismatched": 0,
+      "ttft_sum_s": 48.425162999657914,
+      "ttft_median_ms": 34.74071144592017,
+      "within_3pct": true
+    }
+  ],
+  "all_within_3pct": true,
+  "done": true
+}

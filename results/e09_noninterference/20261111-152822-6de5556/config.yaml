@@ -1,0 +1,42 @@
+exp: e09_noninterference
+seeds: 3
+queries:
+- name: summary_doctor
+  db: hospital
+  role: Doctor
+  sql: SELECT LLM('Summarize this patient.', name, age, gender, city, conditions,
+    notes) FROM patients WHERE _rid IN ({rids})
+- name: summary_nurse
+  db: hospital
+  role: Nurse
+  sql: SELECT LLM('Summarize this patient.', name, age, gender, city, conditions)
+    FROM patients WHERE _rid IN ({rids})
+- name: reminder_flagged
+  db: hospital
+  role: Doctor
+  rows: 200
+  sql: SELECT LLM('Write a reminder.', name, age) FROM patients WHERE _rid IN ({rids})
+    AND {flag}
+- name: chronic_count_by_city
+  db: hospital
+  role: Doctor
+  rows: 200
+  sql: SELECT LLM('Describe the city.', city, COUNT(*), AVG(age)) FROM patients WHERE
+    _rid IN ({rids}) GROUP BY city
+- name: exit_interview
+  db: hr
+  role: HR
+  rows: 200
+  sql: SELECT LLM('Draft an exit-interview invitation.', name, department, team) FROM
+    employees WHERE _rid IN ({rids}) AND layoff
+- name: salary_by_team
+  db: hr
+  role: HR
+  rows: 200
+  sql: SELECT LLM('Is the team paid fairly?', team, AVG(salary)) FROM employees WHERE
+    _rid IN ({rids}) GROUP BY team
+- name: directory_employee
+  db: hr
+  role: Employee
+  sql: SELECT LLM('Directory entry.', name, department, team, manager) FROM employees
+    WHERE _rid IN ({rids})

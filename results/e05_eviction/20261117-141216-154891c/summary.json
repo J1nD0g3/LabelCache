@@ -1,0 +1,113 @@
+{
+  "channel": [],
+  "reuse": [
+    {
+      "workload": "hospital",
+      "load": 0.5,
+      "capacity_blocks": 2588,
+      "pools": 4,
+      "policy": "label_alias_norefresh",
+      "label_key": 0.7550351800983766,
+      "partitioned": 0.7550351800983766
+    },
+    {
+      "workload": "hospital",
+      "load": 1.0,
+      "capacity_blocks": 1294,
+      "pools": 4,
+      "policy": "label_alias_norefresh",
+      "label_key": 0.7550351800983766,
+      "partitioned": 0.7522609259073363
+    },
+    {
+      "workload": "hospital",
+      "load": 2.0,
+      "capacity_blocks": 647,
+      "pools": 4,
+      "policy": "label_alias_norefresh",
+      "label_key": 0.7490486315808687,
+      "partitioned": 0.7284607452157804
+    },
+    {
+      "workload": "hr",
+      "load": 0.5,
+      "capacity_blocks": 874,
+      "pools": 4,
+      "policy": "label_alias_norefresh",
+      "label_key": 0.8449633234799399,
+      "partitioned": 0.8449633234799399
+    },
+    {
+      "workload": "hr",
+      "load": 1.0,
+      "capacity_blocks": 437,
+      "pools": 4,
+      "policy": "label_alias_norefresh",
+      "label_key": 0.8449633234799399,
+      "partitioned": 0.8449633234799399
+    },
+    {
+      "workload": "hr",
+      "load": 2.0,
+      "capacity_blocks": 218,
+      "pools": 4,
+      "policy": "label_alias_norefresh",
+      "label_key": 0.8449633234799399,
+      "partitioned": 0.8398674270699591
+    },
+    {
+      "workload": "liu_movies",
+      "load": 0.5,
+      "capacity_blocks": 6924,
+      "pools": 3,
+      "policy": "label_alias_norefresh",
+      "label_key": 0.8732199214841044,
+      "partitioned": 0.8732199214841044
+    },
+    {
+      "workload": "liu_movies",
+      "load": 1.0,
+      "capacity_blocks": 3462,
+      "pools": 3,
+      "policy": "label_alias_norefresh",
+      "label_key": 0.8732199214841044,
+      "partitioned": 0.8732199214841044
+    },
+    {
+      "workload": "liu_movies",
+      "load": 2.0,
+      "capacity_blocks": 1731,
+      "pools": 3,
+      "policy": "label_alias_norefresh",
+      "label_key": 0.8732199214841044,
+      "partitioned": 0.8732199214841044
+    },
+    {
+      "workload": "liu_products",
+      "load": 0.5,
+      "capacity_blocks": 17286,
+      "pools": 3,
+      "policy": "label_alias_norefresh",
+      "label_key": 0.7023416316018251,
+      "partitioned": 0.7023416316018251
+    },
+    {
+      "workload": "liu_products",
+      "load": 1.0,
+      "capacity_blocks": 8643,
+      "pools": 3,
+      "policy": "label_alias_norefresh",
+      "label_key": 0.7023416316018251,
+      "partitioned": 0.7023416316018251
+    },
+    {
+      "workload": "liu_products",
+      "load": 2.0,
+      "capacity_blocks": 4321,
+      "pools": 3,
+      "policy": "label_alias_norefresh",
+      "label_key": 0.6984620752669413,
+      "partitioned": 0.6912233908859996
+    }
+  ]
+}

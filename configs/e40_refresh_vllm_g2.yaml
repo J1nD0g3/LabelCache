@@ -1,0 +1,10 @@
+# The LRU refresh channel of reader keys on vLLM (E38 on the engine). The server runs
+# the final patch with label-scoped refresh (the fix) and a 1,200-block KV cache.
+exp: e40_refresh_vllm
+url: http://localhost:8002
+gpu: "2"
+server_refresh: label
+capacity_blocks: 1200
+policies: [role_salt, no_defense]
+slacks: [60, 90, 120, 150]
+trials: 100

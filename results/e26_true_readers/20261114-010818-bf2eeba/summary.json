@@ -1,0 +1,139 @@
+{
+  "results": [
+    {
+      "workload": "hr",
+      "seed": 0,
+      "capacity_blocks": 437,
+      "label_key": 0.8475112716849302,
+      "oracle_block": 0.847989011973366,
+      "oracle_true": 0.8492629860758611,
+      "role_salt": 0.8417783882237019
+    },
+    {
+      "workload": "hr",
+      "seed": 1,
+      "capacity_blocks": 421,
+      "label_key": 0.8455800666560863,
+      "oracle_block": 0.8466910014283447,
+      "oracle_true": 0.8482780511029995,
+      "role_salt": 0.8392318679574671
+    },
+    {
+      "workload": "hr",
+      "seed": 2,
+      "capacity_blocks": 435,
+      "label_key": 0.8467997575348046,
+      "oracle_block": 0.8474357318175946,
+      "oracle_true": 0.8487076803831745,
+      "role_salt": 0.8405990082776028
+    },
+    {
+      "workload": "hr",
+      "seed": 3,
+      "capacity_blocks": 436,
+      "label_key": 0.8465701098201496,
+      "oracle_block": 0.8481617061913099,
+      "oracle_true": 0.8483208658284259,
+      "role_salt": 0.8405220436097406
+    },
+    {
+      "workload": "hr",
+      "seed": 4,
+      "capacity_blocks": 429,
+      "label_key": 0.8474933826895138,
+      "oracle_block": 0.8481302366310427,
+      "oracle_true": 0.8492447310287181,
+      "role_salt": 0.8411248432742253
+    },
+    {
+      "workload": "hr",
+      "seed": 0,
+      "capacity_blocks": 523,
+      "label_key": 0.8433377535484504,
+      "oracle_block": 0.8450665487942636,
+      "oracle_true": 0.8478954864692304,
+      "role_salt": 0.8381513678110113
+    },
+    {
+      "workload": "hr",
+      "seed": 1,
+      "capacity_blocks": 526,
+      "label_key": 0.842039203381022,
+      "oracle_block": 0.8443925829321148,
+      "oracle_true": 0.8472166383934262,
+      "role_salt": 0.8370186603386905
+    },
+    {
+      "workload": "hr",
+      "seed": 2,
+      "capacity_blocks": 524,
+      "label_key": 0.8428490117956468,
+      "oracle_block": 0.843791093403466,
+      "oracle_true": 0.848187474239956,
+      "role_salt": 0.8376675629526408
+    },
+    {
+      "workload": "hr",
+      "seed": 3,
+      "capacity_blocks": 527,
+      "label_key": 0.8427832268072615,
+      "oracle_block": 0.8437257616368689,
+      "oracle_true": 0.8482813466466378,
+      "role_salt": 0.837285106967885
+    },
+    {
+      "workload": "hr",
+      "seed": 4,
+      "capacity_blocks": 515,
+      "label_key": 0.8427172642723156,
+      "oracle_block": 0.8453885664339098,
+      "oracle_true": 0.848059868595504,
+      "role_salt": 0.8375317953703977
+    },
+    {
+      "workload": "hospital",
+      "seed": 0,
+      "capacity_blocks": 1294,
+      "label_key": 0.7635039560499731,
+      "oracle_block": 0.7643800363208278,
+      "oracle_true": 0.7643800363208278,
+      "role_salt": 0.7363454676534738
+    },
+    {
+      "workload": "hospital",
+      "seed": 1,
+      "capacity_blocks": 1304,
+      "label_key": 0.7613609326671426,
+      "oracle_block": 0.7620930104870147,
+      "oracle_true": 0.7620930104870147,
+      "role_salt": 0.7352989622796904
+    },
+    {
+      "workload": "hospital",
+      "seed": 2,
+      "capacity_blocks": 1290,
+      "label_key": 0.766122497291293,
+      "oracle_block": 0.7674336025348034,
+      "oracle_true": 0.7674336025348034,
+      "role_salt": 0.739317678979523
+    },
+    {
+      "workload": "hospital",
+      "seed": 3,
+      "capacity_blocks": 1294,
+      "label_key": 0.7621007376650101,
+      "oracle_block": 0.7629826285861268,
+      "oracle_true": 0.7629826285861268,
+      "role_salt": 0.7374077918737426
+    },
+    {
+      "workload": "hospital",
+      "seed": 4,
+      "capacity_blocks": 1293,
+      "label_key": 0.7625411920213694,
+      "oracle_block": 0.7628349289982651,
+      "oracle_true": 0.7628349289982651,
+      "role_salt": 0.7361048641007518
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+exp: e33b_adaptive_fuzz_two_tables
+cases: 400
+perturbations: 4
+workers: 3

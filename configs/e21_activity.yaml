@@ -1,0 +1,17 @@
+# Reuse vs cross-role activity exposure as the share of scheduled (registered) queries grows.
+exp: e21_activity
+# Scheduled jobs draw ranges like ad-hoc partition queries (sched_hot: false), so the share of
+# scheduled queries does not also change how popular their rows are.
+base_gen: {n_users: 16, overlap: 0.5, rows_per_query: 20, queries_per_user: 4, sched_hot: false}
+seeds: [0, 1, 2, 3, 4]
+registered: [0.0, 0.25, 0.5, 0.75, 1.0]
+policies: [no_defense, isolation, role_salt, label_key, oracle_block]
+role_layouts: [original, ggr, label_nopad]
+# Ours uses the label-aware order (data-independent across labels; same-label ties by the
+# issuer's own rows).
+label_layouts: [label_nopad]
+workloads:
+  - {name: hospital, gen: {n_roles: 4}}
+  - {name: hr, gen: {n_roles: 4}}
+  - {name: liu_movies, gen: {n_roles: 3}}
+  - {name: liu_products, gen: {n_roles: 3}}

@@ -1,0 +1,2711 @@
+{
+  "cases": 300,
+  "checked": 300,
+  "skipped": 0,
+  "premise_failures": 0,
+  "fallback_cases": 0,
+  "c1_violating_cases": 0,
+  "columns_only_violating_cases": 172,
+  "results": [
+    {
+      "seed": 0,
+      "sql": "SELECT LLM('Summarize the row.', b, a) FROM t WHERE NOT d",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 1,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t WHERE a = 'y'",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 2,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 3,
+      "sql": "SELECT LLM('Summarize the row.', a, c, d, b) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 4,
+      "sql": "SELECT LLM('Summarize the row.', a, c) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 5,
+      "sql": "SELECT LLM('Summarize the row.', a, d) FROM t WHERE a = 'x'",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 6,
+      "sql": "SELECT LLM('Summarize the row.', c, a) FROM t WHERE c <= 1",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 7,
+      "sql": "SELECT LLM('Summarize the row.', b) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 8,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t WHERE c <= 4",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 9,
+      "sql": "SELECT LLM('Summarize the row.', b, a) FROM t WHERE a = 'z'",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 10,
+      "sql": "SELECT LLM('Summarize the group.', b, AVG(c)) FROM t WHERE c <= 3 GROUP BY b",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 11,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t WHERE b = 'p'",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 12,
+      "sql": "SELECT LLM('Summarize the row.', b, d, a) FROM t WHERE a = 'z'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 13,
+      "sql": "SELECT LLM('Summarize the row.', a, c) FROM t WHERE a = 'y'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 14,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t WHERE NOT d",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 15,
+      "sql": "SELECT LLM('Summarize the group.', b, COUNT(*)) FROM t GROUP BY b",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 16,
+      "sql": "SELECT LLM('Summarize the row.', c, a, b, d) FROM t WHERE a = 'y'",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 8
+    },
+    {
+      "seed": 17,
+      "sql": "SELECT LLM('Summarize the row.', d, a, c) FROM t WHERE a = 'y'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 18,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t WHERE c <= 2",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 19,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t WHERE a = 'x'",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 20,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 21,
+      "sql": "SELECT LLM('Summarize the group.', c, AVG(c)) FROM t GROUP BY c",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 10
+    },
+    {
+      "seed": 22,
+      "sql": "SELECT LLM('Summarize the group.', b, COUNT(*)) FROM t GROUP BY b",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 23,
+      "sql": "SELECT LLM('Summarize the row.', b, c) FROM t WHERE c <= 2",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 24,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 25,
+      "sql": "SELECT LLM('Summarize the group.', c, AVG(c)) FROM t WHERE d GROUP BY c",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 26,
+      "sql": "SELECT LLM('Summarize the row.', b, c, a, d) FROM t WHERE b = 'q'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 27,
+      "sql": "SELECT LLM('Summarize the group.', d, COUNT(*)) FROM t GROUP BY d",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 28,
+      "sql": "SELECT LLM('Summarize the row.', b) FROM t WHERE b = 'q'",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 29,
+      "sql": "SELECT LLM('Summarize the row.', b) FROM t WHERE d",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 30,
+      "sql": "SELECT LLM('Summarize the row.', a, b, d) FROM t WHERE c <= 4",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 31,
+      "sql": "SELECT LLM('Summarize the group.', d, COUNT(*)) FROM t WHERE NOT d GROUP BY d",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 32,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t WHERE a = 'x'",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 33,
+      "sql": "SELECT LLM('Summarize the row.', b, a, d) FROM t WHERE c <= 2",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 34,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t WHERE a = 'y'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 35,
+      "sql": "SELECT LLM('Summarize the group.', c, COUNT(*)) FROM t WHERE d GROUP BY c",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 36,
+      "sql": "SELECT LLM('Summarize the row.', b) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 37,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t WHERE c <= 4",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 38,
+      "sql": "SELECT LLM('Summarize the group.', b, COUNT(*)) FROM t WHERE b = 'q' GROUP BY b",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 10
+    },
+    {
+      "seed": 39,
+      "sql": "SELECT LLM('Summarize the row.', b, c) FROM t WHERE c <= 1",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 40,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 41,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 42,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 43,
+      "sql": "SELECT LLM('Summarize the group.', d, COUNT(*)) FROM t WHERE d GROUP BY d",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 44,
+      "sql": "SELECT LLM('Summarize the row.', a, c) FROM t WHERE a = 'y'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 45,
+      "sql": "SELECT LLM('Summarize the group.', c, COUNT(*)) FROM t WHERE a = 'x' GROUP BY c",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 46,
+      "sql": "SELECT LLM('Summarize the row.', b) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 47,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t WHERE c <= 3",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 48,
+      "sql": "SELECT LLM('Summarize the row.', b) FROM t WHERE b = 'q'",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 49,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t WHERE a = 'x'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 50,
+      "sql": "SELECT LLM('Summarize the row.', b, a, c) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 51,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t WHERE a = 'y'",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 52,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t WHERE c <= 4",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 53,
+      "sql": "SELECT LLM('Summarize the row.', a, c, d) FROM t WHERE c <= 2",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 54,
+      "sql": "SELECT LLM('Summarize the row.', a, b) FROM t WHERE b = 'p'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 55,
+      "sql": "SELECT LLM('Summarize the row.', b) FROM t WHERE b = 'p'",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 56,
+      "sql": "SELECT LLM('Summarize the group.', a, AVG(c)) FROM t WHERE b = 'p' GROUP BY a",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 57,
+      "sql": "SELECT LLM('Summarize the row.', c, d, a, b) FROM t WHERE b = 'q'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 9
+    },
+    {
+      "seed": 58,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 59,
+      "sql": "SELECT LLM('Summarize the row.', b) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 60,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 61,
+      "sql": "SELECT LLM('Summarize the group.', b, COUNT(*)) FROM t GROUP BY b",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 62,
+      "sql": "SELECT LLM('Summarize the group.', a, COUNT(*)) FROM t GROUP BY a",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 63,
+      "sql": "SELECT LLM('Summarize the row.', b) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 64,
+      "sql": "SELECT LLM('Summarize the row.', a, d) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 65,
+      "sql": "SELECT LLM('Summarize the row.', c, b) FROM t WHERE c <= 2",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 66,
+      "sql": "SELECT LLM('Summarize the row.', d, c) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 67,
+      "sql": "SELECT LLM('Summarize the row.', a, c) FROM t WHERE c <= 2",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 68,
+      "sql": "SELECT LLM('Summarize the row.', c, d) FROM t WHERE a = 'z'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 69,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t WHERE c <= 2",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 70,
+      "sql": "SELECT LLM('Summarize the group.', b, COUNT(*)) FROM t WHERE NOT d GROUP BY b",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 71,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t WHERE a = 'y'",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 72,
+      "sql": "SELECT LLM('Summarize the group.', d, COUNT(*)) FROM t GROUP BY d",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 73,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t WHERE d",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 74,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t WHERE c <= 3",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 75,
+      "sql": "SELECT LLM('Summarize the row.', b, a) FROM t WHERE b = 'p'",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 76,
+      "sql": "SELECT LLM('Summarize the row.', d, a) FROM t WHERE NOT d",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 77,
+      "sql": "SELECT LLM('Summarize the row.', d, a) FROM t WHERE a = 'x'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 78,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t WHERE b = 'p'",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 79,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t WHERE d",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 80,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t WHERE NOT d",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 81,
+      "sql": "SELECT LLM('Summarize the row.', b) FROM t WHERE d",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 82,
+      "sql": "SELECT LLM('Summarize the row.', b) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 83,
+      "sql": "SELECT LLM('Summarize the group.', a, COUNT(*)) FROM t GROUP BY a",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 84,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t WHERE NOT d",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 85,
+      "sql": "SELECT LLM('Summarize the group.', c, AVG(c)) FROM t GROUP BY c",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 86,
+      "sql": "SELECT LLM('Summarize the group.', c, COUNT(*)) FROM t WHERE c <= 4 GROUP BY c",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 87,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t WHERE c <= 4",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 88,
+      "sql": "SELECT LLM('Summarize the group.', b, COUNT(*)) FROM t GROUP BY b",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 8
+    },
+    {
+      "seed": 89,
+      "sql": "SELECT LLM('Summarize the row.', b) FROM t WHERE b = 'p'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 90,
+      "sql": "SELECT LLM('Summarize the row.', b) FROM t WHERE b = 'p'",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 91,
+      "sql": "SELECT LLM('Summarize the row.', b) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 92,
+      "sql": "SELECT LLM('Summarize the row.', c, b) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 93,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 94,
+      "sql": "SELECT LLM('Summarize the group.', c, COUNT(*)) FROM t WHERE b = 'q' GROUP BY c",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 95,
+      "sql": "SELECT LLM('Summarize the row.', d, a) FROM t WHERE NOT d",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 96,
+      "sql": "SELECT LLM('Summarize the group.', c, COUNT(*)) FROM t WHERE c <= 1 GROUP BY c",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 97,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t WHERE a = 'x'",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 98,
+      "sql": "SELECT LLM('Summarize the group.', c, AVG(c)) FROM t WHERE b = 'q' GROUP BY c",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 99,
+      "sql": "SELECT LLM('Summarize the group.', a, COUNT(*)) FROM t WHERE d GROUP BY a",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 100,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t WHERE c <= 2",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 101,
+      "sql": "SELECT LLM('Summarize the row.', a, c) FROM t WHERE a = 'y'",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 102,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 103,
+      "sql": "SELECT LLM('Summarize the group.', b, COUNT(*)) FROM t WHERE b = 'p' GROUP BY b",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 104,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t WHERE NOT d",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 105,
+      "sql": "SELECT LLM('Summarize the row.', c, a) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 106,
+      "sql": "SELECT LLM('Summarize the group.', d, COUNT(*)) FROM t WHERE NOT d GROUP BY d",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 107,
+      "sql": "SELECT LLM('Summarize the group.', c, AVG(c)) FROM t GROUP BY c",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 108,
+      "sql": "SELECT LLM('Summarize the row.', d, a) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 109,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 110,
+      "sql": "SELECT LLM('Summarize the group.', d, COUNT(*)) FROM t WHERE NOT d GROUP BY d",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 111,
+      "sql": "SELECT LLM('Summarize the group.', c, COUNT(*)) FROM t WHERE d GROUP BY c",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 112,
+      "sql": "SELECT LLM('Summarize the group.', b, COUNT(*)) FROM t WHERE NOT d GROUP BY b",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 113,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t WHERE b = 'q'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 114,
+      "sql": "SELECT LLM('Summarize the row.', b, a) FROM t WHERE b = 'q'",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 115,
+      "sql": "SELECT LLM('Summarize the row.', a, b, c) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 116,
+      "sql": "SELECT LLM('Summarize the row.', d, a, c) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 117,
+      "sql": "SELECT LLM('Summarize the row.', b) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 118,
+      "sql": "SELECT LLM('Summarize the group.', a, AVG(c)) FROM t GROUP BY a",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 119,
+      "sql": "SELECT LLM('Summarize the row.', b) FROM t WHERE b = 'p'",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 120,
+      "sql": "SELECT LLM('Summarize the group.', d, AVG(c)) FROM t WHERE c <= 2 GROUP BY d",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 121,
+      "sql": "SELECT LLM('Summarize the row.', b, c) FROM t WHERE c <= 2",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 122,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t WHERE d",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 123,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 124,
+      "sql": "SELECT LLM('Summarize the group.', a, AVG(c)) FROM t WHERE c <= 2 GROUP BY a",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 125,
+      "sql": "SELECT LLM('Summarize the row.', c, d) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 126,
+      "sql": "SELECT LLM('Summarize the group.', b, COUNT(*)) FROM t GROUP BY b",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 127,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 128,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 129,
+      "sql": "SELECT LLM('Summarize the row.', a, b) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 130,
+      "sql": "SELECT LLM('Summarize the row.', a, b, d, c) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 131,
+      "sql": "SELECT LLM('Summarize the row.', c, b) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 132,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 133,
+      "sql": "SELECT LLM('Summarize the group.', b, AVG(c)) FROM t WHERE b = 'q' GROUP BY b",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 134,
+      "sql": "SELECT LLM('Summarize the row.', d, c, b) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 135,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t WHERE NOT d",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 136,
+      "sql": "SELECT LLM('Summarize the group.', c, COUNT(*)) FROM t WHERE c <= 3 GROUP BY c",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 137,
+      "sql": "SELECT LLM('Summarize the row.', d, b) FROM t WHERE b = 'q'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 138,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 139,
+      "sql": "SELECT LLM('Summarize the row.', d, c) FROM t WHERE b = 'q'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 140,
+      "sql": "SELECT LLM('Summarize the group.', d, COUNT(*)) FROM t GROUP BY d",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 141,
+      "sql": "SELECT LLM('Summarize the row.', c, b, d, a) FROM t WHERE b = 'q'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 142,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t WHERE a = 'y'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 8
+    },
+    {
+      "seed": 143,
+      "sql": "SELECT LLM('Summarize the row.', c, b, a) FROM t WHERE a = 'x'",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 144,
+      "sql": "SELECT LLM('Summarize the row.', b, d) FROM t WHERE b = 'q'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 145,
+      "sql": "SELECT LLM('Summarize the group.', c, AVG(c)) FROM t WHERE c <= 4 GROUP BY c",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 146,
+      "sql": "SELECT LLM('Summarize the row.', b, c) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 147,
+      "sql": "SELECT LLM('Summarize the row.', b, c) FROM t WHERE b = 'p'",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 148,
+      "sql": "SELECT LLM('Summarize the row.', a, b) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 149,
+      "sql": "SELECT LLM('Summarize the group.', a, COUNT(*)) FROM t WHERE a = 'x' GROUP BY a",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 9
+    },
+    {
+      "seed": 150,
+      "sql": "SELECT LLM('Summarize the group.', d, COUNT(*)) FROM t GROUP BY d",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 151,
+      "sql": "SELECT LLM('Summarize the group.', c, COUNT(*)) FROM t WHERE c <= 4 GROUP BY c",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 152,
+      "sql": "SELECT LLM('Summarize the group.', b, AVG(c)) FROM t WHERE c <= 4 GROUP BY b",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 153,
+      "sql": "SELECT LLM('Summarize the row.', b) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 154,
+      "sql": "SELECT LLM('Summarize the group.', d, COUNT(*)) FROM t GROUP BY d",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 10
+    },
+    {
+      "seed": 155,
+      "sql": "SELECT LLM('Summarize the group.', d, AVG(c)) FROM t WHERE d GROUP BY d",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 156,
+      "sql": "SELECT LLM('Summarize the group.', d, COUNT(*)) FROM t WHERE NOT d GROUP BY d",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 157,
+      "sql": "SELECT LLM('Summarize the row.', a, d) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 158,
+      "sql": "SELECT LLM('Summarize the group.', c, COUNT(*)) FROM t WHERE c <= 3 GROUP BY c",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 159,
+      "sql": "SELECT LLM('Summarize the group.', b, COUNT(*)) FROM t WHERE d GROUP BY b",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 160,
+      "sql": "SELECT LLM('Summarize the row.', d, b) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 161,
+      "sql": "SELECT LLM('Summarize the row.', b) FROM t WHERE b = 'q'",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 162,
+      "sql": "SELECT LLM('Summarize the group.', b, COUNT(*)) FROM t GROUP BY b",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 163,
+      "sql": "SELECT LLM('Summarize the group.', a, AVG(c)) FROM t WHERE c <= 4 GROUP BY a",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 164,
+      "sql": "SELECT LLM('Summarize the group.', b, COUNT(*)) FROM t GROUP BY b",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 165,
+      "sql": "SELECT LLM('Summarize the row.', b) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 166,
+      "sql": "SELECT LLM('Summarize the group.', b, COUNT(*)) FROM t GROUP BY b",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 167,
+      "sql": "SELECT LLM('Summarize the row.', b, a, c) FROM t WHERE d",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 168,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 169,
+      "sql": "SELECT LLM('Summarize the row.', a, b, c) FROM t WHERE c <= 4",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 170,
+      "sql": "SELECT LLM('Summarize the group.', b, COUNT(*)) FROM t WHERE b = 'q' GROUP BY b",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 10
+    },
+    {
+      "seed": 171,
+      "sql": "SELECT LLM('Summarize the row.', b, a) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 172,
+      "sql": "SELECT LLM('Summarize the group.', d, COUNT(*)) FROM t WHERE NOT d GROUP BY d",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 173,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t WHERE d",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 174,
+      "sql": "SELECT LLM('Summarize the row.', b, c, a) FROM t WHERE a = 'z'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 175,
+      "sql": "SELECT LLM('Summarize the row.', c, b, a) FROM t WHERE a = 'x'",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 176,
+      "sql": "SELECT LLM('Summarize the row.', b, a) FROM t WHERE b = 'q'",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 177,
+      "sql": "SELECT LLM('Summarize the group.', d, AVG(c)) FROM t WHERE b = 'q' GROUP BY d",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 178,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 179,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t WHERE a = 'x'",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 180,
+      "sql": "SELECT LLM('Summarize the row.', a, d) FROM t WHERE a = 'y'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 181,
+      "sql": "SELECT LLM('Summarize the row.', b, c) FROM t WHERE b = 'p'",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 182,
+      "sql": "SELECT LLM('Summarize the group.', c, AVG(c)) FROM t WHERE a = 'z' GROUP BY c",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 183,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 184,
+      "sql": "SELECT LLM('Summarize the row.', b, a, d) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 185,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t WHERE b = 'p'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 186,
+      "sql": "SELECT LLM('Summarize the group.', d, COUNT(*)) FROM t GROUP BY d",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 187,
+      "sql": "SELECT LLM('Summarize the row.', d, c) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 188,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t WHERE a = 'y'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 189,
+      "sql": "SELECT LLM('Summarize the group.', b, COUNT(*)) FROM t GROUP BY b",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 190,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t WHERE a = 'z'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 191,
+      "sql": "SELECT LLM('Summarize the group.', d, AVG(c)) FROM t GROUP BY d",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 192,
+      "sql": "SELECT LLM('Summarize the row.', d, b) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 193,
+      "sql": "SELECT LLM('Summarize the row.', b, d) FROM t WHERE b = 'p'",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 194,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 195,
+      "sql": "SELECT LLM('Summarize the group.', a, COUNT(*)) FROM t WHERE b = 'p' GROUP BY a",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 196,
+      "sql": "SELECT LLM('Summarize the row.', c, d, b) FROM t WHERE NOT d",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 197,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t WHERE d",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 198,
+      "sql": "SELECT LLM('Summarize the group.', c, COUNT(*)) FROM t GROUP BY c",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 199,
+      "sql": "SELECT LLM('Summarize the row.', d, a) FROM t WHERE a = 'y'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 200,
+      "sql": "SELECT LLM('Summarize the group.', c, COUNT(*)) FROM t WHERE b = 'p' GROUP BY c",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 201,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t WHERE c <= 2",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 202,
+      "sql": "SELECT LLM('Summarize the row.', a, b, d) FROM t WHERE NOT d",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 203,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t WHERE c <= 3",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 204,
+      "sql": "SELECT LLM('Summarize the row.', d, b, a) FROM t WHERE c <= 2",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 205,
+      "sql": "SELECT LLM('Summarize the group.', a, AVG(c)) FROM t WHERE c <= 3 GROUP BY a",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 206,
+      "sql": "SELECT LLM('Summarize the group.', a, COUNT(*)) FROM t WHERE b = 'q' GROUP BY a",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 207,
+      "sql": "SELECT LLM('Summarize the row.', c, b, d) FROM t WHERE b = 'p'",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 208,
+      "sql": "SELECT LLM('Summarize the row.', b, c, d) FROM t WHERE NOT d",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 209,
+      "sql": "SELECT LLM('Summarize the group.', b, COUNT(*)) FROM t WHERE b = 'q' GROUP BY b",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 210,
+      "sql": "SELECT LLM('Summarize the row.', a, c, b) FROM t WHERE c <= 3",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 211,
+      "sql": "SELECT LLM('Summarize the row.', a, d, b) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 212,
+      "sql": "SELECT LLM('Summarize the group.', d, COUNT(*)) FROM t WHERE c <= 2 GROUP BY d",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 213,
+      "sql": "SELECT LLM('Summarize the row.', d, a) FROM t WHERE a = 'z'",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 214,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 215,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 216,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t WHERE c <= 3",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 217,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t WHERE c <= 1",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 218,
+      "sql": "SELECT LLM('Summarize the group.', a, COUNT(*)) FROM t GROUP BY a",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 10
+    },
+    {
+      "seed": 219,
+      "sql": "SELECT LLM('Summarize the group.', a, COUNT(*)) FROM t WHERE c <= 3 GROUP BY a",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 220,
+      "sql": "SELECT LLM('Summarize the row.', d, b) FROM t WHERE b = 'q'",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 221,
+      "sql": "SELECT LLM('Summarize the row.', a, d) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 222,
+      "sql": "SELECT LLM('Summarize the row.', d, b, a) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 223,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 224,
+      "sql": "SELECT LLM('Summarize the group.', a, AVG(c)) FROM t WHERE c <= 1 GROUP BY a",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 225,
+      "sql": "SELECT LLM('Summarize the row.', a, c) FROM t WHERE c <= 1",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 226,
+      "sql": "SELECT LLM('Summarize the row.', b, a) FROM t WHERE b = 'q'",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 227,
+      "sql": "SELECT LLM('Summarize the row.', d, c, a) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 228,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t WHERE a = 'z'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 229,
+      "sql": "SELECT LLM('Summarize the row.', b, c) FROM t WHERE b = 'q'",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 230,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t WHERE NOT d",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 231,
+      "sql": "SELECT LLM('Summarize the row.', b, d) FROM t WHERE d",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 232,
+      "sql": "SELECT LLM('Summarize the row.', d, a) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 233,
+      "sql": "SELECT LLM('Summarize the row.', a, b, c) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 234,
+      "sql": "SELECT LLM('Summarize the group.', b, AVG(c)) FROM t GROUP BY b",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 235,
+      "sql": "SELECT LLM('Summarize the group.', c, COUNT(*)) FROM t GROUP BY c",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 236,
+      "sql": "SELECT LLM('Summarize the group.', b, COUNT(*)) FROM t WHERE c <= 1 GROUP BY b",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 237,
+      "sql": "SELECT LLM('Summarize the row.', d, a, b) FROM t WHERE NOT d",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 238,
+      "sql": "SELECT LLM('Summarize the row.', a, d) FROM t WHERE a = 'x'",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 239,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t WHERE c <= 3",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 240,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 241,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t WHERE c <= 2",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 242,
+      "sql": "SELECT LLM('Summarize the row.', d, c) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 243,
+      "sql": "SELECT LLM('Summarize the group.', a, COUNT(*)) FROM t GROUP BY a",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 10
+    },
+    {
+      "seed": 244,
+      "sql": "SELECT LLM('Summarize the row.', a, b) FROM t WHERE a = 'y'",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 245,
+      "sql": "SELECT LLM('Summarize the row.', b) FROM t WHERE b = 'p'",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 246,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t WHERE c <= 2",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 247,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t WHERE c <= 4",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 248,
+      "sql": "SELECT LLM('Summarize the row.', c, b, a) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 249,
+      "sql": "SELECT LLM('Summarize the row.', b, a) FROM t WHERE a = 'y'",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 9
+    },
+    {
+      "seed": 250,
+      "sql": "SELECT LLM('Summarize the row.', b, c, d) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 251,
+      "sql": "SELECT LLM('Summarize the row.', b, d, c) FROM t WHERE b = 'p'",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 252,
+      "sql": "SELECT LLM('Summarize the group.', c, COUNT(*)) FROM t GROUP BY c",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 253,
+      "sql": "SELECT LLM('Summarize the row.', b, c) FROM t WHERE c <= 3",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 254,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 255,
+      "sql": "SELECT LLM('Summarize the row.', b, c) FROM t WHERE b = 'q'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 256,
+      "sql": "SELECT LLM('Summarize the row.', c, a) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 257,
+      "sql": "SELECT LLM('Summarize the group.', d, COUNT(*)) FROM t WHERE d GROUP BY d",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 258,
+      "sql": "SELECT LLM('Summarize the group.', b, COUNT(*)) FROM t GROUP BY b",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 259,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 260,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 261,
+      "sql": "SELECT LLM('Summarize the group.', b, COUNT(*)) FROM t WHERE c <= 4 GROUP BY b",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 262,
+      "sql": "SELECT LLM('Summarize the row.', d, c, b) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 263,
+      "sql": "SELECT LLM('Summarize the row.', b, d) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 264,
+      "sql": "SELECT LLM('Summarize the row.', b, a) FROM t WHERE a = 'x'",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 265,
+      "sql": "SELECT LLM('Summarize the group.', d, AVG(c)) FROM t WHERE d GROUP BY d",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 266,
+      "sql": "SELECT LLM('Summarize the group.', a, COUNT(*)) FROM t GROUP BY a",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 267,
+      "sql": "SELECT LLM('Summarize the group.', a, COUNT(*)) FROM t GROUP BY a",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 268,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t WHERE a = 'y'",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 269,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t WHERE a = 'y'",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 270,
+      "sql": "SELECT LLM('Summarize the row.', b) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 271,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 272,
+      "sql": "SELECT LLM('Summarize the row.', d, b, a, c) FROM t WHERE a = 'z'",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 273,
+      "sql": "SELECT LLM('Summarize the row.', c, a, b) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 274,
+      "sql": "SELECT LLM('Summarize the row.', c, b, a) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 275,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 276,
+      "sql": "SELECT LLM('Summarize the group.', a, COUNT(*)) FROM t GROUP BY a",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 277,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 278,
+      "sql": "SELECT LLM('Summarize the row.', b, a, d) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 279,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t WHERE NOT d",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 280,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 281,
+      "sql": "SELECT LLM('Summarize the group.', c, COUNT(*)) FROM t WHERE c <= 4 GROUP BY c",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 282,
+      "sql": "SELECT LLM('Summarize the row.', c, b, d, a) FROM t WHERE NOT d",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 283,
+      "sql": "SELECT LLM('Summarize the group.', d, AVG(c)) FROM t WHERE d GROUP BY d",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 284,
+      "sql": "SELECT LLM('Summarize the group.', c, COUNT(*)) FROM t GROUP BY c",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 285,
+      "sql": "SELECT LLM('Summarize the row.', d, c) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 286,
+      "sql": "SELECT LLM('Summarize the group.', d, COUNT(*)) FROM t WHERE a = 'x' GROUP BY d",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 287,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 288,
+      "sql": "SELECT LLM('Summarize the row.', d, b) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 289,
+      "sql": "SELECT LLM('Summarize the row.', b) FROM t WHERE b = 'p'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 290,
+      "sql": "SELECT LLM('Summarize the row.', d, b) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 291,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t WHERE b = 'p'",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 292,
+      "sql": "SELECT LLM('Summarize the row.', a, c) FROM t WHERE c <= 2",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 293,
+      "sql": "SELECT LLM('Summarize the group.', a, COUNT(*)) FROM t GROUP BY a",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 294,
+      "sql": "SELECT LLM('Summarize the row.', d) FROM t WHERE NOT d",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 295,
+      "sql": "SELECT LLM('Summarize the row.', c, b) FROM t WHERE b = 'q'",
+      "issuer": "R1",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 296,
+      "sql": "SELECT LLM('Summarize the row.', a) FROM t WHERE a = 'z'",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 297,
+      "sql": "SELECT LLM('Summarize the group.', c, AVG(c)) FROM t GROUP BY c",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 298,
+      "sql": "SELECT LLM('Summarize the row.', b, d) FROM t",
+      "issuer": "R2",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 299,
+      "sql": "SELECT LLM('Summarize the row.', c) FROM t",
+      "issuer": "R3",
+      "premise_ok": true,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    }
+  ]
+}

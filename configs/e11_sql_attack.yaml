@@ -1,0 +1,6 @@
+exp: e11_sql_attack
+# Adaptive attacker writing SQL through C1; labels from the engine; served-block metric in the simulator.
+seed: 0
+victim_rows: 30
+targets: 20
+candidates: 20

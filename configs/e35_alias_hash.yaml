@@ -1,0 +1,8 @@
+# Per-block hashing cost (microseconds) on the patched tree: unlabeled, a v1-style own key, and v2 own key plus k
+# reader aliases (3: Hospital's largest label; 21: HR's).
+exp: e35_alias_hash
+tokens: [2048]
+readers: [1, 3, 21]
+reps: 300
+hash: sha256
+block_size: 16

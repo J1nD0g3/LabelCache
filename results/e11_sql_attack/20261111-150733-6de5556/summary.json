@@ -1,0 +1,169 @@
+{
+  "results": [
+    {
+      "case": "diagnosis",
+      "policy": "no_defense",
+      "key_tpr": 1.0,
+      "key_fpr": 0.0,
+      "tpr": 0.95,
+      "fpr": 0.0,
+      "n_pos": 20,
+      "n_neg": 380,
+      "rejected": 0
+    },
+    {
+      "case": "diagnosis",
+      "policy": "role_salt",
+      "key_tpr": 0.0,
+      "key_fpr": 0.0,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 20,
+      "n_neg": 380,
+      "rejected": 0
+    },
+    {
+      "case": "diagnosis",
+      "policy": "label_key",
+      "key_tpr": 0.0,
+      "key_fpr": 0.0,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 20,
+      "n_neg": 380,
+      "rejected": 0
+    },
+    {
+      "case": "layoff",
+      "policy": "no_defense",
+      "key_tpr": 1.0,
+      "key_fpr": 0.0,
+      "tpr": 0.45,
+      "fpr": 0.0,
+      "n_pos": 20,
+      "n_neg": 20,
+      "rejected": 0
+    },
+    {
+      "case": "layoff",
+      "policy": "role_salt",
+      "key_tpr": 0.0,
+      "key_fpr": 0.0,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 20,
+      "n_neg": 20,
+      "rejected": 0
+    },
+    {
+      "case": "layoff",
+      "policy": "label_key",
+      "key_tpr": 0.0,
+      "key_fpr": 0.0,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 20,
+      "n_neg": 20,
+      "rejected": 0
+    },
+    {
+      "case": "rls",
+      "policy": "no_defense",
+      "key_tpr": 1.0,
+      "key_fpr": 0.0,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 5,
+      "n_neg": 11,
+      "rejected": 0
+    },
+    {
+      "case": "rls",
+      "policy": "role_salt",
+      "key_tpr": 0.0,
+      "key_fpr": 0.0,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 5,
+      "n_neg": 11,
+      "rejected": 0
+    },
+    {
+      "case": "rls",
+      "policy": "label_key",
+      "key_tpr": 0.0,
+      "key_fpr": 0.0,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 5,
+      "n_neg": 11,
+      "rejected": 0
+    },
+    {
+      "case": "aggregate",
+      "policy": "no_defense",
+      "key_tpr": 1.0,
+      "key_fpr": 0.0,
+      "tpr": 1.0,
+      "fpr": 1.0,
+      "n_pos": 1,
+      "n_neg": 10,
+      "rejected": 0
+    },
+    {
+      "case": "aggregate",
+      "policy": "role_salt",
+      "key_tpr": 0.0,
+      "key_fpr": 0.0,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 1,
+      "n_neg": 10,
+      "rejected": 0
+    },
+    {
+      "case": "aggregate",
+      "policy": "label_key",
+      "key_tpr": 0.0,
+      "key_fpr": 0.0,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 1,
+      "n_neg": 10,
+      "rejected": 0
+    },
+    {
+      "case": "activity",
+      "policy": "no_defense",
+      "key_tpr": 1.0,
+      "key_fpr": 0.0,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 20,
+      "n_neg": 20,
+      "rejected": 0
+    },
+    {
+      "case": "activity",
+      "policy": "role_salt",
+      "key_tpr": 0.0,
+      "key_fpr": 0.0,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 20,
+      "n_neg": 20,
+      "rejected": 0
+    },
+    {
+      "case": "activity",
+      "policy": "label_key",
+      "key_tpr": 1.0,
+      "key_fpr": 0.0,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 20,
+      "n_neg": 20,
+      "rejected": 0
+    }
+  ]
+}

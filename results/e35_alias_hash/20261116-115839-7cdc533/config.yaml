@@ -1,0 +1,10 @@
+exp: e35_alias_hash
+tokens:
+- 2048
+readers:
+- 1
+- 3
+- 21
+reps: 300
+hash: sha256
+block_size: 16

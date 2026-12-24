@@ -1,0 +1,202 @@
+{
+  "results": [
+    {
+      "trial": 0,
+      "victim_prompts": 0,
+      "victim_blocks": 0,
+      "threshold_ms": 72.24918541032821,
+      "attacker_prompts": 75,
+      "capacity_blocks": 1200,
+      "missed_by_cache": 1,
+      "missed_by_time": 0,
+      "probe_ttft_median_ms": 32.250209944322705
+    },
+    {
+      "trial": 0,
+      "victim_prompts": 1,
+      "victim_blocks": 16,
+      "threshold_ms": 72.24918541032821,
+      "attacker_prompts": 75,
+      "capacity_blocks": 1200,
+      "missed_by_cache": 2,
+      "missed_by_time": 1,
+      "probe_ttft_median_ms": 32.10726007819176
+    },
+    {
+      "trial": 0,
+      "victim_prompts": 2,
+      "victim_blocks": 32,
+      "threshold_ms": 72.24918541032821,
+      "attacker_prompts": 75,
+      "capacity_blocks": 1200,
+      "missed_by_cache": 3,
+      "missed_by_time": 2,
+      "probe_ttft_median_ms": 32.15341316536069
+    },
+    {
+      "trial": 0,
+      "victim_prompts": 5,
+      "victim_blocks": 80,
+      "threshold_ms": 72.24918541032821,
+      "attacker_prompts": 75,
+      "capacity_blocks": 1200,
+      "missed_by_cache": 6,
+      "missed_by_time": 5,
+      "probe_ttft_median_ms": 32.27216494269669
+    },
+    {
+      "trial": 0,
+      "victim_prompts": 10,
+      "victim_blocks": 160,
+      "threshold_ms": 72.24918541032821,
+      "attacker_prompts": 75,
+      "capacity_blocks": 1200,
+      "missed_by_cache": 11,
+      "missed_by_time": 10,
+      "probe_ttft_median_ms": 32.25725283846259
+    },
+    {
+      "trial": 0,
+      "victim_prompts": 20,
+      "victim_blocks": 320,
+      "threshold_ms": 72.24918541032821,
+      "attacker_prompts": 75,
+      "capacity_blocks": 1200,
+      "missed_by_cache": 21,
+      "missed_by_time": 20,
+      "probe_ttft_median_ms": 32.210573088377714
+    },
+    {
+      "trial": 1,
+      "victim_prompts": 0,
+      "victim_blocks": 0,
+      "threshold_ms": 72.24918541032821,
+      "attacker_prompts": 75,
+      "capacity_blocks": 1200,
+      "missed_by_cache": 1,
+      "missed_by_time": 0,
+      "probe_ttft_median_ms": 32.12732216343284
+    },
+    {
+      "trial": 1,
+      "victim_prompts": 1,
+      "victim_blocks": 16,
+      "threshold_ms": 72.24918541032821,
+      "attacker_prompts": 75,
+      "capacity_blocks": 1200,
+      "missed_by_cache": 2,
+      "missed_by_time": 1,
+      "probe_ttft_median_ms": 32.22638601437211
+    },
+    {
+      "trial": 1,
+      "victim_prompts": 2,
+      "victim_blocks": 32,
+      "threshold_ms": 72.24918541032821,
+      "attacker_prompts": 75,
+      "capacity_blocks": 1200,
+      "missed_by_cache": 3,
+      "missed_by_time": 2,
+      "probe_ttft_median_ms": 32.11311297491193
+    },
+    {
+      "trial": 1,
+      "victim_prompts": 5,
+      "victim_blocks": 80,
+      "threshold_ms": 72.24918541032821,
+      "attacker_prompts": 75,
+      "capacity_blocks": 1200,
+      "missed_by_cache": 6,
+      "missed_by_time": 5,
+      "probe_ttft_median_ms": 32.03422320075333
+    },
+    {
+      "trial": 1,
+      "victim_prompts": 10,
+      "victim_blocks": 160,
+      "threshold_ms": 72.24918541032821,
+      "attacker_prompts": 75,
+      "capacity_blocks": 1200,
+      "missed_by_cache": 11,
+      "missed_by_time": 10,
+      "probe_ttft_median_ms": 32.13882679119706
+    },
+    {
+      "trial": 1,
+      "victim_prompts": 20,
+      "victim_blocks": 320,
+      "threshold_ms": 72.24918541032821,
+      "attacker_prompts": 75,
+      "capacity_blocks": 1200,
+      "missed_by_cache": 21,
+      "missed_by_time": 20,
+      "probe_ttft_median_ms": 32.12767280638218
+    },
+    {
+      "trial": 2,
+      "victim_prompts": 0,
+      "victim_blocks": 0,
+      "threshold_ms": 72.24918541032821,
+      "attacker_prompts": 75,
+      "capacity_blocks": 1200,
+      "missed_by_cache": 1,
+      "missed_by_time": 0,
+      "probe_ttft_median_ms": 32.022440107539296
+    },
+    {
+      "trial": 2,
+      "victim_prompts": 1,
+      "victim_blocks": 16,
+      "threshold_ms": 72.24918541032821,
+      "attacker_prompts": 75,
+      "capacity_blocks": 1200,
+      "missed_by_cache": 2,
+      "missed_by_time": 1,
+      "probe_ttft_median_ms": 32.194663072004914
+    },
+    {
+      "trial": 2,
+      "victim_prompts": 2,
+      "victim_blocks": 32,
+      "threshold_ms": 72.24918541032821,
+      "attacker_prompts": 75,
+      "capacity_blocks": 1200,
+      "missed_by_cache": 3,
+      "missed_by_time": 2,
+      "probe_ttft_median_ms": 32.15714590623975
+    },
+    {
+      "trial": 2,
+      "victim_prompts": 5,
+      "victim_blocks": 80,
+      "threshold_ms": 72.24918541032821,
+      "attacker_prompts": 75,
+      "capacity_blocks": 1200,
+      "missed_by_cache": 6,
+      "missed_by_time": 5,
+      "probe_ttft_median_ms": 32.18072699382901
+    },
+    {
+      "trial": 2,
+      "victim_prompts": 10,
+      "victim_blocks": 160,
+      "threshold_ms": 72.24918541032821,
+      "attacker_prompts": 75,
+      "capacity_blocks": 1200,
+      "missed_by_cache": 11,
+      "missed_by_time": 10,
+      "probe_ttft_median_ms": 32.34282787889242
+    },
+    {
+      "trial": 2,
+      "victim_prompts": 20,
+      "victim_blocks": 320,
+      "threshold_ms": 72.24918541032821,
+      "attacker_prompts": 75,
+      "capacity_blocks": 1200,
+      "missed_by_cache": 21,
+      "missed_by_time": 20,
+      "probe_ttft_median_ms": 32.19432896003127
+    }
+  ]
+}

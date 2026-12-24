@@ -1,0 +1,758 @@
+diff --git a/vllm/entrypoints/openai/completion/api_router.py b/vllm/entrypoints/openai/completion/api_router.py
+index 6b100f1..48d55b6 100644
+--- a/vllm/entrypoints/openai/completion/api_router.py
++++ b/vllm/entrypoints/openai/completion/api_router.py
+@@ -2,6 +2,8 @@
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ 
+ 
++import hmac
++import os
+ from http import HTTPStatus
+ 
+ from fastapi import APIRouter, Depends, FastAPI, Request
+@@ -50,6 +52,39 @@ def completion(request: Request) -> OpenAIServingCompletion | None:
+ @with_cancellation
+ @load_aware_call
+ async def create_completion(request: CompletionRequest, raw_request: Request):
++    if request.prefix_labels is not None:
++        expected = os.environ.get("VLLM_DB_TOKEN", "")
++        given = raw_request.headers.get("X-DB-Token", "")
++        if not expected or not hmac.compare_digest(given, expected):
++            return JSONResponse(
++                content={"error": "prefix_labels require a valid X-DB-Token"},
++                status_code=HTTPStatus.FORBIDDEN.value,
++            )
++        p = request.prompt
++        if isinstance(p, list) and p and not isinstance(p[0], int) and len(p) != 1:
++            return JSONResponse(
++                content={"error": "prefix_labels apply to a single prompt per request"},
++                status_code=HTTPStatus.BAD_REQUEST.value,
++            )
++        ids = p[0] if isinstance(p, list) and len(p) == 1 and isinstance(p[0], list) else p
++        if not (isinstance(ids, list) and ids and all(isinstance(t, int) for t in ids)):
++            # Offsets count tokens, so they need the token ids the database counted, not text to re-tokenize.
++            return JSONResponse(
++                content={"error": "prefix_labels require a prompt of token ids"},
++                status_code=HTTPStatus.BAD_REQUEST.value,
++            )
++        if request.truncate_prompt_tokens is not None:
++            return JSONResponse(
++                content={"error": "prefix_labels cannot be combined with truncate_prompt_tokens"},
++                status_code=HTTPStatus.BAD_REQUEST.value,
++            )
++        offsets = [e[0] for e in request.prefix_labels]
++        if not offsets or offsets[0] != 0 or offsets != sorted(set(offsets)):
++            return JSONResponse(
++                content={"error": "prefix_labels offsets must start at 0 and increase"},
++                status_code=HTTPStatus.BAD_REQUEST.value,
++            )
++        request._db_authenticated = True
+     metrics_header_format = raw_request.headers.get(
+         ENDPOINT_LOAD_METRICS_FORMAT_HEADER_LABEL, ""
+     )
+diff --git a/vllm/entrypoints/openai/completion/protocol.py b/vllm/entrypoints/openai/completion/protocol.py
+index c2f6bb5..a90717f 100644
+--- a/vllm/entrypoints/openai/completion/protocol.py
++++ b/vllm/entrypoints/openai/completion/protocol.py
+@@ -6,7 +6,7 @@
+ import time
+ from typing import Annotated, Any, Literal
+ 
+-from pydantic import Field, model_validator
++from pydantic import Field, PrivateAttr, model_validator
+ 
+ import vllm.envs as envs
+ from vllm.config import ModelConfig
+@@ -245,6 +245,17 @@ class CompletionRequest(OpenAIBaseModel):
+         ),
+     )
+ 
++    prefix_labels: list[tuple[int, str] | tuple[int, str, list[str]]] | None = Field(
++        default=None,
++        description=(
++            "Policy labels for prefix caching as [token_offset, key] or [token_offset, key, readers]; "
++            "from each offset on, blocks are looked up under key and also cached under each reader's key. "
++            "Accepted only with a valid X-DB-Token header."
++        ),
++    )
++    # Set only by the completion route after it checked X-DB-Token; nothing else signs labels.
++    _db_authenticated: bool = PrivateAttr(default=False)
++
+     kv_transfer_params: dict[str, Any] | None = Field(
+         default=None,
+         description="KVTransfer parameters used for disaggregated serving.",
+@@ -398,6 +409,18 @@ class CompletionRequest(OpenAIBaseModel):
+             )
+ 
+         extra_args: dict[str, Any] = self.vllm_xargs if self.vllm_xargs else {}
++        extra_args.pop("prefix_labels", None)
++        extra_args.pop("prefix_labels_mac", None)
++        if self.prefix_labels:
++            from vllm.v1.core.kv_cache_utils import sign_prefix_labels
++
++            labels = [[int(e[0]), str(e[1])] + ([[str(a) for a in e[2]]] if len(e) > 2 else [])
++                      for e in self.prefix_labels]
++            extra_args["prefix_labels"] = labels
++            # The engine uses labels only with this signature, which only the X-DB-Token route sets; labels that
++            # arrive any other way stay unsigned and key the request to itself alone.
++            if self._db_authenticated:
++                extra_args["prefix_labels_mac"] = sign_prefix_labels(labels)
+         if self.kv_transfer_params:
+             # Pass in kv_transfer_params via extra_args
+             extra_args["kv_transfer_params"] = self.kv_transfer_params
+diff --git a/vllm/v1/core/block_pool.py b/vllm/v1/core/block_pool.py
+index f735a75..7fab946 100644
+--- a/vllm/v1/core/block_pool.py
++++ b/vllm/v1/core/block_pool.py
+@@ -19,8 +19,11 @@ from vllm.v1.core.kv_cache_utils import (
+     ExternalBlockHash,
+     FreeKVCacheBlockQueue,
+     KVCacheBlock,
++    _prefix_label_aliases,
++    _prefix_label_set,
+     generate_block_hash_extra_keys,
+     generate_lookahead_block_hash_extra_keys,
++    reader_block_hash,
+     get_block_hash,
+     get_group_id,
+     make_block_hash_with_group_id,
+@@ -99,6 +102,18 @@ class BlockHashToBlockMap:
+         else:
+             self._unexpected_blocks_type(blocks)
+ 
++    def insert_alias(self, key: BlockHashWithGroupId, block: KVCacheBlock) -> None:
++        """Insert a prefix-label reader alias (C3) with the same work whether or not the key already holds a block:
++        an absent key gets a one-entry dict, as a present key gets a dict entry, so the time to cache a block does not
++        tell its requester whether a reader (who may be a role it may not observe) has the block cached."""
++        blocks = self._cache.get(key)
++        if blocks is None:
++            self._cache[key] = {block.block_id: block}
++        elif isinstance(blocks, KVCacheBlock):
++            self._cache[key] = {blocks.block_id: blocks, block.block_id: block}
++        else:
++            blocks[block.block_id] = block
++
+     def pop(self, key: BlockHashWithGroupId, block_id: int) -> KVCacheBlock | None:
+         """Checks if block_hash exists and pop block_id from the cache"""
+         blocks = self._cache.pop(key, None)
+@@ -184,6 +199,25 @@ class BlockPool:
+         # Cache for block lookup
+         self.cached_block_hash_to_block: BlockHashToBlockMap = BlockHashToBlockMap()
+         self.cached_block_hashes_by_block: dict[int, set[BlockHashWithGroupId]] = {}
++        # C3 label-scoped refresh: the principals holding a key to each labeled block, the request whose hits are
++        # being touched (set by KVCacheManager), blocks held in place in the free queue while in use, and held
++        # blocks that a hit allowed to refresh. VLLM_PREFIX_REFRESH=all restores refresh on every hit.
++        import os
++
++        self.label_refresh = os.environ.get("VLLM_PREFIX_REFRESH", "label") != "all"
++        # Copy-on-up-hit: a hit on a block also keyed to a principal outside the hit's prefix
++        # label is served from a private copy, so the source is neither refreshed nor pinned beyond the copy step.
++        # VLLM_PREFIX_UPHIT=hold keeps the earlier behavior (held in place while in use). The source
++        # is released before the requester allocates, so every allocation evicts it exactly as on a miss (the
++        # requester's own allocation takes it in place of a copy); copy_pinned keeps the source held until the copy
++        # step, which lets allocation skip it.
++        uphit = os.environ.get("VLLM_PREFIX_UPHIT", "copy")
++        self.uphit_copy = uphit in ("copy", "copy_pinned")
++        self.uphit_pin_source = uphit == "copy_pinned"
++        self.block_principals: dict[int, frozenset[str]] = {}
++        self.touch_request: Request | None = None
++        self._held_in_place: set[int] = set()
++        self._refresh_on_free: set[int] = set()
+ 
+         # To represent a placeholder block with block_id=0.
+         # The ref_cnt of null_block is not maintained, needs special care to
+@@ -287,6 +321,8 @@ class BlockPool:
+             block_hash_with_group_id = make_block_hash_with_group_id(
+                 block_hash, kv_cache_group_id
+             )
++            if blk.block_hash is not None and blk.block_hash_num_tokens == num_hash_tokens:
++                continue  # C3 copy-on-up-hit: a hit block after a copied one, already cached
+             if blk.block_hash is not None:
+                 # The only valid case where a "new full block" already has a
+                 # hash is partial->full promotion of the same cache block.
+@@ -301,6 +337,18 @@ class BlockPool:
+                 blk,
+                 num_tokens=num_hash_tokens,
+             )
++            # Prefix-label readers (C3): the same KV block also under each other reader's key, hashed only for
++            # blocks this request computed.
++            tok_hashes = getattr(request, "_prefix_tok_hashes", None)
++            j = num_cached_blocks + i
++            if tok_hashes is not None and block_size == self.hash_block_size and j < len(tok_hashes):
++                label = _prefix_label_set(request, (j + 1) * block_size)
++                if label is not None:
++                    self.block_principals[blk.block_id] = label
++                for reader in _prefix_label_aliases(request, (j + 1) * block_size):
++                    key = make_block_hash_with_group_id(reader_block_hash(tok_hashes[j], reader), kv_cache_group_id)
++                    self.cached_block_hashes_by_block.setdefault(blk.block_id, set()).add(key)
++                    self.cached_block_hash_to_block.insert_alias(key, blk)
+             if new_hashes is not None:
+                 new_hashes.append(maybe_convert_block_hash(block_hash))
+ 
+@@ -635,6 +683,7 @@ class BlockPool:
+         if block.block_hash is not None:
+             block_hashes.append(block.block_hash)
+         block_hashes.extend(self.cached_block_hashes_by_block.pop(block.block_id, ()))
++        self.block_principals.pop(block.block_id, None)
+         if not block_hashes:
+             return []
+ 
+@@ -798,17 +847,62 @@ class BlockPool:
+             blocks: A list of blocks to touch.
+ 
+         """
+-        for block in blocks:
++        req = self.touch_request if self.label_refresh else None
++        for i, block in enumerate(blocks):
+             if block.is_null:
+                 continue
+-            # ref_cnt=0 means this block is in the free list (i.e. eviction
+-            # candidate), so remove it.
+-            if block.ref_cnt == 0:
+-                self.free_block_queue.remove(block)
++            # C3: a hit refreshes a labeled block only if every principal holding a key to it is in the hit's
++            # prefix label (and so may see the hit); otherwise the block keeps its place in the free queue while
++            # in use, so its survival does not reveal the hit to principals outside that label.
++            keep = False
++            if req is not None:
++                principals = self.block_principals.get(block.block_id)
++                if principals is not None:
++                    label = _prefix_label_set(req, (i + 1) * self.hash_block_size)
++                    keep = label is not None and not principals <= label
++            if block.block_id in self._held_in_place:
++                if not keep:
++                    self._refresh_on_free.add(block.block_id)
++            elif block.ref_cnt == 0:
++                # ref_cnt=0 means this block is in the free list (i.e. eviction
++                # candidate), so remove it, or hold it in place.
++                if keep:
++                    self._held_in_place.add(block.block_id)
++                    self.free_block_queue.num_free_blocks -= 1
++                else:
++                    self.free_block_queue.remove(block)
+             block.ref_cnt += 1
+             if self.metrics_collector:
+                 self.metrics_collector.on_block_accessed(block)
+ 
++    def is_uphit(self, block: KVCacheBlock, idx: int) -> bool:
++        """C3 copy-on-up-hit: whether a hit at block index idx of the current request is on a block also keyed to a
++        principal outside the request's prefix label there."""
++        req = self.touch_request
++        if not self.uphit_copy or req is None or block.is_null:
++            return False
++        principals = self.block_principals.get(block.block_id)
++        if principals is None:
++            return False
++        label = _prefix_label_set(req, (idx + 1) * self.hash_block_size)
++        return label is not None and not principals <= label
++
++    def move_reader_keys(self, block: KVCacheBlock, idx: int, kv_cache_group_id: int) -> None:
++        """C3 copy-on-up-hit: the keys of the request's prefix label leave the source block; its copy is cached
++        under them, so later hits in that label find the copy and the source keeps only the other principals."""
++        req = self.touch_request
++        label = _prefix_label_set(req, (idx + 1) * self.hash_block_size)
++        tok_hashes = getattr(req, "_prefix_tok_hashes", None)
++        principals = self.block_principals.get(block.block_id)
++        if label is None or principals is None or tok_hashes is None or idx >= len(tok_hashes):
++            return
++        keys = self.cached_block_hashes_by_block.get(block.block_id, set())
++        for p in principals & label:
++            key = make_block_hash_with_group_id(reader_block_hash(tok_hashes[idx], p), kv_cache_group_id)
++            self.cached_block_hash_to_block.pop(key, block.block_id)
++            keys.discard(key)
++        self.block_principals[block.block_id] = principals - label
++
+     def is_block_writable(self, block: KVCacheBlock) -> bool:
+         """Return whether a block can be mutated by its sole owner."""
+         return not block.is_null and block.ref_cnt == 1 and block.block_hash is None
+@@ -833,6 +927,14 @@ class BlockPool:
+                 other_pools.setdefault(block.pool, []).append(block)
+                 continue
+             block.ref_cnt -= 1
++            if block.ref_cnt == 0 and block.block_id in self._held_in_place:
++                self._held_in_place.discard(block.block_id)
++                if block.block_id in self._refresh_on_free:  # some hit may refresh it: to the tail
++                    self._refresh_on_free.discard(block.block_id)
++                    self.free_block_queue.remove(block)
++                    blocks_to_evict_last.append(block)
++                self.free_block_queue.num_free_blocks += 1
++                continue
+             if block.ref_cnt == 0:
+                 if block.block_hash is None or not self.enable_caching:
+                     # LIFO reuse of non-cached blocks for better GPU locality.
+@@ -890,6 +992,7 @@ class BlockPool:
+         # Remove all hashes so that no new blocks will hit.
+         self.cached_block_hash_to_block = BlockHashToBlockMap()
+         self.cached_block_hashes_by_block.clear()
++        self.block_principals.clear()
+         if self._reuse_watchers:
+             self._notify_reuse(
+                 [self.blocks[block_id] for block_id in list(self._reuse_watchers)]
+diff --git a/vllm/v1/core/kv_cache_manager.py b/vllm/v1/core/kv_cache_manager.py
+index 245e86b..50a28d2 100644
+--- a/vllm/v1/core/kv_cache_manager.py
++++ b/vllm/v1/core/kv_cache_manager.py
+@@ -377,7 +377,16 @@ class KVCacheManager:
+         # Per-group lookups do not detect an uncached shared prefix (boundary 0).
+         return blocks, num_local, 0, min(per_group_hits) < num_local
+ 
+-    def allocate_slots(
++    def allocate_slots(self, request: Request, *args, **kwargs) -> KVCacheBlocks | None:
++        """C3: the block pool sees the request while it allocates, so hits refresh only within their prefix label
++        and up-hits are served from copies."""
++        self.block_pool.touch_request = request
++        try:
++            return self._allocate_slots(request, *args, **kwargs)
++        finally:
++            self.block_pool.touch_request = None
++
++    def _allocate_slots(
+         self,
+         request: Request,
+         num_new_tokens: int,
+@@ -875,6 +884,11 @@ class KVCacheManager:
+             for source_block, cow_block in pending_copies
+         ]
+         retained_blocks = [block for pair in pending_copies for block in pair]
++        # C3 copy-on-up-hit: the source is free again (evictable as on a miss); only the destination is retained.
++        for mgr in self.coordinator.single_type_managers:
++            for source_block, cow_block in getattr(mgr, "take_pending_uphit_copies", list)():
++                copies.append(KVCacheBlockCopy(src_block_id=source_block.block_id, dst_block_id=cow_block.block_id))
++                retained_blocks.append(cow_block)
+         return copies, retained_blocks
+ 
+     def take_boundary_state_offloads(
+diff --git a/vllm/v1/core/kv_cache_utils.py b/vllm/v1/core/kv_cache_utils.py
+index d24674e..bda195e 100644
+--- a/vllm/v1/core/kv_cache_utils.py
++++ b/vllm/v1/core/kv_cache_utils.py
+@@ -315,38 +315,16 @@ class FreeKVCacheBlockQueue:
+             The first free block.
+ 
+         """
+-        head = self.fake_free_list_head
+-        first_block = head.next_free_block
+-        if first_block is self.fake_free_list_tail or first_block is None:
+-            assert self.num_free_blocks == 0, (
+-                f"num_free_blocks ({self.num_free_blocks}) is out of sync "
+-                "with the free list."
+-            )
++        if self.num_free_blocks == 0:
+             raise ValueError("No free blocks available")
+-
+-        next_block = first_block.next_free_block
+-        if next_block is None:
+-            # This should not happen if the block is from the free list.
+-            # It indicates a bug in the caller's logic.
+-            raise RuntimeError(
+-                "Invalid block found in popleft() "
+-                "which doesn't have a valid next_free_block"
+-            )
+-
+-        # Connect fake_head and the next block of first_block (i.e. second block
+-        # or fake tail).
+-        head.next_free_block = next_block
+-        next_block.prev_free_block = head
+-
+-        # Remove the block from the linked list.
+-        first_block.prev_free_block = first_block.next_free_block = None
+-
+-        self.num_free_blocks -= 1
+-        return first_block
++        return self.popleft_n(1)[0]
+ 
+     def popleft_n(self, n: int) -> list[KVCacheBlock]:
+         """Pop the first n free blocks and reduce num_free_blocks by n.
+ 
++        Blocks held in place (ref_cnt > 0; C3's label-scoped refresh) stay linked where they are and are skipped:
++        they are in use, so they cannot be evicted, but they keep their LRU place for when they are freed.
++
+         Args:
+             n: The number of blocks to pop.
+ 
+@@ -358,36 +336,24 @@ class FreeKVCacheBlockQueue:
+             return []
+         assert self.num_free_blocks >= n
+         self.num_free_blocks -= n
+-
+-        curr_block = self.fake_free_list_head.next_free_block
+-        if n == 1:
+-            assert curr_block is not None
+-            next_block = curr_block.next_free_block
+-            curr_block.prev_free_block = None
+-            curr_block.next_free_block = None
+-            if next_block is not None:
+-                self.fake_free_list_head.next_free_block = next_block
+-                next_block.prev_free_block = self.fake_free_list_head
+-            return [curr_block]
+-
+-        # Pop n blocks from the head of the list
+         ret = []
+-        for _ in range(n):
+-            assert curr_block is not None
+-            ret.append(curr_block)
+-            last_block = curr_block
+-            curr_block = curr_block.next_free_block
+-            # Reset prev_free_block and next_free_block of all popped blocks
+-            last_block.prev_free_block = None
+-            last_block.next_free_block = None
+-
+-        if curr_block is not None:
+-            # The queue is not empty, connect the fake head to
+-            # the new first block.
+-            self.fake_free_list_head.next_free_block = curr_block
+-            curr_block.prev_free_block = self.fake_free_list_head
++        curr_block = self.fake_free_list_head.next_free_block
++        while len(ret) < n:
++            assert curr_block is not None and curr_block is not self.fake_free_list_tail
++            nxt = curr_block.next_free_block
++            if curr_block.ref_cnt == 0:
++                self._unlink(curr_block)
++                ret.append(curr_block)
++            curr_block = nxt
+         return ret
+ 
++    def _unlink(self, block: KVCacheBlock) -> None:
++        prev_block, next_block = block.prev_free_block, block.next_free_block
++        assert prev_block is not None and next_block is not None
++        prev_block.next_free_block = next_block
++        next_block.prev_free_block = prev_block
++        block.prev_free_block = block.next_free_block = None
++
+     def remove(self, block: KVCacheBlock) -> None:
+         """Remove a block in the free list and reduce num_free_blocks by 1.
+ 
+@@ -634,6 +600,92 @@ def _gen_prompt_embeds_extra_hash_keys(
+     return [("prompt_embeds", embeds_hash)]
+ 
+ 
++def sign_prefix_labels(labels: list) -> str:
++    """HMAC of the label list under the server's DB token (set by the authenticated completion route)."""
++    import hashlib
++    import hmac
++    import json
++    import os
++
++    key = os.environ.get("VLLM_DB_TOKEN", "").encode()
++    return hmac.new(key, json.dumps(labels, separators=(",", ":")).encode(), hashlib.sha256).hexdigest()
++
++
++def _prefix_label_key(request: Request, end_token_idx: int) -> str | None:
++    """The request's own key for the block ending at end_token_idx, or None for a request without labels.
++
++    Labels count only with a valid signature from the authenticated route; labels that arrive any other way, or
++    are malformed, key the request to itself alone (fail closed) instead of being ignored.
++    """
++    import hmac
++    import os
++    import secrets
++
++    sp = request.sampling_params
++    extra = sp.extra_args if sp is not None and sp.extra_args else {}
++    labels = extra.get("prefix_labels")
++    if not labels:
++        return None
++    # Checked once per request; the fallback key is a server-side nonce (request ids can be chosen by clients).
++    state = getattr(request, "_prefix_label_state", None)
++    if state is None:
++        ok = (bool(os.environ.get("VLLM_DB_TOKEN")) and isinstance(labels, list)
++              and all(isinstance(e, (list, tuple)) and len(e) in (2, 3) and isinstance(e[0], int)
++                      and isinstance(e[1], str)
++                      and (len(e) == 2 or (isinstance(e[2], list) and all(isinstance(a, str) for a in e[2])))
++                      for e in labels)
++              and hmac.compare_digest(str(extra.get("prefix_labels_mac", "")), sign_prefix_labels(labels)))
++        state = (ok, "isolated:" + secrets.token_hex(16))
++        request._prefix_label_state = state
++    ok, nonce = state
++    if not ok:
++        return nonce
++    last, cur = end_token_idx - 1, None
++    for entry in labels:
++        if entry[0] > last:
++            break
++        cur = entry[1]
++    return cur if cur is not None else nonce
++
++
++def reader_block_hash(token_hash: BlockHash, key: str) -> BlockHash:
++    """A labeled block's key: the hash of its unlabeled prefix chain and one reader's key (a role or a user)."""
++    import hashlib
++
++    return BlockHash(hashlib.sha256(b"prefix_label\x00" + bytes(token_hash) + key.encode()).digest())
++
++
++def _prefix_label_aliases(request: Request, end_token_idx: int) -> list[str]:
++    """Reader keys under which a block the request computes is also cached (labels: [offset, key, readers]).
++
++    The request looks up its own key only (the second element); the block is also inserted under every reader
++    listed in each label in effect from the prompt's start to the block's last token (prefix labels only narrow).
++    Unsigned or malformed labels get no aliases.
++    """
++    state = getattr(request, "_prefix_label_state", None)
++    if state is None or not state[0]:
++        return []
++    labels = request.sampling_params.extra_args["prefix_labels"]
++    last, readers, own = end_token_idx - 1, None, None
++    for entry in labels:
++        if entry[0] > last:
++            break
++        if len(entry) < 3:
++            return []
++        readers = set(entry[2]) if readers is None else readers & set(entry[2])
++        own = entry[1]
++    return sorted(readers - {own}) if readers else []
++
++
++def _prefix_label_set(request: Request, end_token_idx: int) -> frozenset[str] | None:
++    """Every principal in the request's prefix label at the block ending at end_token_idx (its own key and its
++    readers), or None for a request without labels. Requests whose labels failed the check hold only their nonce."""
++    own = _prefix_label_key(request, end_token_idx)
++    if own is None:
++        return None
++    return frozenset(_prefix_label_aliases(request, end_token_idx)) | {own}
++
++
+ def generate_block_hash_extra_keys(
+     request: Request, start_token_idx: int, end_token_idx: int, start_mm_idx: int
+ ) -> tuple[tuple[Any, ...] | None, int]:
+@@ -666,7 +718,10 @@ def generate_block_hash_extra_keys(
+     )
+ 
+     extra_keys: list[Any] = (
+-        lora_extra_keys + mm_extra_keys + cache_salt_keys + prompt_embeds_keys
++        lora_extra_keys
++        + mm_extra_keys
++        + cache_salt_keys
++        + prompt_embeds_keys
+     )
+ 
+     if not extra_keys:
+@@ -989,8 +1044,11 @@ def get_request_block_hasher(
+                     start_token_idx + hash_block_size,
+                 )
+ 
++        # Labeled requests (C3): the chain runs over unlabeled block hashes; each block's key is that hash and the
++        # request's own key, and computed blocks are also cached under each reader's key (BlockPool).
++        tok_hashes = getattr(request, "_prefix_tok_hashes", None)
+         prev_block_hash_value = (
+-            request.block_hashes[-1] if request.block_hashes else None
++            tok_hashes[-1] if tok_hashes else request.block_hashes[-1] if request.block_hashes else None
+         )
+         new_block_hashes: list[BlockHash] = []
+         while True:
+@@ -1027,7 +1085,14 @@ def get_request_block_hasher(
+                 caching_hash_fn, prev_block_hash_value, block_tokens, extra_keys
+             )
+ 
+-            new_block_hashes.append(block_hash)
++            own = _prefix_label_key(request, end_token_idx)
++            if own is None:
++                new_block_hashes.append(block_hash)
++            else:
++                if getattr(request, "_prefix_tok_hashes", None) is None:
++                    request._prefix_tok_hashes = []
++                request._prefix_tok_hashes.append(block_hash)
++                new_block_hashes.append(reader_block_hash(block_hash, own))
+             start_token_idx += hash_block_size
+             prev_block_hash_value = block_hash
+ 
+diff --git a/vllm/v1/core/single_type_kv_cache_manager.py b/vllm/v1/core/single_type_kv_cache_manager.py
+index dd2ba5a..d2ecf01 100644
+--- a/vllm/v1/core/single_type_kv_cache_manager.py
++++ b/vllm/v1/core/single_type_kv_cache_manager.py
+@@ -146,6 +146,9 @@ class SingleTypeKVCacheManager(ABC):
+         # managers (full attention, mamba "align"); harmlessly empty elsewhere.
+         self._partial_hit_reqs: dict[str, tuple[int, KVCacheBlock]] = {}
+         self._pending_cow_copies: list[tuple[KVCacheBlock, KVCacheBlock]] = []
++        # C3 copy-on-up-hit: per request, the hit blocks to serve from private copies (block index, source).
++        self._uphit_reqs: dict[str, list[tuple[int, KVCacheBlock]]] = {}
++        self._pending_uphit_copies: list[tuple[KVCacheBlock, KVCacheBlock]] = []
+         # Boundary-state offload hand-off for external KV connectors. A mamba
+         # "align" block table is not append-only (interior states are
+         # nulled/freed and speculative blocks relocate in place), so a
+@@ -256,13 +259,21 @@ class SingleTypeKVCacheManager(ABC):
+         # If a computed block is an eviction candidate (in the free queue and
+         # ref_cnt == 0), it will be removed from the free queue when touched by
+         # the allocated request, so we must count it in the free-capacity check.
++        rest = new_computed_blocks[num_skipped_new_computed_blocks:]
++        # C3 copy-on-up-hit: one private copy per such hit block. Unless pinned, an up-hit source stays free (it is
++        # released before the requester allocates), so it does not count against free capacity, as on a miss.
++        start = num_req_blocks + num_skipped_new_computed_blocks
++        up = [self.block_pool.is_uphit(b, start + k) for k, b in enumerate(rest)]
+         num_evictable_blocks = self._get_num_evictable_blocks(
+-            new_computed_blocks[num_skipped_new_computed_blocks:]
++            rest if self.block_pool.uphit_pin_source else [b for b, u in zip(rest, up) if not u]
+         )
+-        if self._has_partial_local_hit(new_computed_blocks, num_local_computed_tokens):
++        partial = self._has_partial_local_hit(new_computed_blocks, num_local_computed_tokens)
++        if partial:
+             # Reserve the extra block that allocate_new_blocks pulls for the
+             # partial-hit CoW redirect.
+             num_new_blocks += 1
++        # The partial-hit block, if an up-hit, uses the CoW block reserved above.
++        num_new_blocks += sum(up[:-1] if partial and up and not self.block_pool.uphit_pin_source else up)
+         return num_new_blocks + num_evictable_blocks
+ 
+     def add_local_computed_blocks(
+@@ -323,6 +334,11 @@ class SingleTypeKVCacheManager(ABC):
+             block_idx = num_local_computed_tokens // self.block_size
+             self._partial_hit_reqs[request_id] = (block_idx, new_computed_blocks[-1])
+             self.num_cached_block[request_id] = block_idx
++        partial = self._partial_hit_reqs.get(request_id, (None,))[0]
++        ups = [(i, b) for i, b in enumerate(req_blocks) if i != partial and self.block_pool.is_uphit(b, i)]
++        if ups:  # C3 copy-on-up-hit: copied in allocate_new_blocks; cache_blocks() caches the copies
++            self._uphit_reqs[request_id] = ups
++            self.num_cached_block[request_id] = min(self.num_cached_block[request_id], ups[0][0])
+ 
+     def allocate_external_computed_blocks(
+         self,
+@@ -386,16 +402,52 @@ class SingleTypeKVCacheManager(ABC):
+ 
+         """
+         cow_blocks: list[KVCacheBlock] = []
+-        if request_id in self._partial_hit_reqs:
++        ups = self._uphit_reqs.pop(request_id, None)
++        free_early = not self.block_pool.uphit_pin_source
++        part = self._partial_hit_reqs.pop(request_id, None)
++        part_up = part is not None and free_early and self.block_pool.is_uphit(part[1], part[0])
++        items = (list(ups or []) + ([part] if part_up else [])) if free_early else []
++        if items:
++            # C3 copy-on-up-hit: release the sources' hit-refs before any pop, so this and every
++            # later allocation can evict them as on a miss.
++            self.block_pool.free_blocks([b for _, b in items])
++        if part is not None and not part_up:
+             # Partial hit: redirect the shared tail to a private CoW block.
+             # Replacing in place keeps the length-based allocation below
+             # correct; the extra block was reserved by
+             # get_num_blocks_to_allocate.
+-            block_idx, source_block = self._partial_hit_reqs.pop(request_id)
++            block_idx, source_block = part
+             cow_block = self.block_pool.get_new_blocks(1)[0]
+             self._apply_cow(request_id, block_idx, source_block, cow_block)
+             self.new_block_ids.append(cow_block.block_id)
+             cow_blocks.append(cow_block)
++        if items:
++            # A source that this request's own allocation evicts is used in place (its keys are gone, so it is cached
++            # anew as this request's block). The others are copied at the start of this step's execution; only the
++            # destination is retained, and the worker zeroes a source reallocated in the same step after the copies.
++            dsts = self.block_pool.get_new_blocks(len(items))
++            src_ids = {b.block_id for _, b in items}
++            taken = {b.block_id for b in dsts} & src_ids
++            rest = [b for b in dsts if b.block_id not in src_ids]
++            req_blocks = self.req_to_blocks[request_id]
++            for block_idx, source_block in items:
++                if source_block.block_id in taken:
++                    cow_block = source_block
++                else:
++                    cow_block = rest.pop()
++                    self.block_pool.move_reader_keys(source_block, block_idx, self.kv_cache_group_id)
++                    self._pending_uphit_copies.append((source_block, cow_block))
++                    cow_block.ref_cnt += 1
++                    self.new_block_ids.append(cow_block.block_id)
++                req_blocks[block_idx] = cow_block
++                cow_blocks.append(cow_block)
++        elif ups:
++            # copy_pinned: the source's hit-ref is released after the copy step.
++            for (block_idx, source_block), cow_block in zip(ups, self.block_pool.get_new_blocks(len(ups))):
++                self._apply_cow(request_id, block_idx, source_block, cow_block)
++                self.block_pool.move_reader_keys(source_block, block_idx, self.kv_cache_group_id)
++                self.new_block_ids.append(cow_block.block_id)
++                cow_blocks.append(cow_block)
+ 
+         req_blocks = self.req_to_blocks[request_id]
+         num_required_blocks = cdiv(num_tokens, self.block_size)
+@@ -428,6 +480,12 @@ class SingleTypeKVCacheManager(ABC):
+         self._pending_cow_copies = []
+         return pending_copies
+ 
++    def take_pending_uphit_copies(self) -> list[tuple[KVCacheBlock, KVCacheBlock]]:
++        """C3: drain copy-on-up-hit pairs, whose sources are not retained."""
++        pending_copies = self._pending_uphit_copies
++        self._pending_uphit_copies = []
++        return pending_copies
++
+     def take_pending_boundary_state_offloads(
+         self,
+     ) -> list[tuple[str, int, KVCacheBlock, int]]:
+@@ -586,6 +644,7 @@ class SingleTypeKVCacheManager(ABC):
+         req_blocks = self.req_to_blocks.pop(request_id, [])
+         self.num_cached_block.pop(request_id, None)
+         self._partial_hit_reqs.pop(request_id, None)
++        self._uphit_reqs.pop(request_id, None)
+         return trim_null_head(req_blocks)
+ 
+     def free(self, request_id: str) -> None:
+diff --git a/vllm/v1/worker/gpu/model_runner.py b/vllm/v1/worker/gpu/model_runner.py
+index df254fe..7beffc3 100644
+--- a/vllm/v1/worker/gpu/model_runner.py
++++ b/vllm/v1/worker/gpu/model_runner.py
+@@ -1290,18 +1290,28 @@ class GPUModelRunner(LoRAModelRunnerMixin):
+ 
+         # Zero GPU memory for freshly allocated cache blocks to prevent
+         # stale NaN/data from corrupting attention or SSM computation.
+-        if scheduler_output.new_block_ids_to_zero:
++        # C3 copy-on-up-hit: a copy source can be reallocated in the same step, so it is zeroed only after the
++        # copies have read it (a block that is also a copy destination is overwritten by its copy instead).
++        zero = scheduler_output.new_block_ids_to_zero or []
++        copies = scheduler_output.kv_cache_block_copies or []
++        srcs = {c.src_block_id for c in copies}
++        dsts = {c.dst_block_id for c in copies}
++        late = [b for b in zero if b in srcs and b not in dsts] if srcs else []
++        zero = [b for b in zero if b not in srcs] if srcs else zero
++        if zero:
+             assert self.kv_block_zeroer is not None
+-            self.kv_block_zeroer.zero_block_ids(scheduler_output.new_block_ids_to_zero)
++            self.kv_block_zeroer.zero_block_ids(zero)
+ 
+         # Apply copy-on-write block copies for partial prefix-cache hits, after
+         # zeroing new blocks and before the forward pass reads them.
+-        if scheduler_output.kv_cache_block_copies:
++        if copies:
+             copy_kv_cache_blocks_inplace(
+                 self.kv_caches,
+                 self.kv_cache_config.num_blocks,
+-                scheduler_output.kv_cache_block_copies,
++                copies,
+             )
++        if late:
++            self.kv_block_zeroer.zero_block_ids(late)
+ 
+     def gather_batch_req_state(
+         self, scheduler_output: SchedulerOutput, dummy_run: bool
+diff --git a/vllm/v1/worker/gpu_model_runner.py b/vllm/v1/worker/gpu_model_runner.py
+index ac3ff3b..28f180d 100644
+--- a/vllm/v1/worker/gpu_model_runner.py
++++ b/vllm/v1/worker/gpu_model_runner.py
+@@ -1202,14 +1202,27 @@ class GPUModelRunner(
+ 
+         # Zero GPU memory for freshly allocated cache blocks to prevent
+         # stale NaN/data from corrupting attention or SSM computation.
+-        if scheduler_output.new_block_ids_to_zero:
+-            self._zero_block_ids(scheduler_output.new_block_ids_to_zero)
+-        if scheduler_output.kv_cache_block_copies:
++        # C3 copy-on-up-hit: a copy source can be reallocated in the same step, so it is zeroed only after the
++        # copies have read it (a block that is also a copy destination is overwritten by its copy instead).
++        zero = scheduler_output.new_block_ids_to_zero or []
++        copies = scheduler_output.kv_cache_block_copies or []
++        srcs = {c.src_block_id for c in copies}
++        dsts = {c.dst_block_id for c in copies}
++        if zero and srcs:
++            late = [b for b in zero if b in srcs and b not in dsts]
++            zero = [b for b in zero if b not in srcs]
++        else:
++            late = []
++        if zero:
++            self._zero_block_ids(zero)
++        if copies:
+             copy_kv_cache_blocks_inplace(
+                 self.kv_caches,
+                 self.kv_cache_config.num_blocks,
+-                scheduler_output.kv_cache_block_copies,
++                copies,
+             )
++        if late:
++            self._zero_block_ids(late)
+ 
+         # Free the cached encoder outputs.
+         self._process_encoder_cache_scheduler_output(scheduler_output)

@@ -1,0 +1,14 @@
+exp: e23_timing_long
+url: http://localhost:8002
+gpu: '2'
+lengths:
+- 4096
+- 7936
+tail_lengths:
+- 2048
+- 4096
+reps: 300
+warmup: 20
+seed: 23
+prewarm_client: true
+bg_qps: 0

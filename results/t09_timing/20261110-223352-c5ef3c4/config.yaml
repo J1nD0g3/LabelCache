@@ -1,0 +1,8 @@
+exp: t09_timing
+url: http://localhost:8001
+gpu: '5'
+lengths:
+- 2048
+reps: 300
+warmup: 20
+seed: 1

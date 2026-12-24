@@ -1,0 +1,13 @@
+# The s6 matrix had Movies and Products only at 2 roles (4 and 8 exceed their 3 roles);
+# this adds them at their base 3 roles, same axes otherwise. Results go to s6_fair_layouts and are pooled with s6.
+exp: s6_fair_layouts
+base_gen: {rows_per_query: 20, queries_per_user: 4, seed: 0}
+n_users: [4, 16, 64]
+n_roles: [3]
+overlap: [0.2, 0.5, 0.8]
+load: [0.5, 1.0, 2.0]
+layouts: [original, ggr, label_nopad]
+policies: [no_defense, isolation, role_salt, label_key, oracle_block, label_alias, label_alias_up]
+workloads:
+  - {name: liu_movies, max_roles: 3}
+  - {name: liu_products, max_roles: 3}

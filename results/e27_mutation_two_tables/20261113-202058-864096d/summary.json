@@ -1,0 +1,76 @@
+{
+  "results": {
+    "none": {
+      "checked": 420,
+      "failing_cases": 0,
+      "examples": []
+    },
+    "where_flow": {
+      "checked": 420,
+      "failing_cases": 4,
+      "examples": [
+        "SELECT LLM('Summarize the group.', s.e, COUNT(*)) FROM t JOIN s ON t._rid = s.tid WHERE s.f <= 1 GROUP BY s.e",
+        "SELECT LLM('Summarize the group.', s.f, COUNT(*)) FROM t JOIN s ON t._rid = s.tid WHERE t.a = 'z' GROUP BY s.f",
+        "SELECT LLM('Summarize the row.', s.e, t.a, t.c) FROM t JOIN s ON t._rid = s.tid WHERE t.c <= 2"
+      ]
+    },
+    "on_flow": {
+      "checked": 420,
+      "failing_cases": 9,
+      "examples": [
+        "SELECT LLM('Summarize the group.', s.e, COUNT(*)) FROM t JOIN s ON t.c = s.f GROUP BY s.e",
+        "SELECT LLM('Summarize the group.', t.a, COUNT(*)) FROM s JOIN t ON t._rid = s.tid AND t.c <= 2 WHERE t.a = 'y' GROUP BY t.a",
+        "SELECT LLM('Summarize the group.', t.a, COUNT(*)) FROM t JOIN s ON t._rid = s.tid AND t.a = 'y' WHERE t.a = 'y' GROUP BY t.a"
+      ]
+    },
+    "group_flow": {
+      "checked": 420,
+      "failing_cases": 0,
+      "examples": []
+    },
+    "rls_flow": {
+      "checked": 420,
+      "failing_cases": 8,
+      "examples": [
+        "SELECT LLM('Summarize the row.', CAST(CASE WHEN t.d = FALSE THEN 'x' ELSE '1' END AS INTEGER) AS err_d, s.tid) FROM t JOIN s ON t._rid = s.tid AND s.tid <= 3 WHERE s.tid <= 2",
+        "SELECT LLM('Summarize the row.', t.c, t.d) FROM s JOIN t ON t.c = s.f",
+        "SELECT LLM('Summarize the row.', CASE WHEN s.e = 'n' THEN 'match' ELSE 'other' END AS case_e) FROM t JOIN s ON t._rid = s.tid WHERE NOT t.d"
+      ]
+    },
+    "row_label": {
+      "checked": 420,
+      "failing_cases": 0,
+      "examples": []
+    },
+    "scope": {
+      "checked": 420,
+      "failing_cases": 40,
+      "examples": [
+        "SELECT LLM('Summarize the group.', t.a, COUNT(*)) FROM s JOIN t ON t._rid = s.tid WHERE t.a = 'z' GROUP BY t.a",
+        "SELECT LLM('Summarize the row.', s.f, s.tid) FROM s JOIN t ON t._rid = s.tid AND s.f <= 1 WHERE s.f <= 3",
+        "SELECT LLM('Summarize the row.', s.e, s.tid, t.c) FROM t JOIN s ON t._rid = s.tid WHERE s.tid <= 2"
+      ]
+    },
+    "agg_scope": {
+      "checked": 420,
+      "failing_cases": 0,
+      "examples": []
+    },
+    "template_flow": {
+      "checked": 420,
+      "failing_cases": 60,
+      "examples": [
+        "SELECT LLM('Summarize the group.', s.tid, AVG(t.c)) FROM t JOIN s ON t._rid = s.tid WHERE t.c <= 2 GROUP BY s.tid",
+        "SELECT LLM('Summarize the group.', t.a, COUNT(*)) FROM s JOIN t ON t._rid = s.tid WHERE t.a = 'z' GROUP BY t.a",
+        "SELECT LLM('Summarize the row.', CASE WHEN s.e = 'm' THEN 'match' ELSE 'other' END AS case_e) FROM s JOIN t ON t._rid = s.tid WHERE t.a = 'z'"
+      ]
+    },
+    "error_flow": {
+      "checked": 420,
+      "failing_cases": 0,
+      "examples": []
+    },
+    "killed": 5,
+    "mutants": 9
+  }
+}

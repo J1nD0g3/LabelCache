@@ -1,0 +1,13 @@
+exp: t09_hitpath
+url: http://localhost:8000
+gpu: '0'
+lengths:
+- 1024
+- 2048
+reps: 200
+warmup: 20
+seed: 0
+labeled: true
+c3: final
+uphit: copy
+patch: r16

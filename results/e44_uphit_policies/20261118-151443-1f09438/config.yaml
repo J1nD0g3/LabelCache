@@ -1,0 +1,18 @@
+exp: e44_uphit_policies
+policies: 200
+base_gen:
+  n_users: 16
+  overlap: 0.5
+  rows_per_query: 20
+  queries_per_user: 4
+role_layouts:
+- original
+- ggr
+- label_nopad
+workloads:
+- hospital
+- liu_movies
+- liu_products
+alias_variants:
+- label_alias_copy
+- label_alias_recompute

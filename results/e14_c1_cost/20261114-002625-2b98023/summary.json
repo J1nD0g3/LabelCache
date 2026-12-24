@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "db": "hospital",
+      "rows": 20,
+      "prompts": 20,
+      "ms_per_query": 9.613941889256239,
+      "us_per_prompt": 480.69709446281195
+    },
+    {
+      "db": "hospital",
+      "rows": 200,
+      "prompts": 200,
+      "ms_per_query": 52.70385788753629,
+      "us_per_prompt": 263.51928943768144
+    },
+    {
+      "db": "hospital",
+      "rows": 1000,
+      "prompts": 1000,
+      "ms_per_query": 270.2127289958298,
+      "us_per_prompt": 270.2127289958298
+    },
+    {
+      "db": "hr",
+      "rows": 20,
+      "prompts": 1,
+      "ms_per_query": 5.3166470024734735,
+      "us_per_prompt": 5316.647002473474
+    },
+    {
+      "db": "hr",
+      "rows": 200,
+      "prompts": 14,
+      "ms_per_query": 17.96546601690352,
+      "us_per_prompt": 1283.2475726359658
+    },
+    {
+      "db": "hr",
+      "rows": 400,
+      "prompts": 34,
+      "ms_per_query": 30.851534800603986,
+      "us_per_prompt": 907.3980823707054
+    }
+  ]
+}

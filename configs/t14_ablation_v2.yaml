@@ -1,0 +1,13 @@
+# The ablation on the final C3: reader keys with up labels and the label-scoped refresh (label_alias).
+exp: t14_ablation
+policy: label_alias
+load: 1.0  # the base setting: KV memory = working set of the original layout (was 2,379 blocks)
+workloads:
+  - name: hospital
+    gen: {n_users: 16, n_roles: 4, overlap: 0.5, rows_per_query: 20, queries_per_user: 4, seed: 0, activity: up}
+  - name: hr
+    gen: {n_users: 16, n_roles: 4, overlap: 0.5, rows_per_query: 20, queries_per_user: 4, seed: 0, activity: up}
+  - name: liu_movies
+    gen: {n_users: 16, n_roles: 3, overlap: 0.5, rows_per_query: 20, queries_per_user: 4, seed: 0, activity: up}
+  - name: liu_products
+    gen: {n_users: 16, n_roles: 3, overlap: 0.5, rows_per_query: 20, queries_per_user: 4, seed: 0, activity: up}

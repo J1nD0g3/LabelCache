@@ -1,0 +1,31 @@
+{
+  "results": [
+    {
+      "policy": "ours",
+      "server_refresh": "copy",
+      "slack": 60,
+      "capacity_blocks": 1200,
+      "n_pos": 13,
+      "n_neg": 87,
+      "overlap_frac": 1.0,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "tpr_time": 0.0,
+      "fpr_time": 0.0
+    },
+    {
+      "policy": "ours",
+      "server_refresh": "copy",
+      "slack": 120,
+      "capacity_blocks": 1200,
+      "n_pos": 6,
+      "n_neg": 94,
+      "overlap_frac": 1.0,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "tpr_time": 0.0,
+      "fpr_time": 0.0
+    }
+  ],
+  "done": true
+}

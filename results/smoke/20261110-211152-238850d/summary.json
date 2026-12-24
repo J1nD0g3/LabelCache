@@ -1,0 +1,35 @@
+{
+  "steps": {
+    "first": {
+      "prompt_tokens": 2048,
+      "cached_tokens": 0,
+      "ttft_client_ms": 456.4367600250989,
+      "ttft_server_ms": 438.59795795287937,
+      "e2e_ms": 457.4805599404499
+    },
+    "second": {
+      "prompt_tokens": 2048,
+      "cached_tokens": 2032,
+      "ttft_client_ms": 44.825178920291364,
+      "ttft_server_ms": 30.828692950308323,
+      "e2e_ms": 45.79034191556275
+    },
+    "after_reset": {
+      "prompt_tokens": 2048,
+      "cached_tokens": 0,
+      "ttft_client_ms": 458.90805206727237,
+      "ttft_server_ms": 444.5651409914717,
+      "e2e_ms": 459.955238038674
+    }
+  },
+  "checks": {
+    "server_responds": true,
+    "second_hit": true,
+    "second_faster": true,
+    "reset_clears": true,
+    "cached_is_block_multiple": true,
+    "num_gpu_blocks_found": true
+  },
+  "all_passed": true,
+  "num_gpu_blocks": 2380
+}

@@ -1,0 +1,13 @@
+exp: e18_capacity_vllm
+url: http://localhost:8002
+gpu: '6'
+capacity_blocks: 1200
+blocks: 16
+trials: 3
+victim_prompts:
+- 0
+- 1
+- 2
+- 5
+- 10
+- 20

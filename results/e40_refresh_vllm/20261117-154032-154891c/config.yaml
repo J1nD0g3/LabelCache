@@ -1,0 +1,10 @@
+exp: e40_refresh_vllm
+url: http://localhost:8001
+gpu: '1'
+server_refresh: all
+capacity_blocks: 1200
+policies:
+- ours
+slacks:
+- 150
+trials: 100

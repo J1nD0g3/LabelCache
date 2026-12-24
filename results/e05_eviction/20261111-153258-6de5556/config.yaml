@@ -1,0 +1,59 @@
+exp: e05_eviction
+channel:
+  workload: hospital
+  gen:
+    n_users: 16
+    n_roles: 4
+    overlap: 0.5
+    rows_per_query: 20
+    queries_per_user: 4
+    seed: 0
+    layout: label_nopad
+  victim_role: Doctor
+  capacity_blocks: 2380
+  rows:
+  - 0
+  - 5
+  - 10
+  - 20
+  - 40
+  - 80
+  seeds: 5
+reuse:
+  load:
+  - 0.5
+  - 1.0
+  - 2.0
+  workloads:
+  - name: hospital
+    gen:
+      n_users: 16
+      n_roles: 4
+      overlap: 0.5
+      rows_per_query: 20
+      queries_per_user: 4
+      seed: 0
+  - name: hr
+    gen:
+      n_users: 16
+      n_roles: 4
+      overlap: 0.5
+      rows_per_query: 20
+      queries_per_user: 4
+      seed: 0
+  - name: liu_movies
+    gen:
+      n_users: 16
+      n_roles: 3
+      overlap: 0.5
+      rows_per_query: 20
+      queries_per_user: 4
+      seed: 0
+  - name: liu_products
+    gen:
+      n_users: 16
+      n_roles: 3
+      overlap: 0.5
+      rows_per_query: 20
+      queries_per_user: 4
+      seed: 0

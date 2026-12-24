@@ -1,0 +1,87 @@
+{
+  "hospital": {
+    "requests": 1280,
+    "same_text": 1280,
+    "same_labels": 1280,
+    "users": 16,
+    "roles": {
+      "Billing": 320,
+      "Doctor": 320,
+      "Receptionist": 320,
+      "Nurse": 320
+    },
+    "templates": {
+      "billing_review": 460,
+      "summary": 300,
+      "reminder": 300,
+      "chronic_filter": 140,
+      "reminder_flagged": 80
+    },
+    "mean_tokens": 85.60859375,
+    "max_tokens": 215,
+    "total_tokens": 109579,
+    "trace": "data/traces/c1_hospital_n_roles4_n_users16_overlap0.5_queries_per_user4_rows_per_query20_seed0.jsonl"
+  },
+  "hr": {
+    "requests": 1280,
+    "same_text": 1280,
+    "same_labels": 1280,
+    "users": 16,
+    "roles": {
+      "Employee": 320,
+      "HR": 320,
+      "Manager_Audit": 320,
+      "Manager_Accounting": 320
+    },
+    "templates": {
+      "directory": 560,
+      "exit_interview": 80,
+      "summary": 560,
+      "comp_check": 80
+    },
+    "mean_tokens": 78.49453125,
+    "max_tokens": 98,
+    "total_tokens": 100473,
+    "trace": "data/traces/c1_hr_n_roles4_n_users16_overlap0.5_queries_per_user4_rows_per_query20_seed0.jsonl"
+  },
+  "liu_movies": {
+    "requests": 1280,
+    "same_text": 1280,
+    "same_labels": 1280,
+    "users": 16,
+    "roles": {
+      "Analyst": 480,
+      "Public": 400,
+      "Marketing": 400
+    },
+    "templates": {
+      "t2_projection": 440,
+      "t4_aggregation": 400,
+      "t1_filter": 440
+    },
+    "mean_tokens": 192.83515625,
+    "max_tokens": 263,
+    "total_tokens": 246829,
+    "trace": "data/traces/c1_liu_movies_n_roles3_n_users16_overlap0.5_queries_per_user4_rows_per_query20_seed0.jsonl"
+  },
+  "liu_products": {
+    "requests": 1280,
+    "same_text": 1280,
+    "same_labels": 1280,
+    "users": 16,
+    "roles": {
+      "Analyst": 480,
+      "Public": 400,
+      "Moderator": 400
+    },
+    "templates": {
+      "t2_projection": 440,
+      "t4_aggregation": 400,
+      "t1_filter": 440
+    },
+    "mean_tokens": 264.20546875,
+    "max_tokens": 603,
+    "total_tokens": 338183,
+    "trace": "data/traces/c1_liu_products_n_roles3_n_users16_overlap0.5_queries_per_user4_rows_per_query20_seed0.jsonl"
+  }
+}

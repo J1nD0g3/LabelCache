@@ -1,0 +1,3 @@
+exp: e10_c1_fuzz
+cases: 300
+perturbations: 6

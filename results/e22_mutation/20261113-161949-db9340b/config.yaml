@@ -1,0 +1,13 @@
+exp: e22_mutation
+cases: 500
+perturbations: 6
+workers: 24
+mutants:
+- where_flow
+- on_flow
+- group_flow
+- rls_flow
+- row_label
+- scope
+- agg_scope
+- template_flow

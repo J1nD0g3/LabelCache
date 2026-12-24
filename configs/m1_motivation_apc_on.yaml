@@ -1,0 +1,19 @@
+# Motivation: one LLM-in-SQL query per template over 200 rows, executed alone; prefix caching on.
+exp: m1_motivation
+url: http://localhost:8000
+gpu: "4"
+server_tag: apc_on
+mode: single
+concurrency: 64
+max_tokens: 16
+repeats: 2
+warmup: 20
+base_gen: {n_users: 1, n_roles: 1, overlap: 0.0, rows_per_query: 200, queries_per_user: 3, seed: 0}
+policies: [[no_defense, original], [no_defense, ggr]]
+workloads:
+  - name: hospital
+    settings: [{context_tokens: 0}, {context_tokens: 512}, {context_tokens: 2048}]
+  - name: liu_movies
+    settings: [{context_tokens: 0}, {context_tokens: 512}, {context_tokens: 2048}]
+  - name: liu_products
+    settings: [{context_tokens: 0}, {context_tokens: 512}, {context_tokens: 2048}]

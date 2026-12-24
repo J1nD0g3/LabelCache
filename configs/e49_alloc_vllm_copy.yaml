@@ -1,0 +1,12 @@
+# The allocation channel with the flood before a one-row ad-hoc query, on a
+# 1,200-block server with VLLM_PREFIX_UPHIT=copy (copy_pinned: sources held through the requester's allocation, as in
+# copy: sources released first). Slack: never-used blocks left ahead of the target's 4 blocks.
+exp: e49_alloc_vllm
+url: http://localhost:8006
+gpu: "6"
+server_uphit: copy
+capacity_blocks: 1200
+policies: [ours, role_salt, no_defense]
+slacks: [0, 1, 2, 3, 4, 5, 6, 8]
+trials: 40
+patch: r16

@@ -1,0 +1,18 @@
+exp: e47_timing_cold_same
+url: http://localhost:8006
+gpu: '6'
+lengths:
+- 1024
+- 2048
+readers: 21
+kinds:
+- cold
+- denied
+- cold_same
+- cold_reset
+reps: 500
+warmup: 20
+seed: 171
+prewarm_client: true
+c3: final
+uphit: copy

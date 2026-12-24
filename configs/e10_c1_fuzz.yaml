@@ -1,0 +1,6 @@
+# Queries also include self-joins with ON filters, aliases, and CASE / concat expressions.
+exp: e10_c1_fuzz
+# Random policies (row predicates may read hidden columns), random fragment queries, random hidden data and rows.
+cases: 500
+perturbations: 6
+workers: 8

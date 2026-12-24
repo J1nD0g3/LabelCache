@@ -1,0 +1,42 @@
+exp: e25_e2e
+url: http://localhost:8001
+gpu: '1'
+seed: 0
+warmup: 20
+concurrency: 256
+rates:
+- 0.1
+- 0.2
+- 0.3
+- 0.4
+repeats: 2
+policies:
+- no_defense
+- isolation
+- role_salt
+- ours
+max_tokens:
+  default: 16
+  summary: 64
+  chronic_filter: 2
+  reminder: 48
+  reminder_flagged: 48
+  billing_review: 32
+  t1_filter: 2
+  t2_projection: 32
+  t4_aggregation: 2
+  exit_interview: 64
+  directory: 16
+  comp_check: 2
+base_gen:
+  n_users: 16
+  overlap: 0.5
+  rows_per_query: 100
+  queries_per_user: 2
+  seed: 0
+workloads:
+- name: liu_products
+  gen:
+    n_roles: 3
+  settings:
+  - context_tokens: 0

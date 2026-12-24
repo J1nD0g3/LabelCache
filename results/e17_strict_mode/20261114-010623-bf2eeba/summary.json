@@ -1,0 +1,104 @@
+{
+  "results": [
+    {
+      "workload": "hospital",
+      "seed": 0,
+      "capacity_blocks": 1294,
+      "no_defense": 0.7448142436050703,
+      "isolation": 0.5906241159346225,
+      "role_salt": 0.716195621423813,
+      "label_key": 0.7437921499557397,
+      "label_key_strict": 0.716195621423813
+    },
+    {
+      "workload": "hospital",
+      "seed": 1,
+      "capacity_blocks": 1304,
+      "no_defense": 0.743937480554183,
+      "isolation": 0.5966434231958857,
+      "role_salt": 0.7161185233990374,
+      "label_key": 0.7427661560423873,
+      "label_key_strict": 0.7161185233990374
+    },
+    {
+      "workload": "hospital",
+      "seed": 2,
+      "capacity_blocks": 1290,
+      "no_defense": 0.7468929537198059,
+      "isolation": 0.5959701723557101,
+      "role_salt": 0.7181943167229653,
+      "label_key": 0.7454361701159053,
+      "label_key_strict": 0.7181943167229653
+    },
+    {
+      "workload": "hospital",
+      "seed": 3,
+      "capacity_blocks": 1294,
+      "no_defense": 0.7421112101196983,
+      "isolation": 0.5935125899115353,
+      "role_salt": 0.7166833552275003,
+      "label_key": 0.7407883737380233,
+      "label_key_strict": 0.7166833552275003
+    },
+    {
+      "workload": "hospital",
+      "seed": 4,
+      "capacity_blocks": 1293,
+      "no_defense": 0.7434482885231456,
+      "isolation": 0.5995171698442276,
+      "role_salt": 0.7155432757180492,
+      "label_key": 0.7422733406155626,
+      "label_key_strict": 0.7155432757180492
+    },
+    {
+      "workload": "hr",
+      "seed": 0,
+      "capacity_blocks": 437,
+      "no_defense": 0.8110437630010052,
+      "isolation": 0.6295024533954395,
+      "role_salt": 0.7998964896041723,
+      "label_key": 0.8056293730654006,
+      "label_key_strict": 0.7998964896041723
+    },
+    {
+      "workload": "hr",
+      "seed": 1,
+      "capacity_blocks": 421,
+      "no_defense": 0.8117759085859387,
+      "isolation": 0.6306935407078241,
+      "role_salt": 0.7978098714489763,
+      "label_key": 0.8039993651801302,
+      "label_key_strict": 0.7978098714489763
+    },
+    {
+      "workload": "hr",
+      "seed": 2,
+      "capacity_blocks": 435,
+      "no_defense": 0.8105492234157782,
+      "isolation": 0.6420160384764441,
+      "role_salt": 0.7951268470581221,
+      "label_key": 0.8035535063050888,
+      "label_key_strict": 0.7951268470581221
+    },
+    {
+      "workload": "hr",
+      "seed": 3,
+      "capacity_blocks": 436,
+      "no_defense": 0.8112366703803915,
+      "isolation": 0.6422091357631705,
+      "role_salt": 0.7980264204997612,
+      "label_key": 0.8045519656215184,
+      "label_key_strict": 0.7980264204997612
+    },
+    {
+      "workload": "hr",
+      "seed": 4,
+      "capacity_blocks": 429,
+      "no_defense": 0.812307202420045,
+      "isolation": 0.6626465261607658,
+      "role_salt": 0.8008438314725257,
+      "label_key": 0.8068939439170498,
+      "label_key_strict": 0.8008438314725257
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+exp: e50_uphit_outputs
+url: http://localhost:8006
+gpu: '6'
+server_uphit: hold
+max_tokens: 32
+patch: r16
+workloads:
+- name: hospital
+  take: 1280
+  gen:
+    n_users: 16
+    n_roles: 4
+    overlap: 0.5
+    rows_per_query: 20
+    queries_per_user: 4
+    seed: 0
+    layout: label_nopad
+    activity: up
+labeled: true
+reset_each: false
+policy: ours_alias

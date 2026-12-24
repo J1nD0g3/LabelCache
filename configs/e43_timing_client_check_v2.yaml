@@ -1,0 +1,15 @@
+# E43 again with the 21-reader labels of the run that gave the largest single-observation gap
+# (configs/e34_timing_v2_r21_final.yaml) and 1,000 trials at 2k, so a shift of the size seen with a shared client
+# (KS D about 0.1) would be detected; the first request of each trial on its own connection.
+exp: e43_timing_client_check
+url: http://localhost:8002
+gpu: "2"
+lengths: [2048]
+readers: 21
+reps: 1000
+warmup: 20
+seed: 143
+prewarm_client: true
+fresh_client: true
+c3: final
+uphit: copy

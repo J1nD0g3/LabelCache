@@ -1,0 +1,9 @@
+# Rerun on the final C3 (reader keys, label-scoped refresh), for the paper's timing claims.
+exp: e18_capacity_vllm
+url: http://localhost:8002
+gpu: "2"
+capacity_blocks: 1200
+blocks: 16
+trials: 3
+victim_prompts: [0, 1, 2, 5, 10, 20]
+c3: final

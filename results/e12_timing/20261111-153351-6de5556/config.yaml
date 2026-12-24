@@ -1,0 +1,11 @@
+exp: e12_timing
+url: http://localhost:8000
+gpu: '4'
+lengths:
+- 1024
+- 2048
+reps: 1000
+warmup: 20
+seed: 10
+prewarm_client: true
+bg_qps: 0

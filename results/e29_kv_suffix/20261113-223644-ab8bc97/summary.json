@@ -1,0 +1,219 @@
+{
+  "trials": 30,
+  "same_logprobs": 0,
+  "same_text": 28,
+  "all_hit": 30,
+  "cold_same_logprobs": 0,
+  "results": [
+    {
+      "trial": 0,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 1,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 2,
+      "same_logprobs": false,
+      "same_text": false,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 3,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 4,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 5,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 6,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 7,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 8,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 9,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 10,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 11,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 12,
+      "same_logprobs": false,
+      "same_text": false,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 13,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 14,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 15,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 16,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 17,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 18,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 19,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 20,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 21,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 22,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 23,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 24,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 25,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 26,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 27,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 28,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    },
+    {
+      "trial": 29,
+      "same_logprobs": false,
+      "same_text": true,
+      "all_hit": true,
+      "cold_same_logprobs": false
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Stopped at 20:51 on 2026-11-18. Complete (rate, repeat) groups are reused by the resumed run on GPU 0 (config resume_from); the unfinished group is rerun there.

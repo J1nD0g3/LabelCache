@@ -1,0 +1,4952 @@
+{
+  "cases": 500,
+  "checked": 420,
+  "skipped": 80,
+  "nonempty": 250,
+  "premise_failures": 0,
+  "fallback_cases": 0,
+  "c1_violating_cases": 0,
+  "columns_only_violating_cases": 295,
+  "results": [
+    {
+      "seed": 0,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.f = 2 THEN 'x' ELSE '1' END AS INTEGER) AS err_f) FROM t JOIN s ON t.c = s.f",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 1,
+      "sql": "SELECT LLM('Summarize the row.', s.e, s.f) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 4,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 2,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.tid = 5 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid) FROM t JOIN s ON t._rid = s.tid AND s.e = 'n' WHERE s.f <= 3",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 3,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 4,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, AVG(t.c)) FROM t JOIN s ON t._rid = s.tid WHERE t.c <= 2 GROUP BY s.tid",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 10
+    },
+    {
+      "seed": 5,
+      "sql": "SELECT LLM('Summarize the group.', t.c, AVG(t.c)) FROM s JOIN t ON t.c = s.f AND t.a = 'x' GROUP BY t.c",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 6,
+      "sql": "SELECT LLM('Summarize the row.', t.d, s.e AS v_e, t.c AS v_c) FROM s JOIN t ON t._rid = s.tid WHERE t.a = 'z'",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 7,
+      "sql": "SELECT LLM('Summarize the group.', t.a, COUNT(*)) FROM t JOIN s ON t.c = s.f GROUP BY t.a",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 8,
+      "sql": "SELECT LLM('Summarize the group.', t.a, COUNT(*)) FROM s JOIN t ON t._rid = s.tid WHERE t.a = 'z' GROUP BY t.a",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 9,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 10,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, t.d) FROM t JOIN s ON t._rid = s.tid AND NOT t.d",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 11,
+      "sql": "SELECT LLM('Summarize the row.', t.c, CAST(CASE WHEN s.f = 3 THEN 'x' ELSE '1' END AS INTEGER) AS err_f) FROM s JOIN t ON t._rid = s.tid AND s.e = 'm' WHERE t.c <= 4",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 12,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN s.e = 'm' THEN 'match' ELSE 'other' END AS case_e) FROM s JOIN t ON t._rid = s.tid WHERE t.a = 'z'",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 13,
+      "sql": "SELECT LLM('Summarize the row.', s.tid AS v_tid, t.d) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 14,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, AVG(t.c)) FROM t JOIN s ON t._rid = s.tid AND t.c <= 1 WHERE t.c <= 3 GROUP BY s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 9
+    },
+    {
+      "seed": 15,
+      "sql": "SELECT LLM('Summarize the row.', s.e, CASE WHEN t.d = FALSE THEN 'match' ELSE 'other' END AS case_d) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 16,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN s.f = 2 THEN 'match' ELSE 'other' END AS case_f, t.c) FROM s JOIN t ON t._rid = s.tid WHERE s.e = 'm'",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 17,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, CAST(CASE WHEN t.a = 'z' THEN 'x' ELSE '1' END AS INTEGER) AS err_a) FROM s JOIN t ON t._rid = s.tid WHERE t.a = 'z'",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 18,
+      "sql": "SELECT LLM('Summarize the row.', s.f, s.tid) FROM s JOIN t ON t._rid = s.tid AND s.f <= 1 WHERE s.f <= 3",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 8
+    },
+    {
+      "seed": 19,
+      "sql": "SELECT LLM('Summarize the group.', t.c, COUNT(*)) FROM t JOIN s ON t.c = s.f GROUP BY t.c",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 20,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 21,
+      "sql": "SELECT LLM('Summarize the row.', t.d) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 7,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 22,
+      "sql": "SELECT LLM('Summarize the row.', t.c AS v_c, s.f, t.d) FROM s JOIN t ON t.c = s.f AND s.f <= 2",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 23,
+      "sql": "SELECT LLM('Summarize the group.', t.c, COUNT(*)) FROM s JOIN t ON t.c = s.f AND t.c <= 3 WHERE t.a = 'y' GROUP BY t.c",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 24,
+      "sql": "SELECT LLM('Summarize the row.', t.a AS v_a, t.d AS v_d) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 4,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 25,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.e = 'n' THEN 'x' ELSE '1' END AS INTEGER) AS err_e) FROM t JOIN s ON t._rid = s.tid WHERE s.e = 'm'",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 26,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.tid = 6 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid, t.d, t.c AS v_c) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 27,
+      "sql": "SELECT LLM('Summarize the row.', t.a, s.e AS v_e, s.tid) FROM s JOIN t ON t._rid = s.tid WHERE t.a = 'y'",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 28,
+      "sql": "SELECT LLM('Summarize the row.', s.tid) FROM s JOIN t ON t._rid = s.tid WHERE NOT t.d",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 29,
+      "sql": "SELECT LLM('Summarize the row.', t.c, s.e) FROM s JOIN t ON t._rid = s.tid WHERE s.tid <= 1",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 30,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 31,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN t.a = 'y' THEN 'x' ELSE '1' END AS INTEGER) AS err_a, s.tid) FROM t JOIN s ON t._rid = s.tid AND t.c <= 3 WHERE t.c <= 2",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 32,
+      "sql": "SELECT LLM('Summarize the group.', s.e, COUNT(*)) FROM t JOIN s ON t._rid = s.tid AND NOT t.d WHERE NOT t.d GROUP BY s.e",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 33,
+      "sql": "SELECT LLM('Summarize the group.', s.f, COUNT(*)) FROM t JOIN s ON t.c = s.f WHERE t.c <= 3 GROUP BY s.f",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 34,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, AVG(t.c)) FROM s JOIN t ON t._rid = s.tid WHERE t.d GROUP BY s.tid",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 8
+    },
+    {
+      "seed": 35,
+      "sql": "SELECT LLM('Summarize the row.', t.d) FROM t JOIN s ON t.c = s.f AND t.d WHERE t.a = 'y'",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 36,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN t.c = 4 THEN 'match' ELSE 'other' END AS case_c, t.a, CAST(CASE WHEN t.d = FALSE THEN 'x' ELSE '1' END AS INTEGER) AS err_d) FROM s JOIN t ON t._rid = s.tid WHERE s.tid <= 5",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 37,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 38,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 39,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 40,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 41,
+      "sql": "SELECT LLM('Summarize the group.', s.e, COUNT(*)) FROM t JOIN s ON t.c = s.f GROUP BY s.e",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 42,
+      "sql": "SELECT LLM('Summarize the row.', t.d, CASE WHEN t.a = 'y' THEN 'match' ELSE 'other' END AS case_a, t.c) FROM t JOIN s ON t.c = s.f WHERE t.a = 'y'",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 43,
+      "sql": "SELECT LLM('Summarize the row.', s.e, t.c) FROM t JOIN s ON t._rid = s.tid AND t.c <= 4 WHERE t.c <= 1",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 9
+    },
+    {
+      "seed": 44,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 45,
+      "sql": "SELECT LLM('Summarize the row.', s.f, s.tid, t.c) FROM t JOIN s ON t._rid = s.tid AND s.f <= 1 WHERE s.f <= 2",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 46,
+      "sql": "SELECT LLM('Summarize the row.', t.c, CAST(CASE WHEN s.tid = 5 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid) FROM s JOIN t ON t._rid = s.tid WHERE s.e = 'n'",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 47,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN t.a = 'y' THEN 'match' ELSE 'other' END AS case_a, t.c) FROM t JOIN s ON t._rid = s.tid WHERE s.e = 'n'",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 48,
+      "sql": "SELECT LLM('Summarize the group.', s.f, COUNT(*)) FROM t JOIN s ON t._rid = s.tid WHERE s.f <= 3 GROUP BY s.f",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 49,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.tid = 1 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid, t.c, s.e) FROM t JOIN s ON t._rid = s.tid WHERE s.tid <= 0",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 50,
+      "sql": "SELECT LLM('Summarize the group.', s.e, COUNT(*)) FROM s JOIN t ON t._rid = s.tid WHERE t.c <= 3 GROUP BY s.e",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 51,
+      "sql": "SELECT LLM('Summarize the row.', t.d) FROM t JOIN s ON t._rid = s.tid AND s.tid <= 5",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 52,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, s.e, t.c) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 9,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 53,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN t.a = 'z' THEN 'x' ELSE '1' END AS INTEGER) AS err_a) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 54,
+      "sql": "SELECT LLM('Summarize the group.', s.e, COUNT(*)) FROM s JOIN t ON t._rid = s.tid AND t.d GROUP BY s.e",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 55,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 56,
+      "sql": "SELECT LLM('Summarize the row.', t.c, t.d AS v_d) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 4,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 57,
+      "sql": "SELECT LLM('Summarize the row.', s.f, t.c) FROM t JOIN s ON t._rid = s.tid AND t.c <= 2",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 58,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 59,
+      "sql": "SELECT LLM('Summarize the group.', t.a, AVG(t.c)) FROM s JOIN t ON t.c = s.f AND t.a = 'y' GROUP BY t.a",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 60,
+      "sql": "SELECT LLM('Summarize the group.', s.f, COUNT(*)) FROM s JOIN t ON t._rid = s.tid AND t.c <= 3 WHERE t.a = 'x' GROUP BY s.f",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 61,
+      "sql": "SELECT LLM('Summarize the row.', s.e, s.tid, t.c) FROM t JOIN s ON t._rid = s.tid WHERE s.tid <= 2",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 62,
+      "sql": "SELECT LLM('Summarize the group.', s.e, COUNT(*)) FROM t JOIN s ON t._rid = s.tid AND s.e = 'n' GROUP BY s.e",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 63,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, t.c) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 6,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 64,
+      "sql": "SELECT LLM('Summarize the row.', t.d, s.f, s.tid) FROM t JOIN s ON t._rid = s.tid WHERE s.f <= 2",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 65,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN t.d = FALSE THEN 'x' ELSE '1' END AS INTEGER) AS err_d, s.tid) FROM t JOIN s ON t._rid = s.tid AND s.tid <= 3 WHERE s.tid <= 2",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 8
+    },
+    {
+      "seed": 66,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 67,
+      "sql": "SELECT LLM('Summarize the group.', t.c, COUNT(*)) FROM s JOIN t ON t.c = s.f GROUP BY t.c",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 68,
+      "sql": "SELECT LLM('Summarize the row.', s.f, t.a, s.tid) FROM s JOIN t ON t._rid = s.tid AND s.f <= 1 WHERE s.tid <= 6",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 69,
+      "sql": "SELECT LLM('Summarize the row.', s.tid) FROM t JOIN s ON t._rid = s.tid AND t.a = 'x' WHERE t.c <= 4",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 70,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 71,
+      "sql": "SELECT LLM('Summarize the row.', t.a, t.c, t.d AS v_d) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 6,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 72,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, t.c) FROM s JOIN t ON t._rid = s.tid AND t.c <= 3",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 73,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN t.c = 4 THEN 'match' ELSE 'other' END AS case_c) FROM s JOIN t ON t._rid = s.tid AND t.c <= 3",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 74,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 75,
+      "sql": "SELECT LLM('Summarize the group.', s.f, AVG(t.c)) FROM t JOIN s ON t._rid = s.tid AND s.tid <= 0 WHERE t.d GROUP BY s.f",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 76,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, AVG(t.c)) FROM s JOIN t ON t._rid = s.tid WHERE t.a = 'x' GROUP BY s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 77,
+      "sql": "SELECT LLM('Summarize the row.', t.a AS v_a, CAST(CASE WHEN s.tid = 1 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid, s.f) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 78,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN s.tid = 1 THEN 'match' ELSE 'other' END AS case_tid) FROM t JOIN s ON t._rid = s.tid AND t.d WHERE NOT t.d",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 79,
+      "sql": "SELECT LLM('Summarize the row.', s.f, t.c) FROM s JOIN t ON t.c = s.f WHERE s.f <= 2",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 10,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 9
+    },
+    {
+      "seed": 80,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 81,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 82,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN s.tid = 4 THEN 'match' ELSE 'other' END AS case_tid, s.f) FROM s JOIN t ON t._rid = s.tid AND s.f <= 1 WHERE s.tid <= 7",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 83,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN s.e = 'n' THEN 'match' ELSE 'other' END AS case_e, t.c AS v_c) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 84,
+      "sql": "SELECT LLM('Summarize the group.', t.a, COUNT(*)) FROM s JOIN t ON t._rid = s.tid AND t.c <= 2 WHERE t.a = 'y' GROUP BY t.a",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 10
+    },
+    {
+      "seed": 85,
+      "sql": "SELECT LLM('Summarize the row.', t.a) FROM s JOIN t ON t._rid = s.tid WHERE s.tid <= 1",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 86,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, COUNT(*)) FROM t JOIN s ON t._rid = s.tid WHERE s.f <= 3 GROUP BY s.tid",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 87,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.tid = 4 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid) FROM s JOIN t ON t._rid = s.tid WHERE s.tid <= 3",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 88,
+      "sql": "SELECT LLM('Summarize the row.', t.a, s.f, s.e) FROM s JOIN t ON t._rid = s.tid AND t.a = 'x'",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 89,
+      "sql": "SELECT LLM('Summarize the group.', s.e, COUNT(*)) FROM s JOIN t ON t._rid = s.tid WHERE s.e = 'n' GROUP BY s.e",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 90,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, AVG(s.f)) FROM t JOIN s ON t._rid = s.tid AND t.d WHERE s.e = 'm' GROUP BY s.tid",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 91,
+      "sql": "SELECT LLM('Summarize the row.', s.e) FROM s JOIN t ON t.c = s.f AND s.f <= 1",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 92,
+      "sql": "SELECT LLM('Summarize the row.', s.f) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 93,
+      "sql": "SELECT LLM('Summarize the group.', s.f, COUNT(*)) FROM t JOIN s ON t._rid = s.tid AND s.tid <= 1 WHERE t.d GROUP BY s.f",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 94,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN t.a = 'y' THEN 'x' ELSE '1' END AS INTEGER) AS err_a) FROM s JOIN t ON t.c = s.f WHERE t.a = 'y'",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 95,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN t.a = 'x' THEN 'x' ELSE '1' END AS INTEGER) AS err_a, t.c) FROM s JOIN t ON t.c = s.f WHERE t.d",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 96,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 97,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 98,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN t.d = TRUE THEN 'x' ELSE '1' END AS INTEGER) AS err_d) FROM s JOIN t ON t._rid = s.tid AND t.d",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 99,
+      "sql": "SELECT LLM('Summarize the group.', t.c, COUNT(*)) FROM t JOIN s ON t._rid = s.tid WHERE t.a = 'y' GROUP BY t.c",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 100,
+      "sql": "SELECT LLM('Summarize the row.', t.c AS v_c, s.f, CAST(CASE WHEN s.e = 'm' THEN 'x' ELSE '1' END AS INTEGER) AS err_e) FROM t JOIN s ON t.c = s.f WHERE s.e = 'm'",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 101,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 102,
+      "sql": "SELECT LLM('Summarize the row.', t.a AS v_a, t.c AS v_c, s.tid) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 103,
+      "sql": "SELECT LLM('Summarize the row.', s.f AS v_f, CASE WHEN s.e = 'n' THEN 'match' ELSE 'other' END AS case_e, t.d) FROM s JOIN t ON t._rid = s.tid WHERE t.c <= 2",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 104,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 105,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN s.tid = 7 THEN 'match' ELSE 'other' END AS case_tid) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 8,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 106,
+      "sql": "SELECT LLM('Summarize the row.', t.d, CAST(CASE WHEN s.tid = 7 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid) FROM s JOIN t ON t._rid = s.tid AND s.tid <= 2 WHERE s.tid <= 4",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 107,
+      "sql": "SELECT LLM('Summarize the row.', s.e) FROM s JOIN t ON t._rid = s.tid AND t.d WHERE s.e = 'm'",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 108,
+      "sql": "SELECT LLM('Summarize the row.', t.d) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 109,
+      "sql": "SELECT LLM('Summarize the row.', t.c, t.d) FROM s JOIN t ON t.c = s.f",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 110,
+      "sql": "SELECT LLM('Summarize the group.', t.d, COUNT(*)) FROM t JOIN s ON t._rid = s.tid AND t.a = 'y' WHERE t.d GROUP BY t.d",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 111,
+      "sql": "SELECT LLM('Summarize the row.', s.f, CAST(CASE WHEN s.tid = 1 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 112,
+      "sql": "SELECT LLM('Summarize the row.', t.c) FROM t JOIN s ON t.c = s.f WHERE t.c <= 3",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 113,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, t.d, s.e) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 114,
+      "sql": "SELECT LLM('Summarize the row.', t.d, s.tid AS v_tid, s.f) FROM s JOIN t ON t._rid = s.tid WHERE s.f <= 3",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 9,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 115,
+      "sql": "SELECT LLM('Summarize the row.', t.d, CASE WHEN s.tid = 5 THEN 'match' ELSE 'other' END AS case_tid, t.a) FROM s JOIN t ON t._rid = s.tid WHERE t.c <= 3",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 116,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.tid = 0 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid) FROM t JOIN s ON t._rid = s.tid WHERE s.e = 'n'",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 117,
+      "sql": "SELECT LLM('Summarize the row.', t.d, s.tid, t.c) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 118,
+      "sql": "SELECT LLM('Summarize the row.', t.a, CASE WHEN t.c = 2 THEN 'match' ELSE 'other' END AS case_c) FROM t JOIN s ON t.c = s.f AND t.c <= 4 WHERE t.c <= 1",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 119,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 120,
+      "sql": "SELECT LLM('Summarize the group.', t.a, AVG(t.c)) FROM s JOIN t ON t._rid = s.tid WHERE s.tid <= 6 GROUP BY t.a",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 121,
+      "sql": "SELECT LLM('Summarize the row.', s.f) FROM s JOIN t ON t._rid = s.tid WHERE s.f <= 1",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 122,
+      "sql": "SELECT LLM('Summarize the row.', s.tid) FROM s JOIN t ON t._rid = s.tid WHERE NOT t.d",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 123,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.tid = 5 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid, t.c) FROM t JOIN s ON t._rid = s.tid AND s.tid <= 7",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 10
+    },
+    {
+      "seed": 124,
+      "sql": "SELECT LLM('Summarize the row.', t.a AS v_a, s.tid) FROM s JOIN t ON t._rid = s.tid WHERE s.tid <= 1",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 125,
+      "sql": "SELECT LLM('Summarize the row.', t.a) FROM t JOIN s ON t._rid = s.tid WHERE s.tid <= 2",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 126,
+      "sql": "SELECT LLM('Summarize the group.', s.e, AVG(t.c)) FROM s JOIN t ON t._rid = s.tid AND t.c <= 2 WHERE t.c <= 4 GROUP BY s.e",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 127,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, AVG(t.c)) FROM t JOIN s ON t._rid = s.tid WHERE s.tid <= 1 GROUP BY s.tid",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 128,
+      "sql": "SELECT LLM('Summarize the group.', t.c, AVG(t.c)) FROM s JOIN t ON t._rid = s.tid WHERE s.tid <= 0 GROUP BY t.c",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 129,
+      "sql": "SELECT LLM('Summarize the group.', t.a, COUNT(*)) FROM t JOIN s ON t._rid = s.tid AND t.a = 'y' WHERE t.a = 'y' GROUP BY t.a",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 130,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN t.a = 'x' THEN 'x' ELSE '1' END AS INTEGER) AS err_a, CAST(CASE WHEN t.d = FALSE THEN 'x' ELSE '1' END AS INTEGER) AS err_d) FROM s JOIN t ON t._rid = s.tid AND t.a = 'z' WHERE t.d",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 131,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, AVG(s.f)) FROM s JOIN t ON t._rid = s.tid GROUP BY s.tid",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 132,
+      "sql": "SELECT LLM('Summarize the group.', t.c, COUNT(*)) FROM s JOIN t ON t.c = s.f AND t.d WHERE t.c <= 3 GROUP BY t.c",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 133,
+      "sql": "SELECT LLM('Summarize the row.', t.d) FROM s JOIN t ON t._rid = s.tid AND t.a = 'x'",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 134,
+      "sql": "SELECT LLM('Summarize the row.', s.tid) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 135,
+      "sql": "SELECT LLM('Summarize the group.', s.e, COUNT(*)) FROM s JOIN t ON t._rid = s.tid AND t.a = 'x' WHERE s.e = 'm' GROUP BY s.e",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 9
+    },
+    {
+      "seed": 136,
+      "sql": "SELECT LLM('Summarize the row.', s.f, s.tid, s.e) FROM t JOIN s ON t._rid = s.tid WHERE t.a = 'z'",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 137,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.e = 'm' THEN 'x' ELSE '1' END AS INTEGER) AS err_e, t.a, s.f AS v_f) FROM t JOIN s ON t.c = s.f AND t.a = 'z' WHERE t.c <= 1",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 138,
+      "sql": "SELECT LLM('Summarize the row.', s.f) FROM t JOIN s ON t.c = s.f AND s.f <= 3 WHERE s.f <= 2",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 4,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 139,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 140,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, s.f, t.a AS v_a) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 141,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, s.e, t.d) FROM t JOIN s ON t._rid = s.tid WHERE NOT t.d",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 142,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 143,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 144,
+      "sql": "SELECT LLM('Summarize the row.', t.a, t.c, s.e AS v_e) FROM t JOIN s ON t._rid = s.tid WHERE t.a = 'z'",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 145,
+      "sql": "SELECT LLM('Summarize the row.', t.c) FROM s JOIN t ON t.c = s.f WHERE s.e = 'n'",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 146,
+      "sql": "SELECT LLM('Summarize the group.', t.c, COUNT(*)) FROM s JOIN t ON t.c = s.f GROUP BY t.c",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 147,
+      "sql": "SELECT LLM('Summarize the row.', t.c, t.a, s.tid) FROM t JOIN s ON t._rid = s.tid AND NOT t.d WHERE t.a = 'x'",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 148,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 149,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, t.a AS v_a) FROM t JOIN s ON t._rid = s.tid WHERE t.c <= 3",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 150,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 151,
+      "sql": "SELECT LLM('Summarize the row.', s.f) FROM t JOIN s ON t._rid = s.tid AND s.tid <= 7 WHERE s.tid <= 6",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 4,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 152,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN t.d = TRUE THEN 'match' ELSE 'other' END AS case_d) FROM t JOIN s ON t._rid = s.tid AND t.a = 'x' WHERE s.f <= 1",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 153,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, COUNT(*)) FROM s JOIN t ON t._rid = s.tid AND t.d WHERE t.a = 'x' GROUP BY s.tid",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 154,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN t.a = 'y' THEN 'x' ELSE '1' END AS INTEGER) AS err_a) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 155,
+      "sql": "SELECT LLM('Summarize the group.', s.e, AVG(t.c)) FROM s JOIN t ON t.c = s.f AND s.e = 'n' GROUP BY s.e",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 156,
+      "sql": "SELECT LLM('Summarize the group.', t.a, AVG(t.c)) FROM s JOIN t ON t._rid = s.tid WHERE t.c <= 2 GROUP BY t.a",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 10
+    },
+    {
+      "seed": 157,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.e = 'n' THEN 'x' ELSE '1' END AS INTEGER) AS err_e, CAST(CASE WHEN t.d = FALSE THEN 'x' ELSE '1' END AS INTEGER) AS err_d, s.f) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 158,
+      "sql": "SELECT LLM('Summarize the group.', t.d, COUNT(*)) FROM t JOIN s ON t._rid = s.tid AND t.a = 'z' WHERE NOT t.d GROUP BY t.d",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 159,
+      "sql": "SELECT LLM('Summarize the row.', t.a) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 160,
+      "sql": "SELECT LLM('Summarize the row.', t.d) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 7,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 161,
+      "sql": "SELECT LLM('Summarize the row.', t.c, s.e) FROM t JOIN s ON t.c = s.f WHERE NOT t.d",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 5,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 162,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.f = 1 THEN 'x' ELSE '1' END AS INTEGER) AS err_f) FROM t JOIN s ON t.c = s.f WHERE t.d",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 163,
+      "sql": "SELECT LLM('Summarize the row.', s.e AS v_e, t.c, s.f) FROM s JOIN t ON t._rid = s.tid WHERE s.f <= 2",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 7,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 164,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 165,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.tid = 4 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid, s.e, t.a) FROM t JOIN s ON t._rid = s.tid AND s.tid <= 3 WHERE s.tid <= 6",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 5,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 166,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN s.e = 'n' THEN 'match' ELSE 'other' END AS case_e) FROM t JOIN s ON t._rid = s.tid WHERE NOT t.d",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 8
+    },
+    {
+      "seed": 167,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, t.d AS v_d) FROM t JOIN s ON t._rid = s.tid AND s.tid <= 0",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 168,
+      "sql": "SELECT LLM('Summarize the group.', t.c, COUNT(*)) FROM t JOIN s ON t.c = s.f WHERE s.f <= 2 GROUP BY t.c",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 169,
+      "sql": "SELECT LLM('Summarize the row.', s.f AS v_f) FROM t JOIN s ON t._rid = s.tid AND s.tid <= 7",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 6,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 170,
+      "sql": "SELECT LLM('Summarize the group.', t.a, AVG(t.c)) FROM s JOIN t ON t._rid = s.tid WHERE s.e = 'm' GROUP BY t.a",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 171,
+      "sql": "SELECT LLM('Summarize the row.', t.a AS v_a, s.e) FROM s JOIN t ON t._rid = s.tid WHERE s.e = 'n'",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 172,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 173,
+      "sql": "SELECT LLM('Summarize the row.', t.c) FROM s JOIN t ON t.c = s.f AND s.f <= 2 WHERE t.c <= 4",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 174,
+      "sql": "SELECT LLM('Summarize the row.', t.a) FROM t JOIN s ON t.c = s.f",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 175,
+      "sql": "SELECT LLM('Summarize the row.', s.e, s.tid, t.c AS v_c) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 9
+    },
+    {
+      "seed": 176,
+      "sql": "SELECT LLM('Summarize the row.', s.tid) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 5,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 177,
+      "sql": "SELECT LLM('Summarize the group.', s.e, COUNT(*)) FROM t JOIN s ON t._rid = s.tid GROUP BY s.e",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 178,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 179,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 180,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 181,
+      "sql": "SELECT LLM('Summarize the group.', t.c, COUNT(*)) FROM s JOIN t ON t._rid = s.tid GROUP BY t.c",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 182,
+      "sql": "SELECT LLM('Summarize the group.', s.f, AVG(t.c)) FROM s JOIN t ON t.c = s.f GROUP BY s.f",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 183,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, AVG(t.c)) FROM s JOIN t ON t._rid = s.tid AND s.e = 'n' WHERE t.a = 'x' GROUP BY s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 184,
+      "sql": "SELECT LLM('Summarize the row.', s.tid AS v_tid, t.a) FROM s JOIN t ON t._rid = s.tid WHERE s.e = 'm'",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 10
+    },
+    {
+      "seed": 185,
+      "sql": "SELECT LLM('Summarize the row.', t.d) FROM s JOIN t ON t._rid = s.tid WHERE s.e = 'm'",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 186,
+      "sql": "SELECT LLM('Summarize the row.', t.c, CASE WHEN s.tid = 6 THEN 'match' ELSE 'other' END AS case_tid) FROM s JOIN t ON t._rid = s.tid WHERE t.c <= 1",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 187,
+      "sql": "SELECT LLM('Summarize the row.', s.f AS v_f) FROM s JOIN t ON t.c = s.f WHERE t.c <= 4",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 13,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 188,
+      "sql": "SELECT LLM('Summarize the group.', t.c, AVG(t.c)) FROM t JOIN s ON t._rid = s.tid AND s.tid <= 4 GROUP BY t.c",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 189,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, COUNT(*)) FROM s JOIN t ON t._rid = s.tid WHERE t.c <= 1 GROUP BY s.tid",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 190,
+      "sql": "SELECT LLM('Summarize the row.', s.f AS v_f, CASE WHEN s.e = 'm' THEN 'match' ELSE 'other' END AS case_e) FROM t JOIN s ON t.c = s.f AND t.c <= 3 WHERE t.c <= 4",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 191,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 192,
+      "sql": "SELECT LLM('Summarize the row.', t.d, s.tid, s.e AS v_e) FROM t JOIN s ON t._rid = s.tid AND NOT t.d WHERE s.e = 'n'",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 193,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.f = 2 THEN 'x' ELSE '1' END AS INTEGER) AS err_f) FROM s JOIN t ON t.c = s.f AND t.a = 'z' WHERE t.d",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 194,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, s.f) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 9,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 195,
+      "sql": "SELECT LLM('Summarize the row.', t.d, s.tid AS v_tid) FROM t JOIN s ON t._rid = s.tid WHERE s.tid <= 4",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 4,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 196,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN s.f = 3 THEN 'match' ELSE 'other' END AS case_f, t.c AS v_c, s.tid AS v_tid) FROM s JOIN t ON t._rid = s.tid AND t.a = 'y' WHERE s.f <= 3",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 4,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 197,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.f = 2 THEN 'x' ELSE '1' END AS INTEGER) AS err_f, t.d AS v_d) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 198,
+      "sql": "SELECT LLM('Summarize the row.', t.d, CASE WHEN t.a = 'x' THEN 'match' ELSE 'other' END AS case_a) FROM t JOIN s ON t._rid = s.tid WHERE NOT t.d",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 199,
+      "sql": "SELECT LLM('Summarize the row.', t.c, s.tid) FROM t JOIN s ON t._rid = s.tid AND s.e = 'n' WHERE t.c <= 2",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 200,
+      "sql": "SELECT LLM('Summarize the row.', s.tid) FROM t JOIN s ON t._rid = s.tid AND t.c <= 4",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 201,
+      "sql": "SELECT LLM('Summarize the row.', s.f, CAST(CASE WHEN t.d = FALSE THEN 'x' ELSE '1' END AS INTEGER) AS err_d, t.c) FROM s JOIN t ON t.c = s.f",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 202,
+      "sql": "SELECT LLM('Summarize the group.', t.d, COUNT(*)) FROM t JOIN s ON t._rid = s.tid AND s.e = 'm' GROUP BY t.d",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 203,
+      "sql": "SELECT LLM('Summarize the group.', s.e, COUNT(*)) FROM t JOIN s ON t._rid = s.tid WHERE s.f <= 1 GROUP BY s.e",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 204,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN t.c = 2 THEN 'match' ELSE 'other' END AS case_c, CAST(CASE WHEN s.e = 'n' THEN 'x' ELSE '1' END AS INTEGER) AS err_e, CASE WHEN s.f = 2 THEN 'match' ELSE 'other' END AS case_f) FROM s JOIN t ON t._rid = s.tid WHERE s.tid <= 7",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 205,
+      "sql": "SELECT LLM('Summarize the row.', t.c, CASE WHEN s.tid = 4 THEN 'match' ELSE 'other' END AS case_tid, CASE WHEN s.e = 'n' THEN 'match' ELSE 'other' END AS case_e) FROM t JOIN s ON t._rid = s.tid AND s.e = 'm'",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 10
+    },
+    {
+      "seed": 206,
+      "sql": "SELECT LLM('Summarize the group.', t.c, AVG(t.c)) FROM t JOIN s ON t._rid = s.tid AND s.f <= 2 WHERE s.e = 'n' GROUP BY t.c",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 10
+    },
+    {
+      "seed": 207,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 208,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN s.f = 3 THEN 'match' ELSE 'other' END AS case_f, t.c, t.d) FROM t JOIN s ON t.c = s.f WHERE t.d",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 4,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 209,
+      "sql": "SELECT LLM('Summarize the group.', s.f, AVG(t.c)) FROM s JOIN t ON t._rid = s.tid AND t.d WHERE s.tid <= 1 GROUP BY s.f",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 210,
+      "sql": "SELECT LLM('Summarize the row.', t.c) FROM s JOIN t ON t._rid = s.tid AND t.a = 'z' WHERE t.c <= 1",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 211,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN t.d = FALSE THEN 'x' ELSE '1' END AS INTEGER) AS err_d) FROM s JOIN t ON t._rid = s.tid AND t.c <= 3 WHERE s.e = 'n'",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 212,
+      "sql": "SELECT LLM('Summarize the group.', t.a, AVG(s.f)) FROM t JOIN s ON t._rid = s.tid AND s.tid <= 7 WHERE s.tid <= 2 GROUP BY t.a",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 213,
+      "sql": "SELECT LLM('Summarize the row.', t.d) FROM s JOIN t ON t.c = s.f WHERE t.d",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 8,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 214,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 215,
+      "sql": "SELECT LLM('Summarize the group.', t.d, AVG(t.c)) FROM t JOIN s ON t._rid = s.tid WHERE s.f <= 1 GROUP BY t.d",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 216,
+      "sql": "SELECT LLM('Summarize the row.', s.e, t.d AS v_d, s.f) FROM s JOIN t ON t.c = s.f AND s.e = 'm' WHERE t.c <= 3",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 217,
+      "sql": "SELECT LLM('Summarize the row.', t.a, t.d, s.e) FROM s JOIN t ON t._rid = s.tid WHERE t.a = 'z'",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 218,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, AVG(s.f)) FROM t JOIN s ON t._rid = s.tid GROUP BY s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 6,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 219,
+      "sql": "SELECT LLM('Summarize the row.', t.a, s.tid, s.e) FROM t JOIN s ON t._rid = s.tid AND t.a = 'x'",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 220,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, CAST(CASE WHEN t.a = 'x' THEN 'x' ELSE '1' END AS INTEGER) AS err_a, CAST(CASE WHEN t.c = 4 THEN 'x' ELSE '1' END AS INTEGER) AS err_c) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 221,
+      "sql": "SELECT LLM('Summarize the group.', s.e, COUNT(*)) FROM s JOIN t ON t.c = s.f GROUP BY s.e",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 222,
+      "sql": "SELECT LLM('Summarize the group.', t.a, COUNT(*)) FROM t JOIN s ON t._rid = s.tid WHERE s.e = 'm' GROUP BY t.a",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 223,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, s.f) FROM t JOIN s ON t._rid = s.tid WHERE t.d",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 224,
+      "sql": "SELECT LLM('Summarize the group.', t.c, COUNT(*)) FROM s JOIN t ON t.c = s.f AND s.e = 'n' WHERE s.e = 'm' GROUP BY t.c",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 225,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.f = 3 THEN 'x' ELSE '1' END AS INTEGER) AS err_f) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 4,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 226,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, t.d) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 6,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 10
+    },
+    {
+      "seed": 227,
+      "sql": "SELECT LLM('Summarize the row.', s.e) FROM s JOIN t ON t._rid = s.tid AND t.c <= 4",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 4,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 228,
+      "sql": "SELECT LLM('Summarize the row.', s.e) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 6,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 229,
+      "sql": "SELECT LLM('Summarize the row.', t.d) FROM s JOIN t ON t._rid = s.tid AND s.tid <= 4 WHERE s.f <= 3",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 230,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, t.a) FROM t JOIN s ON t._rid = s.tid AND s.tid <= 4 WHERE t.a = 'y'",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 231,
+      "sql": "SELECT LLM('Summarize the row.', s.e, s.tid, CAST(CASE WHEN t.c = 3 THEN 'x' ELSE '1' END AS INTEGER) AS err_c) FROM t JOIN s ON t._rid = s.tid WHERE t.c <= 1",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 232,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 233,
+      "sql": "SELECT LLM('Summarize the row.', s.tid) FROM s JOIN t ON t._rid = s.tid AND NOT t.d WHERE s.tid <= 5",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 234,
+      "sql": "SELECT LLM('Summarize the group.', t.c, AVG(t.c)) FROM s JOIN t ON t.c = s.f AND s.f <= 3 GROUP BY t.c",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 235,
+      "sql": "SELECT LLM('Summarize the row.', s.f, t.a) FROM t JOIN s ON t._rid = s.tid WHERE s.tid <= 3",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 236,
+      "sql": "SELECT LLM('Summarize the row.', s.e, s.tid) FROM t JOIN s ON t._rid = s.tid WHERE s.e = 'm'",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 237,
+      "sql": "SELECT LLM('Summarize the row.', s.tid) FROM s JOIN t ON t._rid = s.tid AND t.c <= 4 WHERE s.e = 'n'",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 238,
+      "sql": "SELECT LLM('Summarize the row.', s.tid) FROM s JOIN t ON t._rid = s.tid WHERE t.a = 'x'",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 239,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 240,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 241,
+      "sql": "SELECT LLM('Summarize the group.', s.f, COUNT(*)) FROM t JOIN s ON t._rid = s.tid WHERE t.a = 'z' GROUP BY s.f",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 9
+    },
+    {
+      "seed": 242,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, t.c) FROM s JOIN t ON t._rid = s.tid AND s.tid <= 2",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 243,
+      "sql": "SELECT LLM('Summarize the row.', t.d, t.a, t.c) FROM s JOIN t ON t._rid = s.tid AND s.tid <= 4",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 244,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 245,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN s.e = 'n' THEN 'match' ELSE 'other' END AS case_e) FROM t JOIN s ON t._rid = s.tid AND t.a = 'x' WHERE s.tid <= 5",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 246,
+      "sql": "SELECT LLM('Summarize the group.', t.c, COUNT(*)) FROM s JOIN t ON t._rid = s.tid GROUP BY t.c",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 247,
+      "sql": "SELECT LLM('Summarize the row.', t.a AS v_a, s.e, s.tid) FROM s JOIN t ON t._rid = s.tid AND s.e = 'n'",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 248,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 249,
+      "sql": "SELECT LLM('Summarize the group.', s.e, COUNT(*)) FROM t JOIN s ON t._rid = s.tid WHERE s.tid <= 0 GROUP BY s.e",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 250,
+      "sql": "SELECT LLM('Summarize the group.', t.d, AVG(t.c)) FROM t JOIN s ON t._rid = s.tid WHERE t.d GROUP BY t.d",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 251,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, AVG(t.c)) FROM s JOIN t ON t._rid = s.tid GROUP BY s.tid",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 252,
+      "sql": "SELECT LLM('Summarize the row.', t.c, s.f) FROM t JOIN s ON t.c = s.f AND t.c <= 1 WHERE t.a = 'z'",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 253,
+      "sql": "SELECT LLM('Summarize the group.', s.e, COUNT(*)) FROM t JOIN s ON t._rid = s.tid WHERE s.e = 'm' GROUP BY s.e",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 254,
+      "sql": "SELECT LLM('Summarize the row.', t.c, t.d) FROM t JOIN s ON t.c = s.f AND t.c <= 4",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 15,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 255,
+      "sql": "SELECT LLM('Summarize the row.', t.a AS v_a, s.e, t.c) FROM t JOIN s ON t._rid = s.tid AND s.f <= 2 WHERE s.tid <= 6",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 256,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.f = 1 THEN 'x' ELSE '1' END AS INTEGER) AS err_f, t.d) FROM t JOIN s ON t._rid = s.tid WHERE s.f <= 2",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 257,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 258,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 259,
+      "sql": "SELECT LLM('Summarize the row.', t.d AS v_d, s.e, s.tid) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 5,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 260,
+      "sql": "SELECT LLM('Summarize the group.', t.c, AVG(t.c)) FROM t JOIN s ON t._rid = s.tid GROUP BY t.c",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 261,
+      "sql": "SELECT LLM('Summarize the row.', t.d, CAST(CASE WHEN s.f = 2 THEN 'x' ELSE '1' END AS INTEGER) AS err_f) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 262,
+      "sql": "SELECT LLM('Summarize the group.', t.c, COUNT(*)) FROM s JOIN t ON t._rid = s.tid WHERE NOT t.d GROUP BY t.c",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 263,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 264,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, COUNT(*)) FROM s JOIN t ON t._rid = s.tid AND s.e = 'm' GROUP BY s.tid",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 265,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, AVG(s.f)) FROM t JOIN s ON t._rid = s.tid WHERE s.f <= 1 GROUP BY s.tid",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 266,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.tid = 0 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid, CASE WHEN s.e = 'n' THEN 'match' ELSE 'other' END AS case_e) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 267,
+      "sql": "SELECT LLM('Summarize the row.', t.a AS v_a) FROM t JOIN s ON t._rid = s.tid WHERE t.a = 'x'",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 268,
+      "sql": "SELECT LLM('Summarize the row.', t.a, s.f AS v_f) FROM t JOIN s ON t.c = s.f WHERE t.a = 'y'",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 269,
+      "sql": "SELECT LLM('Summarize the row.', s.tid) FROM s JOIN t ON t._rid = s.tid AND s.tid <= 1 WHERE s.tid <= 5",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 270,
+      "sql": "SELECT LLM('Summarize the row.', s.tid AS v_tid) FROM s JOIN t ON t._rid = s.tid WHERE s.tid <= 5",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 271,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN t.c = 2 THEN 'x' ELSE '1' END AS INTEGER) AS err_c, s.tid) FROM s JOIN t ON t._rid = s.tid WHERE s.tid <= 3",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 272,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 273,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN t.d = TRUE THEN 'match' ELSE 'other' END AS case_d, s.tid) FROM s JOIN t ON t._rid = s.tid AND s.tid <= 4 WHERE s.tid <= 4",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 6,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 274,
+      "sql": "SELECT LLM('Summarize the group.', s.f, COUNT(*)) FROM s JOIN t ON t.c = s.f GROUP BY s.f",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 275,
+      "sql": "SELECT LLM('Summarize the row.', s.e, t.a, t.c) FROM t JOIN s ON t._rid = s.tid WHERE t.c <= 2",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 276,
+      "sql": "SELECT LLM('Summarize the row.', t.a, CAST(CASE WHEN s.e = 'n' THEN 'x' ELSE '1' END AS INTEGER) AS err_e, s.tid) FROM t JOIN s ON t._rid = s.tid AND t.a = 'z' WHERE t.d",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 277,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 278,
+      "sql": "SELECT LLM('Summarize the row.', t.d, s.f, s.e AS v_e) FROM t JOIN s ON t._rid = s.tid WHERE t.c <= 4",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 279,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, AVG(s.f)) FROM s JOIN t ON t._rid = s.tid WHERE t.d GROUP BY s.tid",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 280,
+      "sql": "SELECT LLM('Summarize the group.', s.f, COUNT(*)) FROM t JOIN s ON t.c = s.f AND s.f <= 3 GROUP BY s.f",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 281,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN t.a = 'x' THEN 'match' ELSE 'other' END AS case_a, CAST(CASE WHEN t.d = FALSE THEN 'x' ELSE '1' END AS INTEGER) AS err_d, s.tid) FROM t JOIN s ON t._rid = s.tid WHERE t.a = 'z'",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 282,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, s.e, s.f) FROM s JOIN t ON t._rid = s.tid WHERE t.c <= 3",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 283,
+      "sql": "SELECT LLM('Summarize the row.', t.c) FROM t JOIN s ON t.c = s.f",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 10,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 284,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, COUNT(*)) FROM t JOIN s ON t._rid = s.tid AND t.a = 'x' GROUP BY s.tid",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 285,
+      "sql": "SELECT LLM('Summarize the row.', t.c) FROM s JOIN t ON t._rid = s.tid AND t.a = 'z' WHERE t.c <= 3",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 286,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, CAST(CASE WHEN t.a = 'z' THEN 'x' ELSE '1' END AS INTEGER) AS err_a) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 287,
+      "sql": "SELECT LLM('Summarize the row.', t.c) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 7,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 10
+    },
+    {
+      "seed": 288,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN t.a = 'y' THEN 'match' ELSE 'other' END AS case_a, s.tid) FROM t JOIN s ON t._rid = s.tid AND s.e = 'm'",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 289,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 290,
+      "sql": "SELECT LLM('Summarize the row.', s.e, t.d, s.tid) FROM t JOIN s ON t._rid = s.tid AND s.f <= 1 WHERE s.e = 'n'",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 291,
+      "sql": "SELECT LLM('Summarize the group.', t.c, AVG(t.c)) FROM s JOIN t ON t._rid = s.tid GROUP BY t.c",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 292,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN t.a = 'x' THEN 'x' ELSE '1' END AS INTEGER) AS err_a) FROM t JOIN s ON t._rid = s.tid WHERE s.e = 'n'",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 293,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 294,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 295,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 296,
+      "sql": "SELECT LLM('Summarize the row.', s.f) FROM t JOIN s ON t._rid = s.tid AND s.tid <= 6",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 9
+    },
+    {
+      "seed": 297,
+      "sql": "SELECT LLM('Summarize the row.', s.e AS v_e, s.f) FROM t JOIN s ON t.c = s.f",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 4,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 298,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN s.f = 3 THEN 'match' ELSE 'other' END AS case_f) FROM t JOIN s ON t.c = s.f",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 299,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.tid = 3 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid, t.c) FROM t JOIN s ON t._rid = s.tid WHERE t.a = 'z'",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 300,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN t.a = 'z' THEN 'x' ELSE '1' END AS INTEGER) AS err_a, s.f) FROM s JOIN t ON t._rid = s.tid AND t.a = 'z'",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 301,
+      "sql": "SELECT LLM('Summarize the group.', t.c, COUNT(*)) FROM s JOIN t ON t._rid = s.tid GROUP BY t.c",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 302,
+      "sql": "SELECT LLM('Summarize the row.', t.d, t.a) FROM t JOIN s ON t._rid = s.tid WHERE s.f <= 2",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 5,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 8
+    },
+    {
+      "seed": 303,
+      "sql": "SELECT LLM('Summarize the group.', t.d, COUNT(*)) FROM t JOIN s ON t._rid = s.tid WHERE t.c <= 2 GROUP BY t.d",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 304,
+      "sql": "SELECT LLM('Summarize the row.', t.a, s.e) FROM t JOIN s ON t._rid = s.tid WHERE s.e = 'n'",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 5,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 305,
+      "sql": "SELECT LLM('Summarize the row.', s.f AS v_f) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 7,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 306,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, CAST(CASE WHEN t.d = TRUE THEN 'x' ELSE '1' END AS INTEGER) AS err_d) FROM s JOIN t ON t._rid = s.tid WHERE s.tid <= 0",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 307,
+      "sql": "SELECT LLM('Summarize the row.', s.e AS v_e, t.c, CAST(CASE WHEN t.d = TRUE THEN 'x' ELSE '1' END AS INTEGER) AS err_d) FROM t JOIN s ON t._rid = s.tid AND t.a = 'y'",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 308,
+      "sql": "SELECT LLM('Summarize the row.', s.tid) FROM t JOIN s ON t._rid = s.tid WHERE t.d",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 309,
+      "sql": "SELECT LLM('Summarize the row.', t.c) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 310,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 311,
+      "sql": "SELECT LLM('Summarize the row.', t.a, CASE WHEN t.c = 4 THEN 'match' ELSE 'other' END AS case_c, s.tid) FROM s JOIN t ON t._rid = s.tid AND t.a = 'z'",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 312,
+      "sql": "SELECT LLM('Summarize the row.', s.tid AS v_tid) FROM s JOIN t ON t._rid = s.tid AND s.f <= 1 WHERE t.d",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 313,
+      "sql": "SELECT LLM('Summarize the group.', t.c, COUNT(*)) FROM t JOIN s ON t._rid = s.tid AND s.tid <= 6 WHERE s.tid <= 3 GROUP BY t.c",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 314,
+      "sql": "SELECT LLM('Summarize the row.', t.a, s.tid) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 4,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 315,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, AVG(t.c)) FROM t JOIN s ON t._rid = s.tid AND t.c <= 2 WHERE t.c <= 3 GROUP BY s.tid",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 316,
+      "sql": "SELECT LLM('Summarize the row.', t.d, s.f) FROM s JOIN t ON t.c = s.f AND NOT t.d WHERE t.a = 'x'",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 317,
+      "sql": "SELECT LLM('Summarize the group.', s.f, AVG(t.c)) FROM s JOIN t ON t.c = s.f AND t.c <= 2 WHERE NOT t.d GROUP BY s.f",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 318,
+      "sql": "SELECT LLM('Summarize the group.', t.a, COUNT(*)) FROM t JOIN s ON t._rid = s.tid WHERE t.c <= 3 GROUP BY t.a",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 319,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, COUNT(*)) FROM s JOIN t ON t._rid = s.tid AND s.tid <= 7 WHERE s.tid <= 5 GROUP BY s.tid",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 5,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 320,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN t.a = 'y' THEN 'x' ELSE '1' END AS INTEGER) AS err_a, s.f) FROM s JOIN t ON t._rid = s.tid WHERE t.c <= 3",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 321,
+      "sql": "SELECT LLM('Summarize the row.', t.a, s.e, s.tid) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 322,
+      "sql": "SELECT LLM('Summarize the row.', t.c, CASE WHEN t.a = 'z' THEN 'match' ELSE 'other' END AS case_a, t.d) FROM s JOIN t ON t.c = s.f AND NOT t.d WHERE s.f <= 2",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 4,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 323,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 324,
+      "sql": "SELECT LLM('Summarize the row.', s.f, t.c AS v_c) FROM t JOIN s ON t._rid = s.tid WHERE t.d",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 325,
+      "sql": "SELECT LLM('Summarize the row.', t.c, s.f) FROM t JOIN s ON t.c = s.f WHERE t.c <= 3",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 326,
+      "sql": "SELECT LLM('Summarize the row.', s.f, CAST(CASE WHEN s.e = 'm' THEN 'x' ELSE '1' END AS INTEGER) AS err_e) FROM s JOIN t ON t._rid = s.tid WHERE s.tid <= 7",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 327,
+      "sql": "SELECT LLM('Summarize the group.', t.a, COUNT(*)) FROM t JOIN s ON t._rid = s.tid AND s.tid <= 3 WHERE s.tid <= 0 GROUP BY t.a",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 328,
+      "sql": "SELECT LLM('Summarize the row.', s.e) FROM t JOIN s ON t.c = s.f AND t.a = 'z' WHERE s.f <= 2",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 329,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 330,
+      "sql": "SELECT LLM('Summarize the row.', s.f, CASE WHEN s.tid = 4 THEN 'match' ELSE 'other' END AS case_tid) FROM t JOIN s ON t._rid = s.tid AND t.a = 'y' WHERE s.f <= 3",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 331,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, AVG(t.c)) FROM s JOIN t ON t._rid = s.tid WHERE s.tid <= 0 GROUP BY s.tid",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 332,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 333,
+      "sql": "SELECT LLM('Summarize the row.', t.c) FROM t JOIN s ON t._rid = s.tid AND NOT t.d",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 334,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 335,
+      "sql": "SELECT LLM('Summarize the group.', s.e, AVG(t.c)) FROM s JOIN t ON t._rid = s.tid AND s.e = 'n' GROUP BY s.e",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 336,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN t.c = 4 THEN 'x' ELSE '1' END AS INTEGER) AS err_c, s.e) FROM t JOIN s ON t._rid = s.tid AND t.a = 'y'",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 337,
+      "sql": "SELECT LLM('Summarize the group.', t.c, COUNT(*)) FROM t JOIN s ON t._rid = s.tid AND s.tid <= 7 WHERE s.e = 'n' GROUP BY t.c",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 338,
+      "sql": "SELECT LLM('Summarize the row.', t.d AS v_d, CAST(CASE WHEN s.f = 2 THEN 'x' ELSE '1' END AS INTEGER) AS err_f) FROM s JOIN t ON t.c = s.f WHERE t.c <= 3",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 10
+    },
+    {
+      "seed": 339,
+      "sql": "SELECT LLM('Summarize the row.', s.e, t.c, s.tid) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 340,
+      "sql": "SELECT LLM('Summarize the row.', t.c) FROM s JOIN t ON t._rid = s.tid AND s.e = 'm' WHERE t.c <= 1",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 341,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 342,
+      "sql": "SELECT LLM('Summarize the row.', s.f, t.d, t.a) FROM t JOIN s ON t.c = s.f WHERE t.c <= 4",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 4,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 343,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 344,
+      "sql": "SELECT LLM('Summarize the row.', t.d, CASE WHEN t.a = 'x' THEN 'match' ELSE 'other' END AS case_a, CASE WHEN t.c = 2 THEN 'match' ELSE 'other' END AS case_c) FROM t JOIN s ON t._rid = s.tid AND s.e = 'm'",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 345,
+      "sql": "SELECT LLM('Summarize the row.', t.d) FROM t JOIN s ON t._rid = s.tid AND t.c <= 3 WHERE s.tid <= 0",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 346,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN s.tid = 3 THEN 'match' ELSE 'other' END AS case_tid) FROM s JOIN t ON t._rid = s.tid WHERE s.f <= 3",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 347,
+      "sql": "SELECT LLM('Summarize the group.', t.a, COUNT(*)) FROM t JOIN s ON t._rid = s.tid WHERE t.c <= 4 GROUP BY t.a",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 10
+    },
+    {
+      "seed": 348,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, AVG(s.f)) FROM t JOIN s ON t._rid = s.tid WHERE s.f <= 3 GROUP BY s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 349,
+      "sql": "SELECT LLM('Summarize the group.', t.d, COUNT(*)) FROM t JOIN s ON t._rid = s.tid WHERE t.a = 'y' GROUP BY t.d",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 350,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, COUNT(*)) FROM s JOIN t ON t._rid = s.tid WHERE s.tid <= 2 GROUP BY s.tid",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 351,
+      "sql": "SELECT LLM('Summarize the group.', s.f, AVG(t.c)) FROM s JOIN t ON t.c = s.f AND s.e = 'm' WHERE s.f <= 2 GROUP BY s.f",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 352,
+      "sql": "SELECT LLM('Summarize the group.', t.d, AVG(t.c)) FROM s JOIN t ON t._rid = s.tid WHERE s.tid <= 5 GROUP BY t.d",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 353,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 354,
+      "sql": "SELECT LLM('Summarize the group.', t.c, COUNT(*)) FROM s JOIN t ON t._rid = s.tid WHERE s.tid <= 0 GROUP BY t.c",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 355,
+      "sql": "SELECT LLM('Summarize the row.', t.a) FROM t JOIN s ON t._rid = s.tid AND t.a = 'z'",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 356,
+      "sql": "SELECT LLM('Summarize the group.', s.e, AVG(t.c)) FROM s JOIN t ON t.c = s.f WHERE s.f <= 1 GROUP BY s.e",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 357,
+      "sql": "SELECT LLM('Summarize the group.', t.d, AVG(s.f)) FROM s JOIN t ON t._rid = s.tid WHERE s.f <= 2 GROUP BY t.d",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 358,
+      "sql": "SELECT LLM('Summarize the group.', t.a, COUNT(*)) FROM s JOIN t ON t._rid = s.tid AND s.tid <= 0 WHERE s.tid <= 0 GROUP BY t.a",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 10
+    },
+    {
+      "seed": 359,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN t.a = 'y' THEN 'match' ELSE 'other' END AS case_a, s.e, s.tid) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 5,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 360,
+      "sql": "SELECT LLM('Summarize the group.', s.e, COUNT(*)) FROM s JOIN t ON t._rid = s.tid GROUP BY s.e",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 361,
+      "sql": "SELECT LLM('Summarize the group.', s.e, AVG(t.c)) FROM s JOIN t ON t._rid = s.tid WHERE s.e = 'n' GROUP BY s.e",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 362,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.tid = 6 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid, t.a AS v_a, t.d) FROM s JOIN t ON t._rid = s.tid AND t.a = 'x'",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 363,
+      "sql": "SELECT LLM('Summarize the group.', t.d, AVG(s.f)) FROM s JOIN t ON t._rid = s.tid AND NOT t.d WHERE s.e = 'n' GROUP BY t.d",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 364,
+      "sql": "SELECT LLM('Summarize the row.', t.d) FROM s JOIN t ON t._rid = s.tid WHERE s.tid <= 2",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 4,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 365,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.tid = 2 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid) FROM t JOIN s ON t._rid = s.tid AND NOT t.d",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 366,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, CAST(CASE WHEN t.a = 'x' THEN 'x' ELSE '1' END AS INTEGER) AS err_a) FROM s JOIN t ON t._rid = s.tid AND t.a = 'x' WHERE t.a = 'x'",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 367,
+      "sql": "SELECT LLM('Summarize the row.', s.f, t.d) FROM s JOIN t ON t._rid = s.tid AND s.e = 'm' WHERE t.d",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 368,
+      "sql": "SELECT LLM('Summarize the row.', s.tid AS v_tid, CAST(CASE WHEN t.a = 'x' THEN 'x' ELSE '1' END AS INTEGER) AS err_a, s.e AS v_e) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 369,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 370,
+      "sql": "SELECT LLM('Summarize the row.', t.c AS v_c, CAST(CASE WHEN s.f = 1 THEN 'x' ELSE '1' END AS INTEGER) AS err_f) FROM t JOIN s ON t.c = s.f AND t.c <= 1",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 371,
+      "sql": "SELECT LLM('Summarize the row.', t.c) FROM t JOIN s ON t._rid = s.tid AND t.a = 'z'",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 372,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 373,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.f = 2 THEN 'x' ELSE '1' END AS INTEGER) AS err_f, CASE WHEN s.tid = 5 THEN 'match' ELSE 'other' END AS case_tid) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 374,
+      "sql": "SELECT LLM('Summarize the row.', t.c) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 375,
+      "sql": "SELECT LLM('Summarize the row.', s.e AS v_e, t.c AS v_c) FROM s JOIN t ON t._rid = s.tid AND s.e = 'm'",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 376,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 377,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 378,
+      "sql": "SELECT LLM('Summarize the row.', t.c, s.tid) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 10,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 379,
+      "sql": "SELECT LLM('Summarize the row.', t.d) FROM s JOIN t ON t._rid = s.tid AND t.c <= 3",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 380,
+      "sql": "SELECT LLM('Summarize the row.', t.c AS v_c) FROM t JOIN s ON t.c = s.f WHERE s.e = 'm'",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 381,
+      "sql": "SELECT LLM('Summarize the row.', s.e) FROM s JOIN t ON t._rid = s.tid WHERE s.tid <= 4",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 4,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 9
+    },
+    {
+      "seed": 382,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 383,
+      "sql": "SELECT LLM('Summarize the row.', t.c, s.tid AS v_tid) FROM t JOIN s ON t._rid = s.tid AND NOT t.d WHERE t.a = 'x'",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 384,
+      "sql": "SELECT LLM('Summarize the row.', s.tid AS v_tid) FROM s JOIN t ON t._rid = s.tid AND t.c <= 3 WHERE s.tid <= 2",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 385,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, t.c, s.e) FROM t JOIN s ON t._rid = s.tid AND t.c <= 4 WHERE t.c <= 3",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 386,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, CASE WHEN t.d = FALSE THEN 'match' ELSE 'other' END AS case_d, t.a AS v_a) FROM t JOIN s ON t._rid = s.tid AND t.a = 'x' WHERE t.c <= 1",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 387,
+      "sql": "SELECT LLM('Summarize the group.', t.d, COUNT(*)) FROM t JOIN s ON t._rid = s.tid AND t.a = 'x' WHERE s.f <= 2 GROUP BY t.d",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 388,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN t.d = FALSE THEN 'match' ELSE 'other' END AS case_d, s.f, t.c) FROM s JOIN t ON t.c = s.f AND t.d WHERE s.f <= 2",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 389,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.f = 2 THEN 'x' ELSE '1' END AS INTEGER) AS err_f) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 10
+    },
+    {
+      "seed": 390,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, t.a) FROM s JOIN t ON t._rid = s.tid WHERE t.d",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 391,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, t.d) FROM s JOIN t ON t._rid = s.tid WHERE s.tid <= 4",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 392,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, COUNT(*)) FROM t JOIN s ON t._rid = s.tid GROUP BY s.tid",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 10
+    },
+    {
+      "seed": 393,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.f = 2 THEN 'x' ELSE '1' END AS INTEGER) AS err_f, t.d, s.e) FROM s JOIN t ON t._rid = s.tid WHERE s.e = 'n'",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 394,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 395,
+      "sql": "SELECT LLM('Summarize the row.', t.c) FROM s JOIN t ON t._rid = s.tid WHERE s.e = 'm'",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 396,
+      "sql": "SELECT LLM('Summarize the row.', s.f) FROM t JOIN s ON t._rid = s.tid AND NOT t.d",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 397,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, t.d) FROM t JOIN s ON t._rid = s.tid AND t.d WHERE t.c <= 3",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 398,
+      "sql": "SELECT LLM('Summarize the row.', s.e, t.c AS v_c) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 399,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 400,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.tid = 0 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid) FROM t JOIN s ON t._rid = s.tid WHERE s.e = 'm'",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 401,
+      "sql": "SELECT LLM('Summarize the group.', s.f, COUNT(*)) FROM s JOIN t ON t._rid = s.tid WHERE s.tid <= 4 GROUP BY s.f",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 402,
+      "sql": "SELECT LLM('Summarize the row.', t.d, s.f AS v_f, t.c) FROM s JOIN t ON t._rid = s.tid AND t.d WHERE NOT t.d",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 403,
+      "sql": "SELECT LLM('Summarize the row.', t.a, CAST(CASE WHEN t.d = FALSE THEN 'x' ELSE '1' END AS INTEGER) AS err_d, s.e) FROM s JOIN t ON t._rid = s.tid AND t.a = 'y' WHERE s.f <= 3",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 404,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.f = 2 THEN 'x' ELSE '1' END AS INTEGER) AS err_f, t.a, t.d) FROM t JOIN s ON t.c = s.f AND t.c <= 1 WHERE s.f <= 2",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 405,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 406,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.f = 2 THEN 'x' ELSE '1' END AS INTEGER) AS err_f, t.d, CAST(CASE WHEN s.tid = 0 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 407,
+      "sql": "SELECT LLM('Summarize the row.', t.a) FROM s JOIN t ON t._rid = s.tid AND t.c <= 2 WHERE s.f <= 3",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 408,
+      "sql": "SELECT LLM('Summarize the row.', t.d, CAST(CASE WHEN s.f = 2 THEN 'x' ELSE '1' END AS INTEGER) AS err_f) FROM s JOIN t ON t._rid = s.tid WHERE t.d",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 8
+    },
+    {
+      "seed": 409,
+      "sql": "SELECT LLM('Summarize the row.', t.a, s.f) FROM t JOIN s ON t._rid = s.tid WHERE t.c <= 3",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 410,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, CASE WHEN s.e = 'n' THEN 'match' ELSE 'other' END AS case_e, t.a) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 411,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN s.tid = 5 THEN 'match' ELSE 'other' END AS case_tid) FROM t JOIN s ON t._rid = s.tid AND s.tid <= 4 WHERE s.e = 'n'",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 412,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 413,
+      "sql": "SELECT LLM('Summarize the group.', t.d, COUNT(*)) FROM s JOIN t ON t._rid = s.tid AND s.tid <= 0 GROUP BY t.d",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 414,
+      "sql": "SELECT LLM('Summarize the group.', t.d, COUNT(*)) FROM t JOIN s ON t._rid = s.tid AND s.f <= 2 GROUP BY t.d",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 9
+    },
+    {
+      "seed": 415,
+      "sql": "SELECT LLM('Summarize the row.', t.c) FROM s JOIN t ON t.c = s.f WHERE s.f <= 2",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 416,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 417,
+      "sql": "SELECT LLM('Summarize the group.', t.d, AVG(t.c)) FROM s JOIN t ON t._rid = s.tid GROUP BY t.d",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 418,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 419,
+      "sql": "SELECT LLM('Summarize the group.', t.d, COUNT(*)) FROM s JOIN t ON t._rid = s.tid WHERE t.a = 'z' GROUP BY t.d",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 420,
+      "sql": "SELECT LLM('Summarize the row.', t.d, s.tid, CAST(CASE WHEN s.e = 'm' THEN 'x' ELSE '1' END AS INTEGER) AS err_e) FROM t JOIN s ON t._rid = s.tid WHERE s.e = 'm'",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 421,
+      "sql": "SELECT LLM('Summarize the row.', t.c, t.a) FROM t JOIN s ON t.c = s.f AND t.c <= 4",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 422,
+      "sql": "SELECT LLM('Summarize the row.', t.c, CAST(CASE WHEN s.f = 3 THEN 'x' ELSE '1' END AS INTEGER) AS err_f) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 423,
+      "sql": "SELECT LLM('Summarize the group.', t.d, AVG(t.c)) FROM s JOIN t ON t._rid = s.tid AND t.c <= 2 WHERE t.d GROUP BY t.d",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 424,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN t.d = FALSE THEN 'x' ELSE '1' END AS INTEGER) AS err_d, t.c) FROM s JOIN t ON t.c = s.f AND NOT t.d",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 425,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 426,
+      "sql": "SELECT LLM('Summarize the row.', s.tid) FROM t JOIN s ON t._rid = s.tid AND s.f <= 1",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 427,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, t.d, s.f) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 4,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 428,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.tid = 7 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 429,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, CAST(CASE WHEN t.c = 3 THEN 'x' ELSE '1' END AS INTEGER) AS err_c, s.f) FROM s JOIN t ON t._rid = s.tid WHERE t.c <= 1",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 8
+    },
+    {
+      "seed": 430,
+      "sql": "SELECT LLM('Summarize the group.', t.a, COUNT(*)) FROM t JOIN s ON t._rid = s.tid GROUP BY t.a",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 431,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 432,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 433,
+      "sql": "SELECT LLM('Summarize the row.', s.f) FROM s JOIN t ON t._rid = s.tid WHERE NOT t.d",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 434,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, COUNT(*)) FROM s JOIN t ON t._rid = s.tid AND t.a = 'y' WHERE s.f <= 3 GROUP BY s.tid",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 9
+    },
+    {
+      "seed": 435,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.tid = 0 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid) FROM t JOIN s ON t._rid = s.tid AND s.f <= 2",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 436,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN t.c = 3 THEN 'match' ELSE 'other' END AS case_c, s.e, t.a) FROM s JOIN t ON t.c = s.f WHERE s.e = 'm'",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 9,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 437,
+      "sql": "SELECT LLM('Summarize the row.', s.f, t.d AS v_d, CASE WHEN t.a = 'z' THEN 'match' ELSE 'other' END AS case_a) FROM t JOIN s ON t._rid = s.tid AND t.a = 'y'",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 438,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 439,
+      "sql": "SELECT LLM('Summarize the row.', t.c, s.e, CAST(CASE WHEN t.d = TRUE THEN 'x' ELSE '1' END AS INTEGER) AS err_d) FROM s JOIN t ON t.c = s.f WHERE NOT t.d",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 4,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 440,
+      "sql": "SELECT LLM('Summarize the row.', t.a) FROM s JOIN t ON t.c = s.f WHERE s.f <= 2",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 441,
+      "sql": "SELECT LLM('Summarize the group.', t.c, COUNT(*)) FROM s JOIN t ON t._rid = s.tid GROUP BY t.c",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 442,
+      "sql": "SELECT LLM('Summarize the group.', t.c, AVG(t.c)) FROM s JOIN t ON t._rid = s.tid WHERE s.tid <= 3 GROUP BY t.c",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 10
+    },
+    {
+      "seed": 443,
+      "sql": "SELECT LLM('Summarize the group.', s.f, COUNT(*)) FROM t JOIN s ON t.c = s.f GROUP BY s.f",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 8
+    },
+    {
+      "seed": 444,
+      "sql": "SELECT LLM('Summarize the row.', s.e, t.d, t.c) FROM t JOIN s ON t.c = s.f",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 7,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 445,
+      "sql": "SELECT LLM('Summarize the row.', s.e, t.d, CAST(CASE WHEN s.tid = 4 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid) FROM s JOIN t ON t._rid = s.tid AND t.c <= 2 WHERE s.tid <= 1",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 446,
+      "sql": "SELECT LLM('Summarize the group.', t.c, COUNT(*)) FROM s JOIN t ON t._rid = s.tid GROUP BY t.c",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 8
+    },
+    {
+      "seed": 447,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, AVG(t.c)) FROM s JOIN t ON t._rid = s.tid GROUP BY s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 448,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 449,
+      "sql": "SELECT LLM('Summarize the row.', t.c, s.e) FROM t JOIN s ON t.c = s.f AND s.f <= 1",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 9,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 4
+    },
+    {
+      "seed": 450,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, CAST(CASE WHEN s.f = 1 THEN 'x' ELSE '1' END AS INTEGER) AS err_f, s.e) FROM t JOIN s ON t._rid = s.tid WHERE s.tid <= 0",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 451,
+      "sql": "SELECT LLM('Summarize the row.', t.d) FROM t JOIN s ON t._rid = s.tid WHERE NOT t.d",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 4,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 452,
+      "sql": "SELECT LLM('Summarize the row.', t.a AS v_a) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 6,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 453,
+      "sql": "SELECT LLM('Summarize the group.', s.e, AVG(t.c)) FROM s JOIN t ON t._rid = s.tid AND s.e = 'n' WHERE t.c <= 1 GROUP BY s.e",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 454,
+      "sql": "SELECT LLM('Summarize the row.', s.f, CAST(CASE WHEN s.tid = 6 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid, s.e AS v_e) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 5,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 455,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN t.d = FALSE THEN 'x' ELSE '1' END AS INTEGER) AS err_d, CAST(CASE WHEN s.tid = 4 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid) FROM s JOIN t ON t._rid = s.tid WHERE t.a = 'y'",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 456,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN t.d = FALSE THEN 'x' ELSE '1' END AS INTEGER) AS err_d) FROM t JOIN s ON t._rid = s.tid AND t.c <= 2",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 457,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, t.c, t.d) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 4,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 458,
+      "sql": "SELECT LLM('Summarize the row.', s.tid) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 6,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 459,
+      "sql": "SELECT LLM('Summarize the row.', s.f) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 460,
+      "sql": "SELECT LLM('Summarize the group.', s.e, AVG(t.c)) FROM s JOIN t ON t.c = s.f GROUP BY s.e",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 461,
+      "sql": "SELECT LLM('Summarize the group.', s.tid, AVG(t.c)) FROM s JOIN t ON t._rid = s.tid WHERE t.c <= 2 GROUP BY s.tid",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 462,
+      "sql": "SELECT LLM('Summarize the row.', t.a, s.tid AS v_tid) FROM t JOIN s ON t._rid = s.tid AND s.tid <= 4 WHERE t.c <= 2",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 1
+    },
+    {
+      "seed": 463,
+      "sql": "SELECT LLM('Summarize the group.', t.c, COUNT(*)) FROM t JOIN s ON t.c = s.f AND t.c <= 4 WHERE t.d GROUP BY t.c",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 5
+    },
+    {
+      "seed": 464,
+      "sql": "SELECT LLM('Summarize the group.', s.f, COUNT(*)) FROM t JOIN s ON t.c = s.f WHERE t.c <= 2 GROUP BY s.f",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 465,
+      "sql": "SELECT LLM('Summarize the row.', t.a AS v_a, s.tid AS v_tid) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 466,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 467,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 468,
+      "sql": "SELECT LLM('Summarize the group.', s.e, AVG(t.c)) FROM t JOIN s ON t._rid = s.tid WHERE s.e = 'm' GROUP BY s.e",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 469,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, s.f AS v_f) FROM t JOIN s ON t._rid = s.tid WHERE t.a = 'z'",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 470,
+      "sql": "SELECT LLM('Summarize the row.', s.f, s.tid, t.a) FROM s JOIN t ON t._rid = s.tid AND t.c <= 4",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 9
+    },
+    {
+      "seed": 471,
+      "sql": "SELECT LLM('Summarize the group.', t.a, COUNT(*)) FROM t JOIN s ON t._rid = s.tid AND t.c <= 4 WHERE t.c <= 1 GROUP BY t.a",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 472,
+      "sql": "SELECT LLM('Summarize the row.', t.a, s.f) FROM s JOIN t ON t._rid = s.tid WHERE t.a = 'z'",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 10
+    },
+    {
+      "seed": 473,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 474,
+      "sql": "SELECT LLM('Summarize the row.', s.e) FROM s JOIN t ON t._rid = s.tid WHERE t.a = 'x'",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 475,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN t.a = 'x' THEN 'x' ELSE '1' END AS INTEGER) AS err_a, CAST(CASE WHEN s.f = 1 THEN 'x' ELSE '1' END AS INTEGER) AS err_f) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 476,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN t.c = 4 THEN 'x' ELSE '1' END AS INTEGER) AS err_c, CASE WHEN s.tid = 5 THEN 'match' ELSE 'other' END AS case_tid, t.d) FROM s JOIN t ON t._rid = s.tid AND s.tid <= 0",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 477,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.tid = 2 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid, t.a, t.c AS v_c) FROM s JOIN t ON t._rid = s.tid WHERE t.c <= 2",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 478,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 479,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 480,
+      "sql": "SELECT LLM('Summarize the row.', t.a) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 2
+    },
+    {
+      "seed": 481,
+      "sql": "SELECT LLM('Summarize the group.', t.c, AVG(t.c)) FROM s JOIN t ON t.c = s.f WHERE s.f <= 1 GROUP BY t.c",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 482,
+      "sql": "SELECT LLM('Summarize the row.', s.tid) FROM s JOIN t ON t._rid = s.tid WHERE t.a = 'x'",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 10
+    },
+    {
+      "seed": 483,
+      "sql": "SELECT LLM('Summarize the row.', t.c) FROM t JOIN s ON t._rid = s.tid AND t.c <= 4 WHERE t.d",
+      "issuer": "R3",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 484,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN s.f = 2 THEN 'x' ELSE '1' END AS INTEGER) AS err_f, t.a, t.c) FROM s JOIN t ON t.c = s.f AND t.a = 'y'",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 485,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 486,
+      "sql": "SELECT LLM('Summarize the row.', s.tid, s.e AS v_e) FROM t JOIN s ON t._rid = s.tid AND s.tid <= 3",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 4,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 7
+    },
+    {
+      "seed": 487,
+      "sql": "SELECT LLM('Summarize the row.', CAST(CASE WHEN t.d = FALSE THEN 'x' ELSE '1' END AS INTEGER) AS err_d, CASE WHEN s.e = 'n' THEN 'match' ELSE 'other' END AS case_e, s.tid AS v_tid) FROM s JOIN t ON t._rid = s.tid WHERE NOT t.d",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 488,
+      "sql": "SELECT LLM('Summarize the row.', s.f, CAST(CASE WHEN s.e = 'n' THEN 'x' ELSE '1' END AS INTEGER) AS err_e, CAST(CASE WHEN t.c = 4 THEN 'x' ELSE '1' END AS INTEGER) AS err_c) FROM s JOIN t ON t._rid = s.tid AND t.c <= 4 WHERE s.tid <= 7",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 489,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN s.e = 'm' THEN 'match' ELSE 'other' END AS case_e) FROM t JOIN s ON t._rid = s.tid",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 1,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 9
+    },
+    {
+      "seed": 490,
+      "sql": "SELECT LLM('Summarize the row.', s.e, s.f) FROM t JOIN s ON t._rid = s.tid WHERE t.d",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 3
+    },
+    {
+      "seed": 491,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 492,
+      "sql": "SELECT LLM('Summarize the group.', t.a, COUNT(*)) FROM t JOIN s ON t._rid = s.tid GROUP BY t.a",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 12
+    },
+    {
+      "seed": 493,
+      "sql": "SELECT LLM('Summarize the row.', t.d AS v_d, t.a, CAST(CASE WHEN s.tid = 7 THEN 'x' ELSE '1' END AS INTEGER) AS err_tid) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 3,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 8
+    },
+    {
+      "seed": 494,
+      "sql": "SELECT LLM('Summarize the group.', t.a, AVG(t.c)) FROM s JOIN t ON t.c = s.f AND NOT t.d WHERE NOT t.d GROUP BY t.a",
+      "issuer": "R1",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 2,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 11
+    },
+    {
+      "seed": 495,
+      "sql": "SELECT LLM('Summarize the row.', s.f, t.a) FROM s JOIN t ON t.c = s.f WHERE s.f <= 1",
+      "issuer": "R1",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 6
+    },
+    {
+      "seed": 496,
+      "sql": "SELECT LLM('Summarize the row.', CASE WHEN t.a = 'x' THEN 'match' ELSE 'other' END AS case_a) FROM s JOIN t ON t._rid = s.tid",
+      "issuer": "R3",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 5,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 497,
+      "sql": "SELECT LLM('Summarize the group.', s.f, COUNT(*)) FROM t JOIN s ON t._rid = s.tid GROUP BY s.f",
+      "issuer": "R2",
+      "strict": true,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    },
+    {
+      "seed": 498,
+      "skipped": "no join key the issuer may read"
+    },
+    {
+      "seed": 499,
+      "sql": "SELECT LLM('Summarize the row.', t.c AS v_c, s.tid) FROM t JOIN s ON t._rid = s.tid AND s.e = 'm' WHERE s.e = 'n'",
+      "issuer": "R2",
+      "strict": false,
+      "premise_ok": true,
+      "prompts": 0,
+      "fallbacks": 0,
+      "c1_violations": 0,
+      "columns_only_violations": 0
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "results": {
+    "none": {
+      "checked": 500,
+      "failing_cases": 0,
+      "examples": []
+    },
+    "where_flow": {
+      "checked": 500,
+      "failing_cases": 20,
+      "examples": [
+        "SELECT LLM('Summarize the row.', c, b AS note_b) FROM t WHERE b = 'p'",
+        "SELECT LLM('Summarize the row.', a) FROM t WHERE b = 'q'",
+        "SELECT LLM('Summarize the row.', c, d, a) FROM t WHERE d"
+      ]
+    },
+    "on_flow": {
+      "checked": 500,
+      "failing_cases": 7,
+      "examples": [
+        "SELECT LLM('Summarize the row.', t1.b) FROM t t1 JOIN t t2 ON t1._rid = t2._rid AND t2.b = 'p'",
+        "SELECT LLM('Summarize the row.', t1.a || '' AS cat_a) FROM t t1 JOIN t t2 ON t1._rid = t2._rid AND t2.a = 'y'",
+        "SELECT LLM('Summarize the row.', t1.d, t1.b) FROM t t1 JOIN t t2 ON t1._rid = t2._rid AND t2.a = 'x'"
+      ]
+    },
+    "group_flow": {
+      "checked": 500,
+      "failing_cases": 0,
+      "examples": []
+    },
+    "rls_flow": {
+      "checked": 500,
+      "failing_cases": 20,
+      "examples": [
+        "SELECT LLM('Summarize the group.', d, COUNT(*)) FROM t WHERE NOT d GROUP BY d",
+        "SELECT LLM('Summarize the row.', t1.c, t1.d, t1.a AS a, t1.b AS b) FROM t t1 JOIN t t2 ON t1._rid = t2._rid AND t2.b = 'q'",
+        "SELECT LLM('Summarize the row.', c AS c) FROM t"
+      ]
+    },
+    "row_label": {
+      "checked": 500,
+      "failing_cases": 0,
+      "examples": []
+    },
+    "scope": {
+      "checked": 500,
+      "failing_cases": 42,
+      "examples": [
+        "SELECT LLM('Summarize the row.', b AS b, a) FROM t WHERE b = 'q'",
+        "SELECT LLM('Summarize the group.', d, COUNT(*)) FROM t WHERE NOT d GROUP BY d",
+        "SELECT LLM('Summarize the row.', b AS b, a, c) FROM t"
+      ]
+    },
+    "agg_scope": {
+      "checked": 500,
+      "failing_cases": 0,
+      "examples": []
+    },
+    "template_flow": {
+      "checked": 500,
+      "failing_cases": 54,
+      "examples": [
+        "SELECT LLM('Summarize the row.', c) FROM t WHERE NOT d",
+        "SELECT LLM('Summarize the row.', b || '' AS cat_b, c) FROM t WHERE c <= 2",
+        "SELECT LLM('Summarize the group.', d, COUNT(*)) FROM t WHERE NOT d GROUP BY d"
+      ]
+    },
+    "killed": 5,
+    "mutants": 8
+  }
+}

@@ -1,0 +1,4 @@
+exp: e10_c1_fuzz
+cases: 500
+perturbations: 6
+workers: 4

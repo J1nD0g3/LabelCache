@@ -1,0 +1,24 @@
+{
+  "results": [
+    {
+      "workload": "hospital",
+      "layout": "label_nopad",
+      "policy": "ours_alias",
+      "sim_policy": "label_alias_copy",
+      "rep": 0,
+      "requests": 1280,
+      "prompt_tokens": 109579,
+      "capacity_blocks": 579,
+      "vllm_cached_tokens": 78496,
+      "sim_cached_tokens": 78496,
+      "vllm_saved_frac": 0.7163416348022887,
+      "rel_diff": 0.0,
+      "requests_mismatched": 0,
+      "ttft_sum_s": 45.86838344647549,
+      "ttft_median_ms": 34.90742214489728,
+      "within_3pct": true
+    }
+  ],
+  "all_within_3pct": true,
+  "done": true
+}

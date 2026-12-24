@@ -1,0 +1,4 @@
+exp: e27_fuzz_two_tables
+cases: 500
+perturbations: 6
+workers: 8

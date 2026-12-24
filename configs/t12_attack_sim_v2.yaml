@@ -1,0 +1,11 @@
+# T12 revisited: CacheSolidarity-style now follows the paper (owner + attack flag, activator on); SafeKV-style
+# with a PII detector added; single-shot attacks run against one shared cache (sequential, benign) as well as
+# a fresh cache per guess (the attacker is the first other user to touch the victim's prefix).
+exp: t12_attack_sim
+seed: 0
+capacity_blocks: 2379
+victim_batch: 50
+n_targets: 50
+n_candidates: 20
+modes: [fresh, sequential, benign]
+policies: [no_defense, isolation, boundary_salt, role_salt, readerset_salt, safekv, safekv_pii, solidarity, label_key]

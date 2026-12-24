@@ -1,0 +1,16 @@
+# Shared and fresh client connections interleaved in one run at the same n per arm
+# (1,000 trials per kind and mode), so a shift found in one mode and not the other is not a sample-size artifact.
+# Labels as in configs/e43_timing_client_check_v2.yaml; the threshold is fitted on half the trials, tested on the rest.
+exp: e43_timing_client_check
+url: http://localhost:8006
+gpu: "6"
+lengths: [2048]
+readers: 21
+kinds: [cold, denied, held]
+client_modes: [shared, fresh]
+reps: 1000
+warmup: 20
+seed: 153
+prewarm_client: true
+c3: final
+uphit: copy

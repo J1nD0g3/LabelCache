@@ -1,0 +1,20 @@
+exp: e41_refresh_replay
+url: http://localhost:8001
+gpu: '1'
+server_refresh: all
+repeats: 1
+policies:
+- ours_alias
+sim_policy:
+  ours_alias: label_alias
+workloads:
+- name: liu_movies
+  gen:
+    n_users: 16
+    n_roles: 3
+    overlap: 0.5
+    rows_per_query: 20
+    queries_per_user: 4
+    seed: 0
+    layout: label_nopad
+    activity: up

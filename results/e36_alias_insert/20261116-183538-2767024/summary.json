@@ -1,0 +1,8 @@
+{
+  "insert_alias_absent_us": 34.62855238467455,
+  "insert_alias_one_block_us": 45.59895023703575,
+  "insert_alias_two_blocks_us": 32.78302028775215,
+  "insert_absent_us": 24.13615584373474,
+  "insert_one_block_us": 46.128989197313786,
+  "insert_two_blocks_us": 37.156627513468266
+}

@@ -1,0 +1,4 @@
+exp: e33_adaptive_fuzz
+cases: 300
+perturbations: 6
+workers: 8

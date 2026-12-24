@@ -1,0 +1,13 @@
+exp: e37_timing_long_v2
+url: http://localhost:8002
+gpu: '2'
+lengths:
+- 4096
+- 7936
+tail_lengths:
+- 4096
+readers: 3
+reps: 300
+warmup: 20
+seed: 37
+prewarm_client: true

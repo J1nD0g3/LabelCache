@@ -1,0 +1,18 @@
+{
+  "label_nopad": {
+    "n": 500,
+    "exact": 63,
+    "yes_no_n": 87,
+    "yes_no_agree": 86,
+    "exact_rate": 0.126,
+    "yes_no_rate": 0.9885057471264368
+  },
+  "label": {
+    "n": 500,
+    "exact": 25,
+    "yes_no_n": 87,
+    "yes_no_agree": 84,
+    "exact_rate": 0.05,
+    "yes_no_rate": 0.9655172413793104
+  }
+}

@@ -1,0 +1,16 @@
+exp: e27_mutation_two_tables
+fuzzer: fuzz2
+cases: 500
+perturbations: 6
+workers: 8
+mutants:
+- where_flow
+- on_flow
+- group_flow
+- rls_flow
+- row_label
+- scope
+- agg_scope
+- template_flow
+- error_flow
+- barrier

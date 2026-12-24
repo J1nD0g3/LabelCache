@@ -1,0 +1,20 @@
+exp: t12_attack_sim
+seed: 0
+capacity_blocks: 2379
+victim_batch: 50
+n_targets: 50
+n_candidates: 20
+modes:
+- fresh
+- sequential
+- benign
+policies:
+- no_defense
+- isolation
+- boundary_salt
+- role_salt
+- readerset_salt
+- safekv
+- safekv_pii
+- solidarity
+- label_key

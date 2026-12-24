@@ -1,0 +1,48 @@
+exp: e29_kv_suffix
+url: http://localhost:8000
+gpu: '0'
+warmup: 20
+trials: 10
+prefix_tokens: 512
+probe_tokens: 64
+max_tokens: 8
+batch_invariant: true
+arms:
+- - 16
+  - 0
+- - 32
+  - 0
+- - 48
+  - 0
+- - 64
+  - 0
+- - 96
+  - 0
+- - 128
+  - 0
+- - 192
+  - 0
+- - 256
+  - 0
+- - 384
+  - 0
+- - 512
+  - 0
+- - 768
+  - 0
+- - 1024
+  - 0
+- - 1536
+  - 0
+- - 2048
+  - 0
+- - 3072
+  - 0
+- - 4096
+  - 0
+- - 6144
+  - 0
+- - 7424
+  - 0
+- - cold
+  - 0

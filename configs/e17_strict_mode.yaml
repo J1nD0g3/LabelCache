@@ -1,0 +1,7 @@
+# Reuse under C1's strict mode (issuer-written predicates carry the issuer's role) vs default labels.
+exp: e17_strict_mode
+seeds: [0, 1, 2, 3, 4]
+policies: [no_defense, isolation, role_salt, label_key]
+workloads:
+  - {name: hospital, gen: {n_roles: 4, n_users: 16, overlap: 0.5, queries_per_user: 4, rows_per_query: 20}}
+  - {name: hr, gen: {n_roles: 4, n_users: 16, overlap: 0.5, queries_per_user: 4, rows_per_query: 20}}

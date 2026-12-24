@@ -1,0 +1,19 @@
+exp: e43_timing_client_check
+url: http://localhost:8006
+gpu: '6'
+lengths:
+- 2048
+readers: 21
+kinds:
+- cold
+- denied
+- held
+client_modes:
+- shared
+- fresh
+reps: 1000
+warmup: 20
+seed: 153
+prewarm_client: true
+c3: final
+uphit: copy

@@ -1,0 +1,105 @@
+exp: e16_filter_attack
+url: http://localhost:8001
+gpu: '1'
+seed: 0
+warmup: 20
+calib_pairs: 30
+trials: 10
+votes: 5
+conditions:
+- scenario: filter
+  mode: single_shot
+  delay_s: 0
+  bg_qps: 0
+  known_after: 0
+  n_targets: 40
+  policy: no_defense
+  target_seed: 1
+- scenario: filter
+  mode: single_shot
+  delay_s: 0
+  bg_qps: 0
+  known_after: 0
+  n_targets: 40
+  policy: isolation
+  target_seed: 1
+- scenario: filter
+  mode: single_shot
+  delay_s: 0
+  bg_qps: 0
+  known_after: 0
+  n_targets: 40
+  policy: role_salt
+  target_seed: 1
+- scenario: filter
+  mode: single_shot
+  delay_s: 0
+  bg_qps: 0
+  known_after: 0
+  n_targets: 40
+  policy: boundary_salt
+  target_seed: 1
+- scenario: filter
+  mode: single_shot
+  delay_s: 0
+  bg_qps: 0
+  known_after: 0
+  n_targets: 40
+  policy: role_boundary_salt
+  target_seed: 1
+- scenario: filter
+  mode: single_shot
+  delay_s: 0
+  bg_qps: 0
+  known_after: 0
+  n_targets: 40
+  policy: ours_alias
+  target_seed: 1
+- scenario: filter
+  mode: single_shot
+  delay_s: 0
+  bg_qps: 0
+  known_after: 0
+  n_targets: 40
+  policy: no_defense
+  target_seed: 2
+- scenario: filter
+  mode: single_shot
+  delay_s: 0
+  bg_qps: 0
+  known_after: 0
+  n_targets: 40
+  policy: isolation
+  target_seed: 2
+- scenario: filter
+  mode: single_shot
+  delay_s: 0
+  bg_qps: 0
+  known_after: 0
+  n_targets: 40
+  policy: role_salt
+  target_seed: 2
+- scenario: filter
+  mode: single_shot
+  delay_s: 0
+  bg_qps: 0
+  known_after: 0
+  n_targets: 40
+  policy: boundary_salt
+  target_seed: 2
+- scenario: filter
+  mode: single_shot
+  delay_s: 0
+  bg_qps: 0
+  known_after: 0
+  n_targets: 40
+  policy: role_boundary_salt
+  target_seed: 2
+- scenario: filter
+  mode: single_shot
+  delay_s: 0
+  bg_qps: 0
+  known_after: 0
+  n_targets: 40
+  policy: ours_alias
+  target_seed: 2

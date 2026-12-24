@@ -1,0 +1,5 @@
+exp: e11_sql_attack
+seed: 0
+victim_rows: 30
+targets: 20
+candidates: 20

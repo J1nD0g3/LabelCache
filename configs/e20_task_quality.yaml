@@ -1,0 +1,9 @@
+# Task accuracy against ground truth (review sentiment, star rating) under three column orders; no prefix reuse.
+exp: e20_task_quality
+url: http://localhost:8000
+gpu: "0"
+seed: 0
+concurrency: 32
+max_tokens: 4
+layouts: [original, ggr, label_nopad]
+tasks: [movies, products]

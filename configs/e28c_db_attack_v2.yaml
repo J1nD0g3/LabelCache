@@ -1,0 +1,15 @@
+# Rerun on the final patch, ours = C1 up labels + C3 reader keys (ours_up).
+# The single-shot timing attack through the database path, timed at the SQL client
+# (C1 rewrite and labeling in DuckDB, prompt building, HTTP, first token); no defense vs ours, interleaved.
+exp: e28_db_attack
+url: http://localhost:8000
+gpu: "0"
+seed: 0
+warmup: 20
+victim_rows: 100
+targets: 50
+candidates: 20
+calib_pairs: 50
+repeats: 10
+cases: [diagnosis, layoff]
+policies: [no_defense, ours_up]

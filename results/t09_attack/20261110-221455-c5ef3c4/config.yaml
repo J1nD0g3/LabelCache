@@ -1,0 +1,53 @@
+exp: t09_attack
+url: http://localhost:8001
+gpu: '5'
+seed: 0
+warmup: 20
+victim_batch: 50
+n_targets: 50
+n_candidates: 20
+calib_pairs: 30
+trials: 10
+votes: 5
+conditions:
+- scenario: diagnosis
+  mode: single_shot
+  delay_s: 0
+  bg_qps: 0
+  known_after: 15
+  labels: true
+- scenario: diagnosis
+  mode: single_shot
+  delay_s: 0
+  bg_qps: 0
+  known_after: 15
+- scenario: diagnosis
+  mode: single_shot
+  delay_s: 0
+  bg_qps: 1
+  known_after: 15
+  labels: true
+- scenario: diagnosis
+  mode: upper_bound
+  delay_s: 0
+  bg_qps: 0
+  known_after: 15
+  n_targets: 10
+  labels: true
+- scenario: layoff
+  mode: single_shot
+  delay_s: 0
+  bg_qps: 0
+  known_after: 15
+  labels: true
+- scenario: layoff
+  mode: single_shot
+  delay_s: 0
+  bg_qps: 0
+  known_after: 15
+- scenario: layoff
+  mode: upper_bound
+  delay_s: 0
+  bg_qps: 0
+  known_after: 15
+  labels: true

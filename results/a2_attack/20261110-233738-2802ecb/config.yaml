@@ -1,0 +1,63 @@
+exp: a2_attack
+url: http://localhost:8000
+gpu: '4'
+seed: 0
+warmup: 20
+victim_batch: 50
+n_targets: 50
+n_candidates: 20
+calib_pairs: 30
+trials: 10
+votes: 5
+conditions:
+- scenario: diagnosis
+  mode: single_shot
+  delay_s: 10
+  bg_qps: 0
+  known_after: 15
+  n_targets: 10
+- scenario: diagnosis
+  mode: single_shot
+  delay_s: 60
+  bg_qps: 0
+  known_after: 15
+  n_targets: 5
+- scenario: diagnosis
+  mode: single_shot
+  delay_s: 300
+  bg_qps: 0
+  known_after: 15
+  n_targets: 3
+- scenario: layoff
+  mode: single_shot
+  delay_s: 10
+  bg_qps: 0
+  known_after: 15
+  n_targets: 10
+- scenario: layoff
+  mode: single_shot
+  delay_s: 60
+  bg_qps: 0
+  known_after: 15
+  n_targets: 6
+- scenario: layoff
+  mode: single_shot
+  delay_s: 300
+  bg_qps: 0
+  known_after: 15
+  n_targets: 4
+- scenario: layoff
+  mode: single_shot
+  delay_s: 0
+  bg_qps: 1
+  known_after: 15
+- scenario: layoff
+  mode: single_shot
+  delay_s: 0
+  bg_qps: 4
+  known_after: 15
+- scenario: layoff
+  mode: upper_bound
+  delay_s: 0
+  bg_qps: 0
+  known_after: 15

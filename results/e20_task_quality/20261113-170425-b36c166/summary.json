@@ -1,0 +1,101 @@
+{
+  "movies": {
+    "n": 600,
+    "orders": {
+      "original": [
+        "reviewcontent",
+        "topcritic",
+        "movietitle",
+        "movieinfo",
+        "genres",
+        "productioncompany"
+      ],
+      "ggr": [
+        "movieinfo",
+        "reviewcontent",
+        "productioncompany",
+        "genres",
+        "movietitle",
+        "topcritic"
+      ],
+      "label_nopad": [
+        "movieinfo",
+        "productioncompany",
+        "genres",
+        "movietitle",
+        "topcritic",
+        "reviewcontent"
+      ]
+    },
+    "accuracy": {
+      "original": 0.89,
+      "ggr": 0.8966666666666666,
+      "label_nopad": 0.905
+    },
+    "parsed": {
+      "original": 600,
+      "ggr": 600,
+      "label_nopad": 600
+    },
+    "same_answer_vs_original": {
+      "ggr": 0.94,
+      "label_nopad": 0.9583333333333334
+    },
+    "mcnemar_p_vs_original": {
+      "ggr": 0.617719317029696,
+      "label_nopad": 0.10775214433670044
+    }
+  },
+  "products": {
+    "n": 600,
+    "orders": {
+      "original": [
+        "text",
+        "description",
+        "parent_asin",
+        "review_title",
+        "verified_purchase",
+        "product_title"
+      ],
+      "ggr": [
+        "description",
+        "product_title",
+        "text",
+        "review_title",
+        "parent_asin",
+        "verified_purchase"
+      ],
+      "label_nopad": [
+        "description",
+        "product_title",
+        "parent_asin",
+        "text",
+        "review_title",
+        "verified_purchase"
+      ]
+    },
+    "accuracy": {
+      "original": 0.5116666666666667,
+      "ggr": 0.5383333333333333,
+      "label_nopad": 0.5283333333333333
+    },
+    "parsed": {
+      "original": 599,
+      "ggr": 599,
+      "label_nopad": 599
+    },
+    "same_answer_vs_original": {
+      "ggr": 0.8166666666666667,
+      "label_nopad": 0.8333333333333334
+    },
+    "mcnemar_p_vs_original": {
+      "ggr": 0.051893895928921435,
+      "label_nopad": 0.2450608330229457
+    },
+    "mae": {
+      "original": 0.6766666666666666,
+      "ggr": 0.6116666666666667,
+      "label_nopad": 0.6416666666666667
+    }
+  }
+}

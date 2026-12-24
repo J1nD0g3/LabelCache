@@ -1,0 +1,130 @@
+{
+  "results": [
+    {
+      "scenario": "diagnosis",
+      "policy": "no_defense",
+      "sybils": 1,
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "isolation",
+      "sybils": 1,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "boundary_salt",
+      "sybils": 1,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "safekv",
+      "sybils": 1,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "solidarity",
+      "sybils": 1,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "solidarity",
+      "sybils": 3,
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "diagnosis",
+      "policy": "label_key",
+      "sybils": 1,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 50,
+      "n_neg": 950
+    },
+    {
+      "scenario": "layoff",
+      "policy": "no_defense",
+      "sybils": 1,
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "isolation",
+      "sybils": 1,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "boundary_salt",
+      "sybils": 1,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "safekv",
+      "sybils": 1,
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "solidarity",
+      "sybils": 1,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "solidarity",
+      "sybils": 3,
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    },
+    {
+      "scenario": "layoff",
+      "policy": "label_key",
+      "sybils": 1,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "n_pos": 25,
+      "n_neg": 25
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+exp: s5_rows
+base_gen:
+  queries_per_user: 1
+  seed: 0
+n_users:
+- 16
+n_roles:
+- 3
+- 4
+overlap:
+- 0.5
+load:
+- 1.0
+sweep:
+  rows_per_query:
+  - 20
+  - 200
+  - 1000
+layouts:
+- original
+- label_nopad
+policies:
+- no_defense
+- isolation
+- role_salt
+- readerset_salt
+- label_key
+- oracle_block
+workloads:
+- name: hospital
+  max_roles: 4
+- name: hr
+  max_roles: 22
+- name: liu_movies
+  max_roles: 3
+- name: liu_products
+  max_roles: 3

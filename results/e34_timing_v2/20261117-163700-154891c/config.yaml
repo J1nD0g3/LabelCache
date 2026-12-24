@@ -1,0 +1,14 @@
+exp: e34_timing_v2
+url: http://localhost:8002
+gpu: '2'
+lengths:
+- 1024
+- 2048
+tail_lengths:
+- 2048
+readers: 3
+reps: 300
+warmup: 20
+seed: 34
+prewarm_client: true
+c3: final

@@ -1,0 +1,13 @@
+exp: c2_layout
+capacity_blocks: 2379
+layouts: [original, ggr, label_nopad, label]
+policies: [no_defense, isolation, label_key, oracle_block, oracle_token]
+workloads:
+  - name: hospital
+    gen: {n_users: 16, n_roles: 4, overlap: 0.5, rows_per_query: 20, queries_per_user: 4, seed: 0}
+  - name: hr
+    gen: {n_users: 16, n_roles: 4, overlap: 0.5, rows_per_query: 20, queries_per_user: 4, seed: 0}
+  - name: liu_movies
+    gen: {n_users: 16, n_roles: 3, overlap: 0.5, rows_per_query: 20, queries_per_user: 4, seed: 0}
+  - name: liu_products
+    gen: {n_users: 16, n_roles: 3, overlap: 0.5, rows_per_query: 20, queries_per_user: 4, seed: 0}

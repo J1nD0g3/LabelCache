@@ -1,0 +1,9 @@
+exp: t09_hash
+tokens:
+- 1024
+- 2048
+reps: 300
+hash: sha256
+block_size: 16
+labels: 3 label changes per request, signed
+patch: hardened

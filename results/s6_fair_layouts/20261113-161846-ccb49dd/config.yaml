@@ -1,0 +1,40 @@
+exp: s6_fair_layouts
+base_gen:
+  rows_per_query: 20
+  queries_per_user: 4
+  seed: 0
+n_users:
+- 4
+- 16
+- 64
+n_roles:
+- 2
+- 4
+- 8
+overlap:
+- 0.2
+- 0.5
+- 0.8
+load:
+- 0.5
+- 1.0
+- 2.0
+layouts:
+- original
+- ggr
+- label_nopad
+policies:
+- no_defense
+- isolation
+- role_salt
+- label_key
+- oracle_block
+workloads:
+- name: hospital
+  max_roles: 4
+- name: hr
+  max_roles: 22
+- name: liu_movies
+  max_roles: 3
+- name: liu_products
+  max_roles: 3

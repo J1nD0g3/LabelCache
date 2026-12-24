@@ -1,0 +1,13 @@
+exp: e43_timing_client_check
+url: http://localhost:8002
+gpu: '2'
+lengths:
+- 2048
+- 7936
+readers: 3
+reps: 300
+warmup: 20
+seed: 43
+prewarm_client: true
+fresh_client: true
+c3: final

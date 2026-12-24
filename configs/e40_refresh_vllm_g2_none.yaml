@@ -1,0 +1,10 @@
+# Rerun of the E40 slacks that the first run lost to a client bug (the SSE reader also split lines at Unicode line
+# separators inside a generated token). Same seeds as configs/e40_refresh_vllm_g*.yaml, so the runs merge per slack.
+exp: e40_refresh_vllm
+url: http://localhost:8002
+gpu: "2"
+server_refresh: label
+capacity_blocks: 1200
+policies: [no_defense]
+slacks: [120, 150]
+trials: 100

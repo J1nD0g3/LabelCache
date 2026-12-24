@@ -1,0 +1,11 @@
+# E05's pool costs on the final C3: reader keys with up labels and the label-scoped refresh; one LRU pool per
+# prefix label (the channel itself is measured on vLLM by E18).
+exp: e05_eviction
+policy: label_alias_norefresh
+reuse:
+  load: [0.5, 1.0, 2.0]
+  workloads:
+    - {name: hospital, gen: {n_users: 16, n_roles: 4, overlap: 0.5, rows_per_query: 20, queries_per_user: 4, seed: 0, activity: up}}
+    - {name: hr, gen: {n_users: 16, n_roles: 4, overlap: 0.5, rows_per_query: 20, queries_per_user: 4, seed: 0, activity: up}}
+    - {name: liu_movies, gen: {n_users: 16, n_roles: 3, overlap: 0.5, rows_per_query: 20, queries_per_user: 4, seed: 0, activity: up}}
+    - {name: liu_products, gen: {n_users: 16, n_roles: 3, overlap: 0.5, rows_per_query: 20, queries_per_user: 4, seed: 0, activity: up}}

@@ -1,0 +1,1 @@
+Stopped at 11:5x on 2026-11-19 to split the remaining HR work across GPUs 0 and 1 (by context setting). Complete (rate, repeat) groups are reused by the resumed run (config resume_from).

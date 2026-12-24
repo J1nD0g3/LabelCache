@@ -1,0 +1,5 @@
+# A short version of e10_c1_fuzz (its first 60 cases), for a first check on any machine.
+exp: quick_c1_fuzz
+cases: 60
+perturbations: 6
+workers: 2

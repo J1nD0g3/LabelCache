@@ -1,0 +1,11 @@
+# E40 (the LRU refresh attack, 1,200-block server) on the final patch: copy-on-up-hit, sources released before allocation.
+exp: e40_refresh_vllm
+url: http://localhost:8006
+gpu: "6"
+server_refresh: copy
+capacity_blocks: 1200
+policies: [ours]
+slacks: [60, 90, 120, 150]
+trials: 100
+uphit: copy
+patch: r16

@@ -1,0 +1,175 @@
+{
+  "results": [
+    {
+      "name": "summary_doctor",
+      "db": "hospital",
+      "role": "Doctor",
+      "c1": {
+        "checks": 1272,
+        "violations": 0,
+        "examples": []
+      },
+      "naive": {
+        "checks": 1272,
+        "violations": 0,
+        "examples": []
+      }
+    },
+    {
+      "name": "summary_nurse",
+      "db": "hospital",
+      "role": "Nurse",
+      "c1": {
+        "checks": 1272,
+        "violations": 0,
+        "examples": []
+      },
+      "naive": {
+        "checks": 1272,
+        "violations": 0,
+        "examples": []
+      }
+    },
+    {
+      "name": "reminder_flagged",
+      "db": "hospital",
+      "role": "Doctor",
+      "c1": {
+        "checks": 48,
+        "violations": 0,
+        "examples": []
+      },
+      "naive": {
+        "checks": 2001,
+        "violations": 1908,
+        "examples": [
+          {
+            "reader": "Nurse",
+            "prefix_end": "in plain English.\n\nWrite a reminder.\n\nname: Pete McLaughlin\n",
+            "in_original": false
+          },
+          {
+            "reader": "Nurse",
+            "prefix_end": ".\n\nWrite a reminder.\n\nname: Woodrow Osinski\nage: 48\n\nAnswer:",
+            "in_original": false
+          },
+          {
+            "reader": "Nurse",
+            "prefix_end": "ish.\n\nWrite a reminder.\n\nname: Johnny Stehr\nage: 66\n\nAnswer:",
+            "in_original": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "chronic_count_by_city",
+      "db": "hospital",
+      "role": "Doctor",
+      "c1": {
+        "checks": 2886,
+        "violations": 0,
+        "examples": []
+      },
+      "naive": {
+        "checks": 2892,
+        "violations": 0,
+        "examples": []
+      }
+    },
+    {
+      "name": "exit_interview",
+      "db": "hr",
+      "role": "HR",
+      "c1": {
+        "checks": 171,
+        "violations": 0,
+        "examples": []
+      },
+      "naive": {
+        "checks": 28074,
+        "violations": 27668,
+        "examples": [
+          {
+            "reader": "Employee",
+            "prefix_end": "h.\n\nDraft an exit-interview invitation.\n\nname: Ian Smith U.\n",
+            "in_original": false
+          },
+          {
+            "reader": "Employee",
+            "prefix_end": "\nname: Frances Smith K.\ndepartment: Marketing\nteam: Content\n",
+            "in_original": false
+          },
+          {
+            "reader": "Employee",
+            "prefix_end": "ion.\n\nname: Wen Rossi F.\ndepartment: Marketing\nteam: Growth\n",
+            "in_original": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "salary_by_team",
+      "db": "hr",
+      "role": "HR",
+      "c1": {
+        "checks": 246,
+        "violations": 0,
+        "examples": []
+      },
+      "naive": {
+        "checks": 6546,
+        "violations": 5040,
+        "examples": [
+          {
+            "reader": "Employee",
+            "prefix_end": "e team paid fairly?\n\nteam: Enterprise\navg_salary: 150571.43\n",
+            "in_original": true
+          },
+          {
+            "reader": "Employee",
+            "prefix_end": "the team paid fairly?\n\nteam: Platform\navg_salary: 143714.29\n",
+            "in_original": true
+          },
+          {
+            "reader": "Employee",
+            "prefix_end": "e team paid fairly?\n\nteam: Ops\navg_salary: 81939.25\n\nAnswer:",
+            "in_original": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "directory_employee",
+      "db": "hr",
+      "role": "Employee",
+      "c1": {
+        "checks": 906,
+        "violations": 0,
+        "examples": []
+      },
+      "naive": {
+        "checks": 18516,
+        "violations": 17100,
+        "examples": [
+          {
+            "reader": "Manager_Accounting",
+            "prefix_end": "x695790022 flu\ndepartment: x771448173 alcohol\nteam: Payroll\n",
+            "in_original": false
+          },
+          {
+            "reader": "Manager_Accounting",
+            "prefix_end": "e: x409554935 flu\ndepartment: x575110814 flu\nteam: Platform\n",
+            "in_original": false
+          },
+          {
+            "reader": "Manager_Accounting",
+            "prefix_end": "iefly in plain English.\n\nDirectory entry.\n\nname: Dana Rossi\n",
+            "in_original": true
+          }
+        ]
+      }
+    }
+  ],
+  "c1_violations": 0,
+  "naive_violations": 51716
+}

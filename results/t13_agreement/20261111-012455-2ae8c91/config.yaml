@@ -1,0 +1,37 @@
+exp: t13_agreement
+url: http://localhost:8001
+gpu: '5'
+seed: 0
+max_tokens: 32
+layouts:
+- original
+- label_nopad
+- label
+workloads:
+- name: hospital
+  take: 200
+  gen:
+    n_users: 16
+    n_roles: 4
+    overlap: 0.5
+    rows_per_query: 20
+    queries_per_user: 4
+    seed: 0
+- name: hr
+  take: 150
+  gen:
+    n_users: 16
+    n_roles: 4
+    overlap: 0.5
+    rows_per_query: 20
+    queries_per_user: 4
+    seed: 0
+- name: liu_movies
+  take: 150
+  gen:
+    n_users: 16
+    n_roles: 3
+    overlap: 0.5
+    rows_per_query: 20
+    queries_per_user: 4
+    seed: 0

@@ -1,0 +1,14 @@
+exp: e42_pinning_vllm
+url: http://localhost:8006
+gpu: '6'
+server_refresh: copy
+capacity_blocks: 1200
+policies:
+- ours
+slacks:
+- 60
+- 120
+decode_tokens: 400
+trials: 100
+uphit: copy
+patch: r16

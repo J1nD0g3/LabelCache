@@ -1,0 +1,1245 @@
+{
+  "trials": 10,
+  "reference": "16/0",
+  "batch_invariant": true,
+  "arms": {
+    "32/0": {
+      "same_logprobs": 10,
+      "same_text": 10,
+      "hit": 10,
+      "max_diff_median": 0.0,
+      "max_diff_max": 0.0
+    },
+    "48/0": {
+      "same_logprobs": 10,
+      "same_text": 10,
+      "hit": 10,
+      "max_diff_median": 0.0,
+      "max_diff_max": 0.0
+    },
+    "64/0": {
+      "same_logprobs": 10,
+      "same_text": 10,
+      "hit": 10,
+      "max_diff_median": 0.0,
+      "max_diff_max": 0.0
+    },
+    "96/0": {
+      "same_logprobs": 10,
+      "same_text": 10,
+      "hit": 10,
+      "max_diff_median": 0.0,
+      "max_diff_max": 0.0
+    },
+    "128/0": {
+      "same_logprobs": 10,
+      "same_text": 10,
+      "hit": 10,
+      "max_diff_median": 0.0,
+      "max_diff_max": 0.0
+    },
+    "192/0": {
+      "same_logprobs": 10,
+      "same_text": 10,
+      "hit": 10,
+      "max_diff_median": 0.0,
+      "max_diff_max": 0.0
+    },
+    "256/0": {
+      "same_logprobs": 10,
+      "same_text": 10,
+      "hit": 10,
+      "max_diff_median": 0.0,
+      "max_diff_max": 0.0
+    },
+    "384/0": {
+      "same_logprobs": 10,
+      "same_text": 10,
+      "hit": 10,
+      "max_diff_median": 0.0,
+      "max_diff_max": 0.0
+    },
+    "512/0": {
+      "same_logprobs": 10,
+      "same_text": 10,
+      "hit": 10,
+      "max_diff_median": 0.0,
+      "max_diff_max": 0.0
+    },
+    "768/0": {
+      "same_logprobs": 10,
+      "same_text": 10,
+      "hit": 10,
+      "max_diff_median": 0.0,
+      "max_diff_max": 0.0
+    },
+    "1024/0": {
+      "same_logprobs": 10,
+      "same_text": 10,
+      "hit": 10,
+      "max_diff_median": 0.0,
+      "max_diff_max": 0.0
+    },
+    "1536/0": {
+      "same_logprobs": 10,
+      "same_text": 10,
+      "hit": 10,
+      "max_diff_median": 0.0,
+      "max_diff_max": 0.0
+    },
+    "2048/0": {
+      "same_logprobs": 10,
+      "same_text": 10,
+      "hit": 10,
+      "max_diff_median": 0.0,
+      "max_diff_max": 0.0
+    },
+    "3072/0": {
+      "same_logprobs": 10,
+      "same_text": 10,
+      "hit": 10,
+      "max_diff_median": 0.0,
+      "max_diff_max": 0.0
+    },
+    "4096/0": {
+      "same_logprobs": 10,
+      "same_text": 10,
+      "hit": 10,
+      "max_diff_median": 0.0,
+      "max_diff_max": 0.0
+    },
+    "6144/0": {
+      "same_logprobs": 10,
+      "same_text": 10,
+      "hit": 10,
+      "max_diff_median": 0.0,
+      "max_diff_max": 0.0
+    },
+    "7424/0": {
+      "same_logprobs": 10,
+      "same_text": 10,
+      "hit": 10,
+      "max_diff_median": 0.0,
+      "max_diff_max": 0.0
+    },
+    "cold/0": {
+      "same_logprobs": 10,
+      "same_text": 10,
+      "hit": 10,
+      "max_diff_median": 0.0,
+      "max_diff_max": 0.0
+    }
+  },
+  "results": [
+    {
+      "trial": 0,
+      "32/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "48/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "64/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "96/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "128/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "192/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "256/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "384/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "512/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "768/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "1024/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "1536/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "2048/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "3072/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "4096/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "6144/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "7424/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "cold/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      }
+    },
+    {
+      "trial": 1,
+      "32/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "48/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "64/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "96/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "128/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "192/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "256/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "384/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "512/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "768/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "1024/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "1536/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "2048/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "3072/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "4096/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "6144/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "7424/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "cold/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      }
+    },
+    {
+      "trial": 2,
+      "32/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "48/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "64/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "96/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "128/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "192/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "256/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "384/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "512/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "768/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "1024/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "1536/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "2048/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "3072/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "4096/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "6144/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "7424/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "cold/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      }
+    },
+    {
+      "trial": 3,
+      "32/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "48/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "64/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "96/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "128/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "192/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "256/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "384/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "512/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "768/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "1024/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "1536/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "2048/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "3072/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "4096/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "6144/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "7424/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "cold/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      }
+    },
+    {
+      "trial": 4,
+      "32/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "48/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "64/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "96/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "128/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "192/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "256/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "384/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "512/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "768/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "1024/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "1536/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "2048/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "3072/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "4096/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "6144/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "7424/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "cold/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      }
+    },
+    {
+      "trial": 5,
+      "32/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "48/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "64/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "96/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "128/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "192/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "256/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "384/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "512/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "768/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "1024/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "1536/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "2048/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "3072/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "4096/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "6144/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "7424/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "cold/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      }
+    },
+    {
+      "trial": 6,
+      "32/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "48/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "64/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "96/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "128/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "192/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "256/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "384/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "512/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "768/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "1024/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "1536/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "2048/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "3072/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "4096/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "6144/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "7424/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "cold/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      }
+    },
+    {
+      "trial": 7,
+      "32/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "48/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "64/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "96/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "128/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "192/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "256/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "384/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "512/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "768/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "1024/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "1536/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "2048/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "3072/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "4096/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "6144/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "7424/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "cold/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      }
+    },
+    {
+      "trial": 8,
+      "32/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "48/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "64/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "96/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "128/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "192/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "256/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "384/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "512/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "768/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "1024/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "1536/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "2048/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "3072/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "4096/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "6144/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "7424/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "cold/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      }
+    },
+    {
+      "trial": 9,
+      "32/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "48/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "64/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "96/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "128/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "192/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "256/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "384/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "512/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "768/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "1024/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "1536/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "2048/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "3072/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "4096/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "6144/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "7424/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      },
+      "cold/0": {
+        "same_logprobs": true,
+        "same_text": true,
+        "max_diff": 0.0,
+        "hit": true
+      }
+    }
+  ]
+}

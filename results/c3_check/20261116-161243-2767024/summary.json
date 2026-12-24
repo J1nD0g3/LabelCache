@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "no_token_403": true,
+    "bad_offsets_400": true,
+    "xargs_cannot_forge_label": true,
+    "xargs_cannot_forge_signature": true,
+    "labels_with_several_prompts_400": true,
+    "text_prompt_with_labels_400": true,
+    "truncation_with_labels_400": true,
+    "same_label_hits": true,
+    "other_label_misses": true,
+    "unlabeled_misses_labeled": true,
+    "mid_block_change_narrows_block": true,
+    "same_change_hits_all": true,
+    "unlabeled_still_hits_unlabeled": true,
+    "reader_alias_hits": true,
+    "non_reader_misses": true,
+    "reader_dropped_mid_prompt_hits_until_then": true,
+    "remaining_reader_hits_all": true,
+    "alias_needs_same_tokens": true,
+    "unsigned_readers_add_no_alias": true
+  },
+  "all_passed": true
+}
